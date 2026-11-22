@@ -1,0 +1,12 @@
+# Root of the Fixit monorepo (a Dart pub workspace).
+# Run `flutter pub get` here once; it resolves every package below together.
+name: fixit_workspace
+publish_to: 'none'
+
+environment:
+  sdk: ^3.13.3
+
+workspace:
+  - apps/fixit_app
+  - apps/fixit_admin
+  - packages/fixit_core

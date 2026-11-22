@@ -1,0 +1,32 @@
+{
+  // Copy .env.example to .env and fill it in before launching.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Fixit app (Android / iOS device)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "apps/fixit_app",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define-from-file=../../.env"]
+    },
+    {
+      "name": "Fixit app (web)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "apps/fixit_app",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "toolArgs": ["--dart-define-from-file=../../.env"]
+    },
+    {
+      "name": "Fixit admin (web)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "apps/fixit_admin",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "toolArgs": ["--dart-define-from-file=../../.env", "--web-port=3001"]
+    }
+  ]
+}
