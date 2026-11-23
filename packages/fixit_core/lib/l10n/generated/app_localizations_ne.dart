@@ -245,6 +245,12 @@ class AppLocalizationsNe extends AppLocalizations {
   String get signOut => 'साइन आउट';
 
   @override
+  String get noCategories => 'अहिले कुनै सेवा उपलब्ध छैन। ताजा गर्न तल तान्नुहोस्।';
+
+  @override
+  String get loading => 'लोड हुँदैछ';
+
+  @override
   String get retry => 'फेरि प्रयास गर्नुहोस्';
 
   @override

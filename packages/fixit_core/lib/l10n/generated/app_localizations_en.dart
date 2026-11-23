@@ -245,6 +245,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
+  String get noCategories => 'No services are available yet. Pull down to refresh.';
+
+  @override
+  String get loading => 'Loading';
+
+  @override
   String get retry => 'Retry';
 
   @override

@@ -15,8 +15,17 @@ IconData categoryIcon(String name) => switch (name) {
   _ => Icons.home_repair_service,
 };
 
-/// Customer home: greeting, address, search, categories, warranties, rewards.
-/// The active-booking card arrives with bookings in P2.
+/// Booking (service list, search) arrives in P2. Until then a tap says so
+/// instead of doing nothing.
+void _showBookingComingSoon(BuildContext context) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(context.l10n.comingInPhase('2'))));
+}
+
+/// Customer home: greeting, address, search, categories.
+/// The active-booking, warranty and rewards cards arrive with their data in
+/// later phases; no made-up values are shown before then.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -77,6 +86,7 @@ class HomeScreen extends ConsumerWidget {
               const SizedBox(height: FixitSpacing.md),
               TextField(
                 readOnly: true,
+                onTap: () => _showBookingComingSoon(context),
                 decoration: InputDecoration(
                   hintText: l10n.searchHint,
                   prefixIcon: const Icon(Icons.search),
@@ -89,19 +99,20 @@ class HomeScreen extends ConsumerWidget {
                 value: ref.watch(categoriesProvider),
                 skeletonHeight: 220,
                 onRetry: () => ref.invalidate(categoriesProvider),
-                data: (categories) => _CategoryGrid(categories: categories, lang: lang),
-              ),
-              const SizedBox(height: FixitSpacing.lg),
-              _InfoCard(
-                icon: Icons.shield_outlined,
-                title: l10n.warrantiesExpiringTitle,
-                body: l10n.noWarrantiesExpiring,
-              ),
-              const SizedBox(height: FixitSpacing.md),
-              _InfoCard(
-                icon: Icons.stars_outlined,
-                title: l10n.rewardsTitle,
-                body: l10n.rewardsPoints(0),
+                data: (categories) => categories.isEmpty
+                    ? Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(FixitSpacing.md),
+                          child: Row(
+                            children: [
+                              Icon(Icons.info_outline, color: theme.colorScheme.primary),
+                              const SizedBox(width: FixitSpacing.md),
+                              Expanded(child: Text(l10n.noCategories)),
+                            ],
+                          ),
+                        ),
+                      )
+                    : _CategoryGrid(categories: categories, lang: lang),
               ),
             ],
           ),
@@ -119,37 +130,50 @@ class _CategoryGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final textScaler = MediaQuery.textScalerOf(context);
+    final labelStyle = theme.textTheme.labelLarge;
+    // Two label lines at the user's text size, so large text never overflows.
+    final labelHeight = textScaler.scale(labelStyle?.fontSize ?? 14) * (labelStyle?.height ?? 1.43);
+    const iconSize = 36.0;
+    final tileHeight = FixitSpacing.sm * 2 + iconSize + FixitSpacing.sm + labelHeight * 2 + 4;
     return LayoutBuilder(
       builder: (context, constraints) {
-        // 3 columns on phones, more on tablets/web.
-        final columns = (constraints.maxWidth / 130).floor().clamp(2, 6);
-        return GridView.count(
-          crossAxisCount: columns,
+        // 3 columns on phones, more on tablets/web; fewer when text is scaled up.
+        final minTileWidth = 100 * textScaler.scale(1).clamp(1.0, 2.0);
+        final columns = (constraints.maxWidth / minTileWidth).floor().clamp(2, 6);
+        return GridView(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            mainAxisSpacing: FixitSpacing.sm,
+            crossAxisSpacing: FixitSpacing.sm,
+            mainAxisExtent: tileHeight,
+          ),
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: FixitSpacing.sm,
-          crossAxisSpacing: FixitSpacing.sm,
-          childAspectRatio: 0.95,
           children: [
             for (final c in categories)
               Card(
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   // Opens the service list in P2 (booking flow).
-                  onTap: () {},
+                  onTap: () => _showBookingComingSoon(context),
                   child: Padding(
                     padding: const EdgeInsets.all(FixitSpacing.sm),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(categoryIcon(c.icon), size: 36, color: theme.colorScheme.primary),
+                        Icon(
+                          categoryIcon(c.icon),
+                          size: iconSize,
+                          color: theme.colorScheme.primary,
+                        ),
                         const SizedBox(height: FixitSpacing.sm),
                         Text(
                           c.localizedName(lang),
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.labelLarge,
+                          style: labelStyle,
                         ),
                       ],
                     ),
@@ -159,39 +183,6 @@ class _CategoryGrid extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-}
-
-class _InfoCard extends StatelessWidget {
-  const _InfoCard({required this.icon, required this.title, required this.body});
-  final IconData icon;
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(FixitSpacing.md),
-        child: Row(
-          children: [
-            Icon(icon, color: theme.colorScheme.primary),
-            const SizedBox(width: FixitSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: theme.textTheme.titleSmall),
-                  const SizedBox(height: FixitSpacing.xs),
-                  Text(body, style: theme.textTheme.bodyMedium),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
