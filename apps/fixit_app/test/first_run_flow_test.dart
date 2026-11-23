@@ -14,9 +14,10 @@ void main() {
     WidgetTester tester, {
     Map<String, Object> prefs = const {},
     FakeProfileRepository? profiles,
+    Size physicalSize = const Size(1080, 2400),
   }) async {
     // A tall phone so long forms fit without scrolling in most steps.
-    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.physicalSize = physicalSize;
     tester.view.devicePixelRatio = 2.5;
     addTearDown(tester.view.reset);
 
@@ -160,5 +161,61 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Use the admin console'), findsOneWidget);
+  });
+
+  Future<void> demoSignIn(WidgetTester tester, {String password = 'FixitDemo2026!'}) async {
+    // On small phones at large text these sit below the fold (not built yet).
+    Future<void> reveal(Finder f) =>
+        tester.scrollUntilVisible(f, 100, scrollable: find.byType(Scrollable).first);
+    Future<void> tap(Finder f) async {
+      await reveal(f);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(find.text('I need a service'));
+    await tester.enterText(find.byType(TextFormField).first, 'demo.customer@fixit.test');
+    await tap(find.text('Demo account (testing only)'));
+    final passwordField = find.widgetWithText(TextFormField, 'Password');
+    await reveal(passwordField);
+    await tester.enterText(passwordField, password);
+    await tap(find.widgetWithText(OutlinedButton, 'Sign in'));
+  }
+
+  testWidgets('demo login asks for the password when it is empty', (tester) async {
+    await pumpApp(tester, prefs: {'settings.onboardingSeen': true});
+    await demoSignIn(tester, password: '');
+    expect(find.text('Required'), findsOneWidget);
+  });
+
+  testWidgets('category tiles say booking is coming instead of doing nothing', (tester) async {
+    await pumpApp(
+      tester,
+      prefs: {'settings.onboardingSeen': true},
+      profiles: FakeProfileRepository(onboarded: true),
+    );
+    await demoSignIn(tester);
+    await tester.tap(find.text('Plumbing'));
+    await tester.pump();
+    expect(find.text('Coming in phase 2'), findsOneWidget);
+  });
+
+  testWidgets('onboarding and home fit at 200% text on a small phone', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    // 360 x 640 dp.
+    await pumpApp(
+      tester,
+      physicalSize: const Size(900, 1600),
+      profiles: FakeProfileRepository(onboarded: true),
+    );
+    expect(tester.takeException(), isNull, reason: 'onboarding slide overflowed');
+
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    await demoSignIn(tester);
+    expect(find.text('Plumbing'), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: 'home overflowed');
   });
 }

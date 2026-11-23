@@ -1,0 +1,7 @@
+# Used when `flutter analyze` runs from the repo root. Each package has its own
+# analysis_options.yaml with the lint rules; this file only keeps old,
+# non-workspace code out of the root analysis.
+analyzer:
+  exclude:
+    - archive/**
+    - build/**

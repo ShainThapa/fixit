@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../common/bottom_action.dart';
+
 /// Enter the 6-digit email code. On success the auth state changes and the
 /// router moves on by itself (to profile setup or home).
 class VerifyCodeScreen extends ConsumerStatefulWidget {
@@ -61,31 +63,32 @@ class _VerifyCodeScreenState extends ConsumerState<VerifyCodeScreen> {
       body: SafeArea(
         child: Form(
           key: _formKey,
-          child: ListView(
-            padding: const EdgeInsets.all(FixitSpacing.lg),
-            children: [
-              Text(l10n.verifyBody(widget.email), style: Theme.of(context).textTheme.bodyLarge),
-              const SizedBox(height: FixitSpacing.lg),
-              TextFormField(
-                controller: _code,
-                autofocus: true,
-                keyboardType: TextInputType.number,
-                autofillHints: const [AutofillHints.oneTimeCode],
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(6),
-                ],
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(letterSpacing: 8),
-                decoration: InputDecoration(labelText: l10n.codeLabel),
-                validator: (v) => (v ?? '').length == 6 ? null : l10n.codeInvalid,
-                onFieldSubmitted: (_) => _verify(),
-              ),
-              const SizedBox(height: FixitSpacing.lg),
-              FilledButton(onPressed: _busy ? null : _verify, child: Text(l10n.verify)),
-              const SizedBox(height: FixitSpacing.sm),
-              TextButton(onPressed: _busy ? null : _resend, child: Text(l10n.resendCode)),
-            ],
+          child: BottomActionLayout(
+            action: FilledButton(onPressed: _busy ? null : _verify, child: Text(l10n.verify)),
+            body: ListView(
+              padding: const EdgeInsets.all(FixitSpacing.lg),
+              children: [
+                Text(l10n.verifyBody(widget.email), style: Theme.of(context).textTheme.bodyLarge),
+                const SizedBox(height: FixitSpacing.lg),
+                TextFormField(
+                  controller: _code,
+                  autofocus: true,
+                  keyboardType: TextInputType.number,
+                  autofillHints: const [AutofillHints.oneTimeCode],
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(6),
+                  ],
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(letterSpacing: 8),
+                  decoration: InputDecoration(labelText: l10n.codeLabel),
+                  validator: (v) => (v ?? '').length == 6 ? null : l10n.codeInvalid,
+                  onFieldSubmitted: (_) => _verify(),
+                ),
+                const SizedBox(height: FixitSpacing.sm),
+                TextButton(onPressed: _busy ? null : _resend, child: Text(l10n.resendCode)),
+              ],
+            ),
           ),
         ),
       ),

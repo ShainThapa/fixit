@@ -89,6 +89,8 @@
   "nepali": "नेपाली",
   "signOut": "Sign out",
 
+  "noCategories": "No services are available yet. Pull down to refresh.",
+  "loading": "Loading",
   "retry": "Retry",
   "errorGeneric": "Something went wrong.",
   "errorOffline": "You're offline. Check your connection and try again.",

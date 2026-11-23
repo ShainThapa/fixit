@@ -193,7 +193,7 @@ class Skeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Loading',
+      label: context.l10n.loading,
       child: Container(
         height: height,
         decoration: BoxDecoration(

@@ -543,6 +543,18 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get signOut;
 
+  /// No description provided for @noCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'No services are available yet. Pull down to refresh.'**
+  String get noCategories;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
+
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:
