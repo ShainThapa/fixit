@@ -55,10 +55,11 @@ supabase status                 # shows the API URL and the publishable key
 cp .env.example .env            # then paste the URL and key into .env
 ```
 
-The Firebase client config files are not committed. Generate them for your own Firebase
-project before the first run (this creates `lib/firebase_options.dart`,
-`android/app/google-services.json`, `ios/Runner/GoogleService-Info.plist` and
-`web/firebase-messaging-sw.js`):
+The Firebase client config for project `fixit-db2da` is committed
+(`lib/firebase_options.dart`, `android/app/google-services.json`,
+`ios/Runner/GoogleService-Info.plist`, `web/firebase-messaging-sw.js`), so the app builds
+straight after cloning. These files identify the app and are not secret. To point the app
+at a different Firebase project instead, run:
 
 ```sh
 dart pub global activate flutterfire_cli
