@@ -5,14 +5,20 @@ Customers book verified professionals. Every completed job becomes a service rec
 an invoice and a warranty that can be claimed in one tap. If no independent professional
 is free, a Fixit Team professional is sent.
 
-University project: CIS099-2, Option 1 (mobile app development). The full spec is in
-[`docs/FIXIT_BUILD_PROMPT.md`](docs/FIXIT_BUILD_PROMPT.md), and the build plan and status are in
-[`docs/PLAN.md`](docs/PLAN.md).
+University project: CIS099-2, Option 1 (mobile app development).
 
-> **Status: phase P1 of 6.** Done: monorepo, design system, English/Nepali, full database
-> schema with Row Level Security, demo seed, sign-in, role choice and profile setup, app
-> shells, and admin login. Booking, records, chat and the rest of the admin console come in
-> P2–P6.
+**What works:**
+
+- **Customers:** sign-up with a map pin for the home address, service search and categories,
+  booking with time slots and a Fixit Team fallback, choosing a professional on a map, live
+  booking status and chat, service records with invoices, one-tap warranty claims, rewards,
+  a parts store with (mock) payment, and notifications.
+- **Professionals:** verification documents, job requests, jobs and availability, earnings
+  and warranty claims.
+- **Admin console (web):** dashboard, bookings, people, professional verification, warranty
+  claims, content, store and rewards, and system settings.
+- **Everywhere:** English and Nepali, light and dark theme, text size setting, Row Level
+  Security on every table, and push notifications through Firebase Cloud Messaging.
 
 ## Layout
 
@@ -21,8 +27,8 @@ University project: CIS099-2, Option 1 (mobile app development). The full spec i
 | `apps/fixit_app` | Flutter app for customers and professionals (Android, iOS, web) |
 | `apps/fixit_admin` | Flutter web admin console |
 | `packages/fixit_core` | Shared models, repositories, Supabase client, theme, l10n, utils |
-| `supabase/` | SQL migrations, RLS, storage, seed data, SQL checks |
-| `docs/` | Spec, plan (architecture, ERD, user-study kit, demo script come later) |
+| `supabase/` | SQL migrations, RLS, storage, seed data, SQL checks, Edge Functions |
+| `docs/` | Project documents |
 | `archive/` | Earlier experiments, kept for reference and not compiled |
 
 The repo is a [Dart pub workspace](https://dart.dev/tools/pub/workspaces). Run
@@ -31,8 +37,9 @@ The repo is a [Dart pub workspace](https://dart.dev/tools/pub/workspaces). Run
 ## Prerequisites
 
 - Flutter (stable, 3.47 or newer)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) and the
-  [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started)
+- Docker, either [Docker Desktop](https://www.docker.com/products/docker-desktop/) or
+  [Colima](https://github.com/abiosoft/colima) (`brew install colima docker`, then `colima start`)
+- The [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started)
   (`brew install supabase/tap/supabase`)
 - For a real Android phone: USB debugging turned on
 - For iPhone: a Mac with full Xcode, CocoaPods and a free Apple ID
@@ -41,10 +48,21 @@ The repo is a [Dart pub workspace](https://dart.dev/tools/pub/workspaces). Run
 
 ```sh
 flutter pub get                 # whole workspace
+colima start                    # only if you use Colima instead of Docker Desktop
 supabase start                  # local Postgres, Auth, Storage, Realtime (needs Docker)
 supabase db reset               # applies supabase/migrations + seed.sql
 supabase status                 # shows the API URL and the publishable key
 cp .env.example .env            # then paste the URL and key into .env
+```
+
+The Firebase client config files are not committed. Generate them for your own Firebase
+project before the first run (this creates `lib/firebase_options.dart`,
+`android/app/google-services.json`, `ios/Runner/GoogleService-Info.plist` and
+`web/firebase-messaging-sw.js`):
+
+```sh
+dart pub global activate flutterfire_cli
+cd apps/fixit_app && flutterfire configure
 ```
 
 On a **real phone**, `127.0.0.1` means the phone itself. In `.env`, set
@@ -94,7 +112,7 @@ To reset the demo state before each user-testing session, run `make reset-demo`.
 ```sh
 make analyze     # flutter analyze for every package
 make test        # Flutter unit + widget tests
-make db-check    # SQL checks: RLS, address privacy, status machine, onboarding, seed shape
+make db-check    # SQL checks: RLS, address privacy, status machine, onboarding, seed shape, push
 ```
 
 ## Google sign-in (optional)
@@ -105,10 +123,46 @@ make db-check    # SQL checks: RLS, address privacy, status machine, onboarding,
 
 The app's redirect, `np.fixit.app://login-callback`, is already registered for Android and iOS.
 
-## Known limitations (P1)
+## Push notifications (optional)
+
+Every in-app notification is also sent to the user's phone. The pieces:
+
+- `push_tokens` table and a trigger on `notifications` (migration `20261125000014_push.sql`).
+  The trigger does nothing until `private.push_settings` is filled in, so the app works
+  without Firebase.
+- Edge Function `supabase/functions/send-push`, which sends through Firebase Cloud
+  Messaging (HTTP v1).
+- The app saves each device's token after sign-in and retires it on sign-out
+  (`apps/fixit_app/lib/common/push.dart`). Firebase config is in `lib/firebase_options.dart`.
+
+To turn it on locally:
+
+1. In the Firebase console (project `fixit-db2da`), open **Project settings → Service
+   accounts → Generate new private key**.
+2. Create `supabase/functions/.env` (ignored by git; **never commit it**):
+
+   ```sh
+   PUSH_WEBHOOK_SECRET=<any long random string>
+   FIREBASE_SERVICE_ACCOUNT=<the whole key JSON on one line>
+   ```
+
+3. Tell the database where to send pushes:
+
+   ```sh
+   psql "$DB_URL" -c "insert into private.push_settings (function_url, secret) values ('http://host.docker.internal:54321/functions/v1/send-push', '<same secret>') on conflict (id) do update set function_url = excluded.function_url, secret = excluded.secret;"
+   ```
+
+4. Keep the function running while you test: `supabase functions serve --env-file supabase/functions/.env`.
+
+Web push also needs a Web Push certificate key (Firebase console → Project settings → Cloud
+Messaging), passed as `--dart-define=FIREBASE_VAPID_KEY=...`. iPhone push needs an APNs key,
+which requires a paid Apple Developer account.
+
+## Known limitations
 
 - Payments (eSewa/Khalti), identity checks and phone SMS OTP are mocked or stubbed by design.
-- The map pin on addresses arrives with the map picker in P2.
-- The Inter font loads from Google Fonts on first launch and falls back to the system font offline.
-  Bundling it is planned for P6.
+- The Plus Jakarta Sans font loads from Google Fonts on first launch and falls back to the
+  system font offline.
 - The iOS build hasn't been verified yet, because this machine needs a full Xcode install.
+- Push notifications have been checked end to end up to Firebase, but not yet received on a
+  real phone.
