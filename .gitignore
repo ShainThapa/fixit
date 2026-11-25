@@ -57,3 +57,16 @@ supabase/.temp
 
 # Flutter template from the original single-app project (safe to delete)
 archive/old_root_app/
+
+# Stray IDE folder at the repo root (the real app lives in apps/fixit_app)
+/android/
+local.properties
+
+# Office lock files
+~$*
+
+# Firebase client config: regenerate with `flutterfire configure` (see README)
+**/google-services.json
+**/GoogleService-Info.plist
+apps/fixit_app/lib/firebase_options.dart
+apps/fixit_app/web/firebase-messaging-sw.js
