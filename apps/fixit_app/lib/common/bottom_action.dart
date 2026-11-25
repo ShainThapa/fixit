@@ -15,12 +15,7 @@ class BottomActionLayout extends StatelessWidget {
       children: [
         Expanded(child: body),
         Padding(
-          padding: const EdgeInsets.fromLTRB(
-            FixitSpacing.lg,
-            FixitSpacing.sm,
-            FixitSpacing.lg,
-            FixitSpacing.lg,
-          ),
+          padding: const EdgeInsets.fromLTRB(FixitSpacing.lg, FixitSpacing.sm, FixitSpacing.lg, FixitSpacing.lg),
           child: SizedBox(width: double.infinity, child: action),
         ),
       ],

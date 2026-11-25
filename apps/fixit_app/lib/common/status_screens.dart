@@ -2,26 +2,27 @@ import 'package:fixit_core/fixit_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Fixit wordmark with the shield icon.
+import 'fixit_ui.dart';
+
+/// Fixit app icon tile with the wordmark underneath.
 class FixitLogo extends StatelessWidget {
   const FixitLogo({super.key, this.size = 56});
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Semantics(
       label: context.l10n.appName,
       excludeSemantics: true,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.verified_user, size: size, color: colors.primary),
-          const SizedBox(height: FixitSpacing.sm),
+          FixitLogoMark(size: size + 24),
+          const SizedBox(height: FixitSpacing.md),
           Text(
             context.l10n.appName,
             style: Theme.of(context).textTheme.headlineMedium
-                ?.copyWith(fontWeight: FontWeight.w700, color: colors.primary),
+                ?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.56),
           ),
         ],
       ),
@@ -71,10 +72,7 @@ class StartupErrorScreen extends ConsumerWidget {
             },
             child: Text(l10n.retry),
           ),
-          secondary: TextButton(
-            onPressed: () => ref.read(authRepositoryProvider).signOut(),
-            child: Text(l10n.signOut),
-          ),
+          secondary: TextButton(onPressed: () => ref.read(authRepositoryProvider).signOut(), child: Text(l10n.signOut)),
         ),
       ),
     );
@@ -101,14 +99,7 @@ class ConfigMissingScreen extends StatelessWidget {
 /// Centered icon + title + body + optional actions. Used for empty, error
 /// and informational states.
 class MessageView extends StatelessWidget {
-  const MessageView({
-    super.key,
-    required this.icon,
-    required this.title,
-    this.body,
-    this.action,
-    this.secondary,
-  });
+  const MessageView({super.key, required this.icon, required this.title, this.body, this.action, this.secondary});
 
   final IconData icon;
   final String title;
@@ -133,9 +124,7 @@ class MessageView extends StatelessWidget {
               Text(
                 body!,
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+                style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
             ],
             if (action != null) ...[const SizedBox(height: FixitSpacing.lg), action!],
