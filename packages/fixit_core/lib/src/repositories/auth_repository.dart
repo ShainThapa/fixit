@@ -56,8 +56,7 @@ class SupabaseAuthRepository implements AuthRepository {
   static AppUser? _map(User? user) => user == null ? null : AppUser(id: user.id, email: user.email);
 
   @override
-  Stream<AppUser?> authStateChanges() =>
-      _auth.onAuthStateChange.map((state) => _map(state.session?.user)).distinct();
+  Stream<AppUser?> authStateChanges() => _auth.onAuthStateChange.map((state) => _map(state.session?.user)).distinct();
 
   @override
   AppUser? get currentUser => _map(_auth.currentUser);
@@ -77,10 +76,7 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> signInWithGoogle() => _guard(
-    () => _auth.signInWithOAuth(
-      OAuthProvider.google,
-      redirectTo: kIsWeb ? null : SupabaseConfig.mobileAuthRedirect,
-    ),
+    () => _auth.signInWithOAuth(OAuthProvider.google, redirectTo: kIsWeb ? null : SupabaseConfig.mobileAuthRedirect),
   );
 
   @override

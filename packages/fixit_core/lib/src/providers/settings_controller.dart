@@ -13,6 +13,7 @@ class AppSettings {
     this.themeMode = ThemeMode.system,
     this.onboardingSeen = false,
     this.pendingRole,
+    this.textScale = 1.0,
   });
 
   final AppLanguage language;
@@ -22,6 +23,9 @@ class AppSettings {
   /// Role picked on the welcome screen, used until the profile exists.
   final UserRole? pendingRole;
 
+  /// Extra in-app text size on top of the system setting (1.0 = normal).
+  final double textScale;
+
   Locale get locale => Locale(language.name);
 
   AppSettings copyWith({
@@ -29,11 +33,13 @@ class AppSettings {
     ThemeMode? themeMode,
     bool? onboardingSeen,
     UserRole? pendingRole,
+    double? textScale,
   }) => AppSettings(
     language: language ?? this.language,
     themeMode: themeMode ?? this.themeMode,
     onboardingSeen: onboardingSeen ?? this.onboardingSeen,
     pendingRole: pendingRole ?? this.pendingRole,
+    textScale: textScale ?? this.textScale,
   );
 }
 
@@ -42,6 +48,7 @@ class SettingsController extends Notifier<AppSettings> {
   static const _kTheme = 'settings.themeMode';
   static const _kOnboarding = 'settings.onboardingSeen';
   static const _kRole = 'settings.pendingRole';
+  static const _kTextScale = 'settings.textScale';
 
   @override
   AppSettings build() {
@@ -52,6 +59,7 @@ class SettingsController extends Notifier<AppSettings> {
       themeMode: ThemeMode.values.asNameMap()[prefs.getString(_kTheme)] ?? ThemeMode.system,
       onboardingSeen: prefs.getBool(_kOnboarding) ?? false,
       pendingRole: UserRole.values.asNameMap()[roleName],
+      textScale: prefs.getDouble(_kTextScale) ?? 1.0,
     );
   }
 
@@ -68,6 +76,11 @@ class SettingsController extends Notifier<AppSettings> {
   void completeOnboarding() {
     ref.read(sharedPreferencesProvider).setBool(_kOnboarding, true);
     state = state.copyWith(onboardingSeen: true);
+  }
+
+  void setTextScale(double scale) {
+    ref.read(sharedPreferencesProvider).setDouble(_kTextScale, scale);
+    state = state.copyWith(textScale: scale);
   }
 
   void setPendingRole(UserRole role) {

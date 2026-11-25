@@ -15,12 +15,13 @@ abstract class ServiceArea with _$ServiceArea {
     required District district,
     required String name,
     String? nameNe,
+    double? lat,
+    double? lng,
   }) = _ServiceArea;
 
   factory ServiceArea.fromJson(Map<String, Object?> json) => _$ServiceAreaFromJson(json);
 
-  String localizedName(String languageCode) =>
-      languageCode == 'ne' && nameNe != null ? nameNe! : name;
+  String localizedName(String languageCode) => languageCode == 'ne' && nameNe != null ? nameNe! : name;
 }
 
 /// A top-level service category (Plumbing, Electrical, ...).
@@ -41,8 +42,7 @@ abstract class Category with _$Category {
 
   factory Category.fromJson(Map<String, Object?> json) => _$CategoryFromJson(json);
 
-  String localizedName(String languageCode) =>
-      languageCode == 'ne' && nameNe != null ? nameNe! : name;
+  String localizedName(String languageCode) => languageCode == 'ne' && nameNe != null ? nameNe! : name;
 }
 
 /// A bookable service inside a category, e.g. Plumbing → Leaking tap.
@@ -58,10 +58,15 @@ abstract class Service with _$Service {
     required int priceMin,
     required int priceMax,
     @Default(30) int defaultWarrantyDays,
+
+    /// Price when Fixit Team does the job (null = same range).
+    int? fixitTeamPrice,
+
+    /// Quick-pick problem chips, e.g. "leaking", "no water".
+    @Default(<String>[]) List<String> quickChips,
   }) = _Service;
 
   factory Service.fromJson(Map<String, Object?> json) => _$ServiceFromJson(json);
 
-  String localizedName(String languageCode) =>
-      languageCode == 'ne' && nameNe != null ? nameNe! : name;
+  String localizedName(String languageCode) => languageCode == 'ne' && nameNe != null ? nameNe! : name;
 }
