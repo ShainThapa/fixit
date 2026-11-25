@@ -89,6 +89,20 @@ In VS Code, the launch configurations in `.vscode/launch.json` do the same.
 
 Sign-in codes are emailed to the local inbox at http://127.0.0.1:54324.
 
+### Live demo on a phone (over Wi-Fi)
+
+The backend runs on this computer, so the phone must be on the same Wi-Fi.
+
+1. Start the backend: `colima start && supabase start`.
+2. Find the computer's Wi-Fi IP: `ipconfig getifaddr en0` (macOS).
+3. Copy `.env` to `.env.lan` and set `SUPABASE_URL=http://<that IP>:54321`.
+4. Build: `cd apps/fixit_app && flutter build apk --release --dart-define-from-file=../../.env.lan`.
+5. Install `build/app/outputs/flutter-apk/app-release.apk` on the phone and sign in with a
+   demo account below.
+
+If the Wi-Fi IP changes (a different network, or the router hands out a new one), rebuild
+from step 2. Use the demo accounts during a demo: email codes only reach the local inbox.
+
 ## Demo accounts (test data only)
 
 Every demo account uses the password `FixitDemo2026!`. In the app, open **Demo account (testing only)**

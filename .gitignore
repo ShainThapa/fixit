@@ -51,6 +51,7 @@ app.*.map.json
 build/
 **/build/
 .env
+.env.lan
 supabase/.env
 supabase/.branches
 supabase/.temp
@@ -69,3 +70,6 @@ local.properties
 # committed: it identifies the app and is not secret, and the app does not
 # compile without it. The service-account key is secret and lives only in
 # supabase/functions/.env (ignored above by `.env`).
+
+# Demo builds copied to the repo root
+*.apk
