@@ -43,10 +43,7 @@ void main() {
     });
 
     test('profile not set up yet', () {
-      expect(
-        stage(p: AsyncData(profile(UserRole.professional, onboarded: false))),
-        AppStage.needsProfile,
-      );
+      expect(stage(p: AsyncData(profile(UserRole.professional, onboarded: false))), AppStage.needsProfile);
     });
 
     test('routes by role', () {

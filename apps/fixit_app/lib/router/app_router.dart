@@ -8,11 +8,30 @@ import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/verify_code_screen.dart';
 import '../features/home/presentation/customer_shell.dart';
 import '../features/home/presentation/home_screen.dart';
-import '../features/home/presentation/placeholder_tab.dart';
+import '../features/booking/presentation/booking_finish.dart';
+import '../features/booking/presentation/booking_steps.dart';
+import '../features/bookings/presentation/booking_detail_screen.dart';
+import '../features/bookings/presentation/bookings_screen.dart';
+import '../features/bookings/presentation/job_screens.dart';
 import '../features/home/presentation/profile_tab.dart';
+import '../features/notifications/presentation/notifications_screen.dart';
+import '../features/profile/presentation/account_screens.dart';
+import '../features/records/presentation/records_screens.dart';
+import '../features/rewards/presentation/rewards_screen.dart';
+import '../features/search/presentation/search_screen.dart';
+import '../features/store/presentation/cart_screen.dart';
+import '../features/store/presentation/orders_screen.dart';
+import '../features/store/presentation/product_screen.dart';
+import '../features/store/presentation/shop_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
+import '../features/pro/presentation/availability_screen.dart';
+import '../features/pro/presentation/earnings_claims.dart';
+import '../features/pro/presentation/job_screens.dart';
 import '../features/pro/presentation/pro_home_screen.dart';
+import '../features/pro/presentation/pro_profile_screens.dart';
+import '../features/pro/presentation/pro_shell.dart';
+import '../features/pro/presentation/requests_screen.dart';
 import '../features/profile/presentation/profile_setup_screen.dart';
 import '../features/staff/presentation/staff_only_screen.dart';
 import 'app_stage.dart';
@@ -50,8 +69,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: 'verify',
-            builder: (_, state) =>
-                VerifyCodeScreen(email: state.uri.queryParameters['email'] ?? ''),
+            builder: (_, state) => VerifyCodeScreen(email: state.uri.queryParameters['email'] ?? ''),
           ),
         ],
       ),
@@ -63,47 +81,142 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen())],
           ),
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.bookings,
-                builder: (context, _) => PlaceholderTab(
-                  title: context.l10n.navBookings,
-                  icon: Icons.event_note_outlined,
-                  phase: '2',
-                ),
-              ),
-            ],
+            routes: [GoRoute(path: Routes.store, builder: (_, _) => const ShopScreen())],
           ),
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.records,
-                builder: (context, _) => PlaceholderTab(
-                  title: context.l10n.navRecords,
-                  icon: Icons.verified_outlined,
-                  phase: '3',
-                ),
-              ),
-            ],
+            routes: [GoRoute(path: Routes.bookings, builder: (_, _) => const BookingsScreen())],
           ),
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.store,
-                builder: (context, _) => PlaceholderTab(
-                  title: context.l10n.navStore,
-                  icon: Icons.storefront_outlined,
-                  phase: '5',
-                ),
-              ),
-            ],
+            routes: [GoRoute(path: Routes.rewards, builder: (_, _) => const RewardsScreen())],
           ),
           StatefulShellBranch(
             routes: [GoRoute(path: Routes.profile, builder: (_, _) => const ProfileTab())],
           ),
         ],
       ),
-      GoRoute(path: Routes.pro, builder: (_, _) => const ProHomeScreen()),
+      // Booking flow (5 steps + confirmation).
+      GoRoute(
+        path: '/book/c/:categoryId',
+        builder: (_, s) => ServicePickerScreen(categoryId: int.parse(s.pathParameters['categoryId']!)),
+      ),
+      GoRoute(path: Routes.bookDescribe, builder: (_, _) => const DescribeProblemScreen()),
+      GoRoute(path: Routes.bookTime, builder: (_, _) => const PickTimeScreen()),
+      GoRoute(path: Routes.bookPro, builder: (_, _) => const ChooseProScreen()),
+      GoRoute(path: Routes.bookConfirm, builder: (_, _) => const ConfirmBookingScreen()),
+      GoRoute(
+        path: Routes.bookDone,
+        builder: (_, s) => BookingDoneScreen(created: s.extra as BookingCreated?),
+      ),
+      GoRoute(
+        path: '/professional/:id',
+        builder: (_, s) => ProProfileScreen(proId: s.pathParameters['id']!, selectable: s.extra == true),
+      ),
+      // Bookings.
+      GoRoute(
+        path: '/booking/:id',
+        builder: (_, s) => BookingDetailScreen(bookingId: s.pathParameters['id']!),
+        routes: [
+          GoRoute(
+            path: 'track',
+            builder: (_, s) => TrackingScreen(bookingId: s.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'chat',
+            builder: (_, s) => ChatScreen(bookingId: s.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'review',
+            builder: (_, s) => ReviewScreen(bookingId: s.pathParameters['id']!),
+          ),
+        ],
+      ),
+      // Records and warranty.
+      GoRoute(
+        path: Routes.records,
+        builder: (_, _) => const RecordsScreen(),
+        routes: [GoRoute(path: 'history', builder: (_, _) => const HouseholdHistoryScreen())],
+      ),
+      GoRoute(
+        path: '/record/:id',
+        builder: (_, s) => RecordDetailScreen(recordId: s.pathParameters['id']!),
+        routes: [
+          GoRoute(
+            path: 'claim',
+            builder: (_, s) => ClaimScreen(recordId: s.pathParameters['id']!),
+          ),
+        ],
+      ),
+      // Store.
+      GoRoute(
+        path: '/product/:id',
+        builder: (_, s) => ProductScreen(productId: s.pathParameters['id']!),
+      ),
+      GoRoute(path: Routes.cart, builder: (_, _) => const CartScreen()),
+      GoRoute(
+        path: Routes.orders,
+        builder: (_, _) => const OrdersScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, s) => OrderDetailScreen(orderId: s.pathParameters['id']!),
+          ),
+        ],
+      ),
+      GoRoute(path: Routes.notifications, builder: (_, _) => const NotificationsScreen()),
+      GoRoute(path: Routes.search, builder: (_, _) => const SearchScreen()),
+      // Account.
+      GoRoute(path: Routes.editProfile, builder: (_, _) => const EditProfileScreen()),
+      GoRoute(path: Routes.addresses, builder: (_, _) => const AddressesScreen()),
+      GoRoute(
+        path: Routes.addressForm,
+        builder: (_, s) => AddressFormScreen(address: s.extra as Address?),
+      ),
+      GoRoute(path: Routes.paymentMethods, builder: (_, _) => const PaymentMethodsScreen()),
+      GoRoute(path: Routes.appSettings, builder: (_, _) => const AppSettingsScreen()),
+      GoRoute(path: Routes.help, builder: (_, _) => const HelpScreen()),
+      GoRoute(path: Routes.legal, builder: (_, _) => const LegalScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => ProShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.pro, builder: (_, _) => const ProHomeScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.proRequests, builder: (_, _) => const RequestsScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.proJobs, builder: (_, _) => const ProScheduleScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.proEarnings, builder: (_, _) => const EarningsScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.proMe, builder: (_, _) => const ProProfileTab())],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/pro/job/:id',
+        builder: (_, s) => ProJobScreen(bookingId: s.pathParameters['id']!),
+        routes: [
+          GoRoute(
+            path: 'complete',
+            builder: (_, s) => CompleteJobScreen(bookingId: s.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'chat',
+            builder: (_, s) => ChatScreen(bookingId: s.pathParameters['id']!, forPro: true),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/pro/accepted/:id',
+        builder: (_, s) => AcceptedScreen(bookingId: s.pathParameters['id']!),
+      ),
+      GoRoute(path: Routes.proClaims, builder: (_, _) => const ProClaimsScreen()),
+      GoRoute(path: Routes.proAvailability, builder: (_, _) => const AvailabilityScreen()),
+      GoRoute(path: Routes.proVerify, builder: (_, _) => const VerificationScreen()),
+      GoRoute(path: Routes.proSetup, builder: (_, _) => const ProSetupScreen()),
       GoRoute(path: Routes.staffOnly, builder: (_, _) => const StaffOnlyScreen()),
     ],
   );

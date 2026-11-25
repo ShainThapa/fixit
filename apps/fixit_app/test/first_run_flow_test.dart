@@ -1,4 +1,5 @@
 import 'package:fixit_app/app.dart';
+import 'package:fixit_app/common/maps.dart';
 import 'package:fixit_core/fixit_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,12 +35,23 @@ void main() {
           authRepositoryProvider.overrideWithValue(auth),
           profileRepositoryProvider.overrideWithValue(profileRepo),
           catalogueRepositoryProvider.overrideWithValue(FakeCatalogueRepository()),
+          // No GPS in tests: location is "unavailable", as when permission is refused.
+          locateDeviceProvider.overrideWithValue(() async => null),
+          ...customerOverrides(),
         ],
         child: const FixitApp(),
       ),
     );
     await tester.pumpAndSettle();
     return (auth, profileRepo);
+  }
+
+  /// Selects a role card, then confirms with Continue.
+  Future<void> chooseRole(WidgetTester tester, String role) async {
+    await tester.tap(find.text(role));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
   }
 
   testWidgets('new customer: onboarding → role → email code → profile → home', (tester) async {
@@ -52,8 +64,7 @@ void main() {
 
     // 2. Role choice.
     expect(find.text('How will you use Fixit?'), findsOneWidget);
-    await tester.tap(find.text('I need a service'));
-    await tester.pumpAndSettle();
+    await chooseRole(tester, 'I need a service');
 
     // 3. Email sign-in with validation.
     await tester.tap(find.text('Send code'));
@@ -80,20 +91,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Enter a Nepal mobile number starting with 97 or 98'), findsOneWidget);
 
-    await tester.enterText(find.widgetWithText(TextFormField, 'Full name'), 'Aasha Sharma');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Mobile number'), '984-123-4567');
-    await tester.tap(find.widgetWithText(DropdownButtonFormField<int>, 'Area'));
+    Future<void> enter(String key, String text) async {
+      final field = find.byKey(ValueKey(key));
+      await tester.scrollUntilVisible(field, 100, scrollable: find.byType(Scrollable).first);
+      await tester.enterText(field, text);
+    }
+
+    await enter('fullName', 'Aasha Sharma');
+    await enter('phone', '984-123-4567');
+    final area = find.byType(DropdownButtonFormField<int>);
+    await tester.ensureVisible(area);
+    await tester.pumpAndSettle();
+    await tester.tap(area);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Baneshwor').last);
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Ward / tole'),
-      'Ward 10, Shantinagar',
-    );
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Landmark *'),
-      'Opposite Everest Bank',
-    );
+    await enter('wardTole', 'Ward 10, Shantinagar');
+    await enter('landmark', 'Opposite Everest Bank');
+
+    // Optional map pin. Location is unavailable here (as when permission is
+    // refused), so the picker opens on the chosen area instead.
+    final pin = find.text('Pin on map');
+    await tester.ensureVisible(pin);
+    await tester.pumpAndSettle();
+    await tester.tap(pin);
+    await tester.pumpAndSettle();
+    expect(find.text('Pin your location'), findsOneWidget);
+    await tester.tap(find.text('Confirm location'));
+    await tester.pumpAndSettle();
+    expect(find.text('Move pin'), findsOneWidget);
+
     await tester.ensureVisible(save);
     await tester.tap(save);
     await tester.pumpAndSettle();
@@ -103,12 +130,14 @@ void main() {
     expect(saved.phone, '+9779841234567', reason: 'stored in E.164');
     expect(saved.address.areaId, 1);
     expect(saved.address.landmark, 'Opposite Everest Bank');
+    expect(saved.address.lat, closeTo(27.6915, 0.0001), reason: 'pin saved with the address');
+    expect(saved.address.lng, closeTo(85.3420, 0.0001));
 
     // 6. Customer home with categories from the catalogue + bottom nav.
     expect(find.text('Namaste, Aasha'), findsOneWidget);
     expect(find.text('Plumbing'), findsOneWidget);
     expect(find.textContaining('Baneshwor'), findsOneWidget);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byKey(const ValueKey('customerDock')), findsOneWidget);
   });
 
   testWidgets('language switch on the welcome screen shows Nepali', (tester) async {
@@ -124,8 +153,7 @@ void main() {
       prefs: {'settings.onboardingSeen': true},
       profiles: FakeProfileRepository(role: UserRole.professional, onboarded: true),
     );
-    await tester.tap(find.text('I provide services'));
-    await tester.pumpAndSettle();
+    await chooseRole(tester, 'I provide services');
 
     await tester.enterText(find.byType(TextFormField).first, 'demo.pro@fixit.test');
     await tester.tap(find.text('Demo account (testing only)'));
@@ -134,13 +162,17 @@ void main() {
     await tester.tap(find.widgetWithText(OutlinedButton, 'Sign in'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Dashboard'), findsOneWidget);
-    expect(find.textContaining('Not submitted yet'), findsOneWidget);
+    expect(find.text('Fixit Pro'), findsOneWidget);
+    expect(find.byKey(const ValueKey('proDock')), findsOneWidget);
 
-    // Signing out returns to the welcome screen.
-    final signOut = find.text('Sign out');
-    await tester.ensureVisible(signOut);
+    // Signing out (Profile tab) returns to the welcome screen.
+    await tester.tap(find.byTooltip('Profile'));
+    await tester.pumpAndSettle();
+    final signOut = find.widgetWithText(OutlinedButton, 'Sign out');
+    await tester.scrollUntilVisible(signOut, 300, scrollable: find.byType(Scrollable).first);
     await tester.tap(signOut);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign out'));
     await tester.pumpAndSettle();
     expect(find.text('How will you use Fixit?'), findsOneWidget);
   });
@@ -151,8 +183,7 @@ void main() {
       prefs: {'settings.onboardingSeen': true},
       profiles: FakeProfileRepository(role: UserRole.admin, onboarded: true),
     );
-    await tester.tap(find.text('I need a service'));
-    await tester.pumpAndSettle();
+    await chooseRole(tester, 'I need a service');
     await tester.enterText(find.byType(TextFormField).first, 'demo.admin@fixit.test');
     await tester.tap(find.text('Demo account (testing only)'));
     await tester.pumpAndSettle();
@@ -165,8 +196,7 @@ void main() {
 
   Future<void> demoSignIn(WidgetTester tester, {String password = 'FixitDemo2026!'}) async {
     // On small phones at large text these sit below the fold (not built yet).
-    Future<void> reveal(Finder f) =>
-        tester.scrollUntilVisible(f, 100, scrollable: find.byType(Scrollable).first);
+    Future<void> reveal(Finder f) => tester.scrollUntilVisible(f, 100, scrollable: find.byType(Scrollable).first);
     Future<void> tap(Finder f) async {
       await reveal(f);
       await tester.pumpAndSettle();
@@ -175,7 +205,12 @@ void main() {
     }
 
     await tap(find.text('I need a service'));
-    await tester.enterText(find.byType(TextFormField).first, 'demo.customer@fixit.test');
+    // Continue sits in the fixed bottom dock, outside the scrolling list.
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    final email = find.byKey(const ValueKey('email'));
+    await reveal(email);
+    await tester.enterText(email, 'demo.customer@fixit.test');
     await tap(find.text('Demo account (testing only)'));
     final passwordField = find.widgetWithText(TextFormField, 'Password');
     await reveal(passwordField);
@@ -189,33 +224,33 @@ void main() {
     expect(find.text('Required'), findsOneWidget);
   });
 
-  testWidgets('category tiles say booking is coming instead of doing nothing', (tester) async {
-    await pumpApp(
-      tester,
-      prefs: {'settings.onboardingSeen': true},
-      profiles: FakeProfileRepository(onboarded: true),
-    );
+  testWidgets('a category tile opens its services with NPR price ranges', (tester) async {
+    await pumpApp(tester, prefs: {'settings.onboardingSeen': true}, profiles: FakeProfileRepository(onboarded: true));
     await demoSignIn(tester);
     await tester.tap(find.text('Plumbing'));
-    await tester.pump();
-    expect(find.text('Coming in phase 2'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('What do you need in Plumbing?'), findsOneWidget);
+    expect(find.text('Leaking tap'), findsOneWidget);
+    expect(find.text('रु 500 – 1,200'), findsOneWidget);
   });
 
   testWidgets('onboarding and home fit at 200% text on a small phone', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2.0;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     // 360 x 640 dp.
-    await pumpApp(
-      tester,
-      physicalSize: const Size(900, 1600),
-      profiles: FakeProfileRepository(onboarded: true),
-    );
+    await pumpApp(tester, physicalSize: const Size(900, 1600), profiles: FakeProfileRepository(onboarded: true));
     expect(tester.takeException(), isNull, reason: 'onboarding slide overflowed');
 
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
     await demoSignIn(tester);
+    await tester.scrollUntilVisible(find.text('Plumbing'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.text('Plumbing'), findsOneWidget);
-    expect(tester.takeException(), isNull, reason: 'home overflowed');
+    // Scroll the whole home screen; nothing may overflow at 200%.
+    for (var i = 0; i < 12; i++) {
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'home overflowed');
+    }
   });
 }
