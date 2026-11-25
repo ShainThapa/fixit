@@ -1,0 +1,174 @@
+import 'package:fixit_app/app.dart';
+import 'package:fixit_core/fixit_core.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fakes.dart';
+
+/// Signed-in professional journeys against in-memory fakes.
+void main() {
+  setUp(() => FixitTheme.useGoogleFonts = false);
+
+  Future<void> pumpPro(WidgetTester tester, FakeProRepository pro) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'settings.onboardingSeen': true});
+    final sp = await SharedPreferences.getInstance();
+    final auth = FakeAuthRepository();
+    await auth.signInWithPassword(email: 'demo.pro@fixit.test', password: 'FixitDemo2026!');
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(sp),
+          supabaseConfiguredProvider.overrideWithValue(true),
+          authRepositoryProvider.overrideWithValue(auth),
+          profileRepositoryProvider.overrideWithValue(
+            FakeProfileRepository(role: UserRole.professional, onboarded: true),
+          ),
+          catalogueRepositoryProvider.overrideWithValue(FakeCatalogueRepository()),
+          ...customerOverrides(pro: pro),
+        ],
+        child: const FixitApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tapText(WidgetTester tester, String text) async {
+    expect(find.text(text), findsWidgets, reason: 'looking for "$text"');
+    final f = find.text(text).last;
+    await tester.ensureVisible(f);
+    await tester.pumpAndSettle();
+    await tester.tap(f);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> openTab(WidgetTester tester, String tooltip) async {
+    await tester.tap(find.byTooltip(tooltip).first);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('accept a request: confirm sheet → appointment confirmed', (tester) async {
+    final pro = FakeProRepository();
+    await pumpPro(tester, pro);
+
+    await openTab(tester, 'Requests');
+    expect(find.text('Customer requests'), findsOneWidget);
+    expect(find.text('Motor / pump repair'), findsOneWidget);
+    expect(find.text('रु 1,020 – 3,400'), findsOneWidget, reason: 'payout after commission');
+    await tapText(tester, 'Accept');
+
+    expect(find.text('Confirm booking acceptance'), findsOneWidget);
+    final confirm = find.widgetWithText(FilledButton, 'Confirm booking');
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull, reason: 'needs the commitment tick');
+    await tester.scrollUntilVisible(find.byType(Checkbox), 200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.byType(Checkbox));
+    await tester.pumpAndSettle();
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+
+    expect(pro.responses.single.accept, isTrue);
+    expect(find.text('Appointment confirmed!'), findsOneWidget);
+  });
+
+  testWidgets('reject a request with a reason', (tester) async {
+    final pro = FakeProRepository();
+    await pumpPro(tester, pro);
+    await openTab(tester, 'Requests');
+    await tapText(tester, 'Reject');
+    await tapText(tester, 'Too far');
+    await tapText(tester, 'Reject request');
+    expect(pro.responses.single.accept, isFalse);
+    expect(pro.responses.single.reason, RejectReason.tooFar);
+  });
+
+  testWidgets('job steps: start travel → arrived → start work → completion form', (tester) async {
+    final pro = FakeProRepository(
+      requests: [],
+      jobs: [fakeProJob(status: BookingStatus.accepted, offer: OfferStatus.accepted)],
+    );
+    await pumpPro(tester, pro);
+
+    await openTab(tester, 'Bookings');
+    await tapText(tester, 'Motor / pump repair');
+    await tapText(tester, 'Start travel · On my way');
+    await tapText(tester, "I've arrived");
+    await tapText(tester, 'Start work');
+    expect(pro.statuses, ['on_the_way', 'arrived', 'in_progress']);
+
+    await tapText(tester, 'Complete job');
+    expect(find.text('Scope of work'), findsOneWidget);
+    await tapText(tester, 'no pressure');
+    await tester.enterText(find.byKey(const ValueKey('labour')), '1500');
+    await tester.pumpAndSettle();
+    // No "after" photo yet: the form refuses to submit.
+    await tapText(tester, 'Complete job & create invoice');
+    expect(find.text('Add at least one "after" photo'), findsOneWidget);
+    expect(pro.completions, isEmpty);
+  });
+
+  testWidgets('availability: turn Saturday on and save', (tester) async {
+    final pro = FakeProRepository();
+    await pumpPro(tester, pro);
+    await tapText(tester, 'Availability');
+    expect(find.text('Weekly hours'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Saturday'), 200, scrollable: find.byType(Scrollable).first);
+    final saturday = find.ancestor(of: find.text('Saturday'), matching: find.byType(Row)).first;
+    await tester.ensureVisible(saturday);
+    await tester.tap(find.descendant(of: saturday, matching: find.byType(Switch)));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Save availability');
+    expect(pro.savedRanges!.where((r) => r.weekday == 6), hasLength(1));
+    expect(pro.savedRanges, hasLength(7));
+  });
+
+  testWidgets('verification: trades + areas, documents, submit', (tester) async {
+    final pro = FakeProRepository(verification: VerificationStatus.draft, requests: []);
+    await pumpPro(tester, pro);
+    expect(find.textContaining('Not submitted yet'), findsOneWidget);
+    await tapText(tester, 'Get verified');
+    await tapText(tester, 'Continue');
+    await tapText(tester, 'Plumbing');
+    await tapText(tester, 'Baneshwor');
+    await tapText(tester, 'Continue');
+    expect(pro.cats, {1});
+    expect(pro.areas, {1});
+    expect(find.text('Upload documents'), findsWidgets);
+    // Uploading needs the camera/gallery; simulate the three required files.
+    for (final t in DocumentType.values.where((t) => t.required)) {
+      pro.docs[t.code] = 'p';
+    }
+    // Step back and forward: saving the trades step re-reads the documents.
+    await tester.tap(find.byTooltip('Back').first);
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Continue');
+    await tapText(tester, 'Submit for review');
+    expect(pro.submitted, isTrue);
+  });
+
+  testWidgets('Fixit Team member: assigned jobs and work log, no offers', (tester) async {
+    final pro = FakeProRepository(
+      team: true,
+      requests: [],
+      jobs: [fakeProJob(status: BookingStatus.accepted, offer: null)],
+    );
+    await pumpPro(tester, pro);
+    expect(find.byTooltip('Assigned'), findsOneWidget);
+    expect(find.byTooltip('Work log'), findsOneWidget);
+    await openTab(tester, 'Assigned');
+    expect(find.text('Assigned jobs'), findsOneWidget);
+    await openTab(tester, 'Work log');
+    expect(find.text('Work log'), findsWidgets);
+  });
+
+  testWidgets('every pro tab opens without errors', (tester) async {
+    await pumpPro(tester, FakeProRepository());
+    for (final tab in ['Requests', 'Bookings', 'Earnings', 'Profile', 'Home']) {
+      await openTab(tester, tab);
+      expect(tester.takeException(), isNull, reason: tab);
+    }
+  });
+}
