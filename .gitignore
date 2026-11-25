@@ -65,8 +65,7 @@ local.properties
 # Office lock files
 ~$*
 
-# Firebase client config: regenerate with `flutterfire configure` (see README)
-**/google-services.json
-**/GoogleService-Info.plist
-apps/fixit_app/lib/firebase_options.dart
-apps/fixit_app/web/firebase-messaging-sw.js
+# Firebase client config (google-services.json, firebase_options.dart, ...) IS
+# committed: it identifies the app and is not secret, and the app does not
+# compile without it. The service-account key is secret and lives only in
+# supabase/functions/.env (ignored above by `.env`).
