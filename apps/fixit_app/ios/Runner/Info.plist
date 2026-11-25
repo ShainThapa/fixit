@@ -2,6 +2,17 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Fixit shares your location with the customer only while you are on the way to their job.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take photos of the problem, the finished work and your documents.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose photos of the problem, the finished work and your documents.</string>
 	<!-- Google sign-in returns here: np.fixit.app://login-callback -->
 	<key>CFBundleURLTypes</key>
 	<array>
