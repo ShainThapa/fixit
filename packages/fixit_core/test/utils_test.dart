@@ -4,13 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('NepalPhone', () {
     test('accepts 98/97 mobiles with or without +977', () {
-      for (final n in [
-        '9841234567',
-        '9712345678',
-        '+977 984-123-4567',
-        '009779801234567',
-        '9779801234567',
-      ]) {
+      for (final n in ['9841234567', '9712345678', '+977 984-123-4567', '009779801234567', '9779801234567']) {
         expect(NepalPhone.isValidMobile(n), isTrue, reason: n);
       }
     });
@@ -56,11 +50,7 @@ void main() {
         BookingStatus.closed,
       ];
       for (var i = 0; i < path.length - 1; i++) {
-        expect(
-          path[i].canTransitionTo(path[i + 1]),
-          isTrue,
-          reason: '${path[i]} -> ${path[i + 1]}',
-        );
+        expect(path[i].canTransitionTo(path[i + 1]), isTrue, reason: '${path[i]} -> ${path[i + 1]}');
       }
     });
 

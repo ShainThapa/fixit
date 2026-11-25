@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ServiceArea {
 
- int get id; District get district; String get name; String? get nameNe;
+ int get id; District get district; String get name; String? get nameNe; double? get lat; double? get lng;
 /// Create a copy of ServiceArea
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ServiceAreaCopyWith<ServiceArea> get copyWith => _$ServiceAreaCopyWithImpl<Serv
 @override
 bool operator ==(Object other) {
   final _this = this as ServiceArea;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServiceArea&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.district, _this.district) || other.district == _this.district)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.nameNe, _this.nameNe) || other.nameNe == _this.nameNe));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServiceArea&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.district, _this.district) || other.district == _this.district)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.nameNe, _this.nameNe) || other.nameNe == _this.nameNe)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lng, _this.lng) || other.lng == _this.lng));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ServiceArea;
-  return Object.hash(runtimeType,_this.id,_this.district,_this.name,_this.nameNe);
+  return Object.hash(runtimeType,_this.id,_this.district,_this.name,_this.nameNe,_this.lat,_this.lng);
 }
 
 @override
 String toString() {
   final _this = this as ServiceArea;
-  return 'ServiceArea(id: ${_this.id}, district: ${_this.district}, name: ${_this.name}, nameNe: ${_this.nameNe})';
+  return 'ServiceArea(id: ${_this.id}, district: ${_this.district}, name: ${_this.name}, nameNe: ${_this.nameNe}, lat: ${_this.lat}, lng: ${_this.lng})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ServiceAreaCopyWith<$Res>  {
   factory $ServiceAreaCopyWith(ServiceArea value, $Res Function(ServiceArea) _then) = _$ServiceAreaCopyWithImpl;
 @useResult
 $Res call({
- int id, District district, String name, String? nameNe
+ int id, District district, String name, String? nameNe, double? lat, double? lng
 });
 
 
@@ -71,13 +71,15 @@ class _$ServiceAreaCopyWithImpl<$Res>
 
 /// Create a copy of ServiceArea
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? district = null,Object? name = null,Object? nameNe = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? district = null,Object? name = null,Object? nameNe = freezed,Object? lat = freezed,Object? lng = freezed,}) {
   return _then(ServiceArea(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,district: null == district ? _self.district : district // ignore: cast_nullable_to_non_nullable
 as District,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,nameNe: freezed == nameNe ? _self.nameNe : nameNe // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
+as double?,lng: freezed == lng ? _self.lng : lng // ignore: cast_nullable_to_non_nullable
+as double?,
   ));
 }
 
@@ -162,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  District district,  String name,  String? nameNe)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  District district,  String name,  String? nameNe,  double? lat,  double? lng)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ServiceArea() when $default != null:
-return $default(_that.id,_that.district,_that.name,_that.nameNe);case _:
+return $default(_that.id,_that.district,_that.name,_that.nameNe,_that.lat,_that.lng);case _:
   return orElse();
 
 }
@@ -183,10 +185,10 @@ return $default(_that.id,_that.district,_that.name,_that.nameNe);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  District district,  String name,  String? nameNe)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  District district,  String name,  String? nameNe,  double? lat,  double? lng)  $default,) {final _that = this;
 switch (_that) {
 case _ServiceArea():
-return $default(_that.id,_that.district,_that.name,_that.nameNe);case _:
+return $default(_that.id,_that.district,_that.name,_that.nameNe,_that.lat,_that.lng);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +205,10 @@ return $default(_that.id,_that.district,_that.name,_that.nameNe);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  District district,  String name,  String? nameNe)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  District district,  String name,  String? nameNe,  double? lat,  double? lng)?  $default,) {final _that = this;
 switch (_that) {
 case _ServiceArea() when $default != null:
-return $default(_that.id,_that.district,_that.name,_that.nameNe);case _:
+return $default(_that.id,_that.district,_that.name,_that.nameNe,_that.lat,_that.lng);case _:
   return null;
 
 }
@@ -218,13 +220,15 @@ return $default(_that.id,_that.district,_that.name,_that.nameNe);case _:
 @JsonSerializable()
 
 class _ServiceArea extends ServiceArea {
-  const _ServiceArea({required this.id, required this.district, required this.name, this.nameNe}): super._();
+  const _ServiceArea({required this.id, required this.district, required this.name, this.nameNe, this.lat, this.lng}): super._();
   factory _ServiceArea.fromJson(Map<String, dynamic> json) => _$ServiceAreaFromJson(json);
 
 @override final  int id;
 @override final  District district;
 @override final  String name;
 @override final  String? nameNe;
+@override final  double? lat;
+@override final  double? lng;
 
 /// Create a copy of ServiceArea
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ServiceArea&&(identical(other.id, id) || other.id == id)&&(identical(other.district, district) || other.district == district)&&(identical(other.name, name) || other.name == name)&&(identical(other.nameNe, nameNe) || other.nameNe == nameNe));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ServiceArea&&(identical(other.id, id) || other.id == id)&&(identical(other.district, district) || other.district == district)&&(identical(other.name, name) || other.name == name)&&(identical(other.nameNe, nameNe) || other.nameNe == nameNe)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,district,name,nameNe);
+    return Object.hash(runtimeType,id,district,name,nameNe,lat,lng);
 }
 
 @override
 String toString() {
-    return 'ServiceArea(id: $id, district: $district, name: $name, nameNe: $nameNe)';
+    return 'ServiceArea(id: $id, district: $district, name: $name, nameNe: $nameNe, lat: $lat, lng: $lng)';
 }
 
 
@@ -261,7 +265,7 @@ abstract mixin class _$ServiceAreaCopyWith<$Res> implements $ServiceAreaCopyWith
   factory _$ServiceAreaCopyWith(_ServiceArea value, $Res Function(_ServiceArea) _then) = __$ServiceAreaCopyWithImpl;
 @override @useResult
 $Res call({
- int id, District district, String name, String? nameNe
+ int id, District district, String name, String? nameNe, double? lat, double? lng
 });
 
 
@@ -278,13 +282,15 @@ class __$ServiceAreaCopyWithImpl<$Res>
 
 /// Create a copy of ServiceArea
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? district = null,Object? name = null,Object? nameNe = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? district = null,Object? name = null,Object? nameNe = freezed,Object? lat = freezed,Object? lng = freezed,}) {
   return _then(_ServiceArea(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,district: null == district ? _self.district : district // ignore: cast_nullable_to_non_nullable
 as District,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,nameNe: freezed == nameNe ? _self.nameNe : nameNe // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
+as double?,lng: freezed == lng ? _self.lng : lng // ignore: cast_nullable_to_non_nullable
+as double?,
   ));
 }
 
@@ -582,7 +588,9 @@ as int,
 /// @nodoc
 mixin _$Service {
 
- int get id; int get categoryId; String get name; String? get nameNe; int get priceMin; int get priceMax; int get defaultWarrantyDays;
+ int get id; int get categoryId; String get name; String? get nameNe; int get priceMin; int get priceMax; int get defaultWarrantyDays;/// Price when Fixit Team does the job (null = same range).
+ int? get fixitTeamPrice;/// Quick-pick problem chips, e.g. "leaking", "no water".
+ List<String> get quickChips;
 /// Create a copy of Service
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -596,20 +604,20 @@ $ServiceCopyWith<Service> get copyWith => _$ServiceCopyWithImpl<Service>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Service;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Service&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.nameNe, _this.nameNe) || other.nameNe == _this.nameNe)&&(identical(other.priceMin, _this.priceMin) || other.priceMin == _this.priceMin)&&(identical(other.priceMax, _this.priceMax) || other.priceMax == _this.priceMax)&&(identical(other.defaultWarrantyDays, _this.defaultWarrantyDays) || other.defaultWarrantyDays == _this.defaultWarrantyDays));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Service&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.nameNe, _this.nameNe) || other.nameNe == _this.nameNe)&&(identical(other.priceMin, _this.priceMin) || other.priceMin == _this.priceMin)&&(identical(other.priceMax, _this.priceMax) || other.priceMax == _this.priceMax)&&(identical(other.defaultWarrantyDays, _this.defaultWarrantyDays) || other.defaultWarrantyDays == _this.defaultWarrantyDays)&&(identical(other.fixitTeamPrice, _this.fixitTeamPrice) || other.fixitTeamPrice == _this.fixitTeamPrice)&&const DeepCollectionEquality().equals(other.quickChips, _this.quickChips));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Service;
-  return Object.hash(runtimeType,_this.id,_this.categoryId,_this.name,_this.nameNe,_this.priceMin,_this.priceMax,_this.defaultWarrantyDays);
+  return Object.hash(runtimeType,_this.id,_this.categoryId,_this.name,_this.nameNe,_this.priceMin,_this.priceMax,_this.defaultWarrantyDays,_this.fixitTeamPrice,const DeepCollectionEquality().hash(_this.quickChips));
 }
 
 @override
 String toString() {
   final _this = this as Service;
-  return 'Service(id: ${_this.id}, categoryId: ${_this.categoryId}, name: ${_this.name}, nameNe: ${_this.nameNe}, priceMin: ${_this.priceMin}, priceMax: ${_this.priceMax}, defaultWarrantyDays: ${_this.defaultWarrantyDays})';
+  return 'Service(id: ${_this.id}, categoryId: ${_this.categoryId}, name: ${_this.name}, nameNe: ${_this.nameNe}, priceMin: ${_this.priceMin}, priceMax: ${_this.priceMax}, defaultWarrantyDays: ${_this.defaultWarrantyDays}, fixitTeamPrice: ${_this.fixitTeamPrice}, quickChips: ${_this.quickChips})';
 }
 
 
@@ -620,7 +628,7 @@ abstract mixin class $ServiceCopyWith<$Res>  {
   factory $ServiceCopyWith(Service value, $Res Function(Service) _then) = _$ServiceCopyWithImpl;
 @useResult
 $Res call({
- int id, int categoryId, String name, String? nameNe, int priceMin, int priceMax, int defaultWarrantyDays
+ int id, int categoryId, String name, String? nameNe, int priceMin, int priceMax, int defaultWarrantyDays, int? fixitTeamPrice, List<String> quickChips
 });
 
 
@@ -637,7 +645,7 @@ class _$ServiceCopyWithImpl<$Res>
 
 /// Create a copy of Service
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = null,Object? name = null,Object? nameNe = freezed,Object? priceMin = null,Object? priceMax = null,Object? defaultWarrantyDays = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = null,Object? name = null,Object? nameNe = freezed,Object? priceMin = null,Object? priceMax = null,Object? defaultWarrantyDays = null,Object? fixitTeamPrice = freezed,Object? quickChips = null,}) {
   return _then(Service(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
@@ -646,7 +654,9 @@ as String,nameNe: freezed == nameNe ? _self.nameNe : nameNe // ignore: cast_null
 as String?,priceMin: null == priceMin ? _self.priceMin : priceMin // ignore: cast_nullable_to_non_nullable
 as int,priceMax: null == priceMax ? _self.priceMax : priceMax // ignore: cast_nullable_to_non_nullable
 as int,defaultWarrantyDays: null == defaultWarrantyDays ? _self.defaultWarrantyDays : defaultWarrantyDays // ignore: cast_nullable_to_non_nullable
-as int,
+as int,fixitTeamPrice: freezed == fixitTeamPrice ? _self.fixitTeamPrice : fixitTeamPrice // ignore: cast_nullable_to_non_nullable
+as int?,quickChips: null == quickChips ? _self.quickChips : quickChips // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -731,10 +741,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  String? nameNe,  int priceMin,  int priceMax,  int defaultWarrantyDays)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  String? nameNe,  int priceMin,  int priceMax,  int defaultWarrantyDays,  int? fixitTeamPrice,  List<String> quickChips)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Service() when $default != null:
-return $default(_that.id,_that.categoryId,_that.name,_that.nameNe,_that.priceMin,_that.priceMax,_that.defaultWarrantyDays);case _:
+return $default(_that.id,_that.categoryId,_that.name,_that.nameNe,_that.priceMin,_that.priceMax,_that.defaultWarrantyDays,_that.fixitTeamPrice,_that.quickChips);case _:
   return orElse();
 
 }
@@ -752,10 +762,10 @@ return $default(_that.id,_that.categoryId,_that.name,_that.nameNe,_that.priceMin
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  String? nameNe,  int priceMin,  int priceMax,  int defaultWarrantyDays)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  String? nameNe,  int priceMin,  int priceMax,  int defaultWarrantyDays,  int? fixitTeamPrice,  List<String> quickChips)  $default,) {final _that = this;
 switch (_that) {
 case _Service():
-return $default(_that.id,_that.categoryId,_that.name,_that.nameNe,_that.priceMin,_that.priceMax,_that.defaultWarrantyDays);case _:
+return $default(_that.id,_that.categoryId,_that.name,_that.nameNe,_that.priceMin,_that.priceMax,_that.defaultWarrantyDays,_that.fixitTeamPrice,_that.quickChips);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -772,10 +782,10 @@ return $default(_that.id,_that.categoryId,_that.name,_that.nameNe,_that.priceMin
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int categoryId,  String name,  String? nameNe,  int priceMin,  int priceMax,  int defaultWarrantyDays)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int categoryId,  String name,  String? nameNe,  int priceMin,  int priceMax,  int defaultWarrantyDays,  int? fixitTeamPrice,  List<String> quickChips)?  $default,) {final _that = this;
 switch (_that) {
 case _Service() when $default != null:
-return $default(_that.id,_that.categoryId,_that.name,_that.nameNe,_that.priceMin,_that.priceMax,_that.defaultWarrantyDays);case _:
+return $default(_that.id,_that.categoryId,_that.name,_that.nameNe,_that.priceMin,_that.priceMax,_that.defaultWarrantyDays,_that.fixitTeamPrice,_that.quickChips);case _:
   return null;
 
 }
@@ -787,7 +797,7 @@ return $default(_that.id,_that.categoryId,_that.name,_that.nameNe,_that.priceMin
 @JsonSerializable()
 
 class _Service extends Service {
-  const _Service({required this.id, required this.categoryId, required this.name, this.nameNe, required this.priceMin, required this.priceMax, this.defaultWarrantyDays = 30}): super._();
+  const _Service({required this.id, required this.categoryId, required this.name, this.nameNe, required this.priceMin, required this.priceMax, this.defaultWarrantyDays = 30, this.fixitTeamPrice,  List<String> quickChips = const <String>[]}): _quickChips = quickChips,super._();
   factory _Service.fromJson(Map<String, dynamic> json) => _$ServiceFromJson(json);
 
 @override final  int id;
@@ -797,6 +807,17 @@ class _Service extends Service {
 @override final  int priceMin;
 @override final  int priceMax;
 @override@JsonKey() final  int defaultWarrantyDays;
+/// Price when Fixit Team does the job (null = same range).
+@override final  int? fixitTeamPrice;
+/// Quick-pick problem chips, e.g. "leaking", "no water".
+ final  List<String> _quickChips;
+/// Quick-pick problem chips, e.g. "leaking", "no water".
+@override@JsonKey() List<String> get quickChips {
+  if (_quickChips is EqualUnmodifiableListView) return _quickChips;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_quickChips);
+}
+
 
 /// Create a copy of Service
 /// with the given fields replaced by the non-null parameter values.
@@ -811,18 +832,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Service&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.name, name) || other.name == name)&&(identical(other.nameNe, nameNe) || other.nameNe == nameNe)&&(identical(other.priceMin, priceMin) || other.priceMin == priceMin)&&(identical(other.priceMax, priceMax) || other.priceMax == priceMax)&&(identical(other.defaultWarrantyDays, defaultWarrantyDays) || other.defaultWarrantyDays == defaultWarrantyDays));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Service&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.name, name) || other.name == name)&&(identical(other.nameNe, nameNe) || other.nameNe == nameNe)&&(identical(other.priceMin, priceMin) || other.priceMin == priceMin)&&(identical(other.priceMax, priceMax) || other.priceMax == priceMax)&&(identical(other.defaultWarrantyDays, defaultWarrantyDays) || other.defaultWarrantyDays == defaultWarrantyDays)&&(identical(other.fixitTeamPrice, fixitTeamPrice) || other.fixitTeamPrice == fixitTeamPrice)&&const DeepCollectionEquality().equals(other.quickChips, _quickChips));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,categoryId,name,nameNe,priceMin,priceMax,defaultWarrantyDays);
+    return Object.hash(runtimeType,id,categoryId,name,nameNe,priceMin,priceMax,defaultWarrantyDays,fixitTeamPrice,const DeepCollectionEquality().hash(_quickChips));
 }
 
 @override
 String toString() {
-    return 'Service(id: $id, categoryId: $categoryId, name: $name, nameNe: $nameNe, priceMin: $priceMin, priceMax: $priceMax, defaultWarrantyDays: $defaultWarrantyDays)';
+    return 'Service(id: $id, categoryId: $categoryId, name: $name, nameNe: $nameNe, priceMin: $priceMin, priceMax: $priceMax, defaultWarrantyDays: $defaultWarrantyDays, fixitTeamPrice: $fixitTeamPrice, quickChips: $quickChips)';
 }
 
 
@@ -833,7 +854,7 @@ abstract mixin class _$ServiceCopyWith<$Res> implements $ServiceCopyWith<$Res> {
   factory _$ServiceCopyWith(_Service value, $Res Function(_Service) _then) = __$ServiceCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int categoryId, String name, String? nameNe, int priceMin, int priceMax, int defaultWarrantyDays
+ int id, int categoryId, String name, String? nameNe, int priceMin, int priceMax, int defaultWarrantyDays, int? fixitTeamPrice, List<String> quickChips
 });
 
 
@@ -850,7 +871,7 @@ class __$ServiceCopyWithImpl<$Res>
 
 /// Create a copy of Service
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? categoryId = null,Object? name = null,Object? nameNe = freezed,Object? priceMin = null,Object? priceMax = null,Object? defaultWarrantyDays = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? categoryId = null,Object? name = null,Object? nameNe = freezed,Object? priceMin = null,Object? priceMax = null,Object? defaultWarrantyDays = null,Object? fixitTeamPrice = freezed,Object? quickChips = null,}) {
   return _then(_Service(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
@@ -859,7 +880,9 @@ as String,nameNe: freezed == nameNe ? _self.nameNe : nameNe // ignore: cast_null
 as String?,priceMin: null == priceMin ? _self.priceMin : priceMin // ignore: cast_nullable_to_non_nullable
 as int,priceMax: null == priceMax ? _self.priceMax : priceMax // ignore: cast_nullable_to_non_nullable
 as int,defaultWarrantyDays: null == defaultWarrantyDays ? _self.defaultWarrantyDays : defaultWarrantyDays // ignore: cast_nullable_to_non_nullable
-as int,
+as int,fixitTeamPrice: freezed == fixitTeamPrice ? _self.fixitTeamPrice : fixitTeamPrice // ignore: cast_nullable_to_non_nullable
+as int?,quickChips: null == quickChips ? _self._quickChips : quickChips // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

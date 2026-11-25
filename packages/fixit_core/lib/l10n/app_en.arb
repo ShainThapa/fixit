@@ -2,7 +2,6 @@
   "@@locale": "en",
   "appName": "Fixit",
   "tagline": "Verified home services, on record.",
-
   "onboarding1Title": "Find a verified pro",
   "onboarding1Body": "See exactly what was checked about every professional, and when.",
   "onboarding2Title": "Track the job live",
@@ -12,13 +11,11 @@
   "skip": "Skip",
   "next": "Next",
   "getStarted": "Get started",
-
   "welcomeTitle": "How will you use Fixit?",
   "roleCustomerTitle": "I need a service",
   "roleCustomerBody": "Book plumbers, electricians, cleaners and more.",
   "roleProTitle": "I provide services",
   "roleProBody": "Get jobs near you and build your verified profile.",
-
   "signInTitle": "Sign in",
   "signInSubtitle": "We'll email you a 6-digit code. No password needed.",
   "emailLabel": "Email",
@@ -29,16 +26,20 @@
   "demoLoginTitle": "Demo account (testing only)",
   "passwordLabel": "Password",
   "signIn": "Sign in",
-
   "verifyTitle": "Enter your code",
   "verifyBody": "We sent a 6-digit code to {email}.",
-  "@verifyBody": {"placeholders": {"email": {"type": "String"}}},
+  "@verifyBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "codeLabel": "6-digit code",
   "codeInvalid": "The code has 6 digits",
   "verify": "Verify",
   "resendCode": "Send a new code",
   "codeSent": "Code sent",
-
   "profileSetupTitle": "Set up your profile",
   "fullNameLabel": "Full name",
   "fieldRequired": "Required",
@@ -57,29 +58,43 @@
   "landmarkHelp": "Helps the professional find your home",
   "saveAndContinue": "Save and continue",
   "privacyNotice": "Your data is handled under Nepal's Privacy Act 2018 (Individual Privacy Act, 2075).",
-
   "districtKathmandu": "Kathmandu",
   "districtLalitpur": "Lalitpur",
   "districtBhaktapur": "Bhaktapur",
-
   "greeting": "Namaste, {name}",
-  "@greeting": {"placeholders": {"name": {"type": "String"}}},
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "searchHint": "What needs fixing?",
   "categoriesTitle": "Services",
   "warrantiesExpiringTitle": "Warranties expiring soon",
   "noWarrantiesExpiring": "Nothing expiring in the next 7 days.",
   "rewardsTitle": "Rewards",
   "rewardsPoints": "{points} points",
-  "@rewardsPoints": {"placeholders": {"points": {"type": "int"}}},
-
+  "@rewardsPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "navHome": "Home",
   "navBookings": "Bookings",
   "navRecords": "Records",
   "navStore": "Store",
   "navProfile": "Profile",
   "comingInPhase": "Coming in phase {phase}",
-  "@comingInPhase": {"placeholders": {"phase": {"type": "String"}}},
-
+  "@comingInPhase": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
   "settingsTitle": "Settings",
   "appearance": "Appearance",
   "themeSystem": "System",
@@ -88,13 +103,11 @@
   "english": "English",
   "nepali": "नेपाली",
   "signOut": "Sign out",
-
   "noCategories": "No services are available yet. Pull down to refresh.",
   "loading": "Loading",
   "retry": "Retry",
   "errorGeneric": "Something went wrong.",
   "errorOffline": "You're offline. Check your connection and try again.",
-
   "proDashboardTitle": "Dashboard",
   "verificationTitle": "Verification",
   "verificationDraft": "Not submitted yet. Upload your documents to start receiving jobs.",
@@ -104,10 +117,1626 @@
   "verificationRejected": "Not approved.",
   "fixitTeamBadge": "Fixit Team",
   "fixitTeamBadgeLong": "Employed and trained by Fixit",
-
   "staffOnlyTitle": "Use the admin console",
   "staffOnlyBody": "Admin accounts sign in to the Fixit admin console on the web, not this app.",
-
   "configMissingTitle": "Fixit isn't configured",
-  "configMissingBody": "This build has no Supabase settings. Run it with:\nflutter run --dart-define-from-file=.env"
+  "configMissingBody": "This build has no Supabase settings. Run it with:\nflutter run --dart-define-from-file=.env",
+  "continueLabel": "Continue",
+  "back": "Back",
+  "alreadyHaveAccount": "Already have an account?",
+  "welcomeSubtitle": "Choose the experience that's right for you.",
+  "orContinueWithEmail": "or continue with email",
+  "secureNetwork": "Encrypted & verified service network",
+  "illoPlumbing": "Plumbing",
+  "illoElectrical": "Electrical",
+  "illoVerifiedPros": "Verified pros",
+  "illoRecordSaved": "Invoice & warranty saved",
+  "stepRequested": "Request",
+  "stepAccepted": "Accepted",
+  "stepOnTheWay": "On the way",
+  "stepRepairing": "Repairing",
+  "stepDone": "Done",
+  "profileSetupSubtitle": "This helps us personalise your Fixit home service experience.",
+  "seeAll": "See all",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "yesterday": "Yesterday",
+  "ok": "OK",
+  "yes": "Yes",
+  "no": "No",
+  "cancel": "Cancel",
+  "save": "Save",
+  "saved": "Saved",
+  "edit": "Edit",
+  "delete": "Delete",
+  "remove": "Remove",
+  "apply": "Apply",
+  "change": "Change",
+  "send": "Send",
+  "view": "View",
+  "all": "All",
+  "free": "Free",
+  "home": "Home",
+  "search": "Search",
+  "book": "Book",
+  "bookNow": "Book now",
+  "claim": "Claim",
+  "redeem": "Redeem",
+  "points": "Points",
+  "pts": "pts",
+  "total": "Total",
+  "subtotal": "Subtotal",
+  "discount": "Discount",
+  "paid": "Paid",
+  "decrease": "Decrease",
+  "increase": "Increase",
+  "quantityLabel": "Quantity {count}",
+  "@quantityLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingLabel": "Rated {rating} out of 5",
+  "@ratingLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "stepOf": "Step {step} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "bsLabel": "BS {date}",
+  "@bsLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "navRewards": "Rewards",
+  "notifications": "Notifications",
+  "markAllRead": "Mark all read",
+  "noNotifications": "No notifications yet",
+  "unread": "Unread",
+  "takePhoto": "Take a photo",
+  "chooseFromGallery": "Choose from gallery",
+  "photoNumber": "Photo {n}",
+  "@photoNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "removePhoto": "Remove photo",
+  "addPhotos": "Add photos",
+  "addPhotosTitle": "Photos (optional, up to 4)",
+  "addPhotosBody": "Photos help the professional bring the right parts.",
+  "bookService": "Book a service",
+  "cancelBookingFlow": "Close booking",
+  "chooseService": "Choose a service",
+  "chooseServiceIn": "What do you need in {category}?",
+  "@chooseServiceIn": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseServiceBody": "Prices are estimates set by Fixit. You pay the final amount after the job.",
+  "noServices": "No services in this category yet",
+  "warrantyDays": "{days, plural, =0{No warranty} =1{1-day warranty} other{{days}-day warranty}}",
+  "@warrantyDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "describeTitle": "Describe the problem",
+  "whatsWrong": "What's wrong?",
+  "describeLabel": "Anything else? (optional)",
+  "describeHint": "e.g. Kitchen tap drips even when fully closed",
+  "describeNeedOne": "Pick at least one chip or write a few words.",
+  "urgentToday": "Urgent / today",
+  "urgentTodayBody": "We prioritise your request.",
+  "pickTimeTitle": "Pick a time",
+  "asap": "As soon as possible",
+  "asapBody": "Within the next 1–3 hours",
+  "asapWindow": "As soon as possible ({window})",
+  "@asapWindow": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "pickDateTime": "Pick a date and time",
+  "pickDateTimeBody": "Only times when a verified pro is free",
+  "addAddressFirst": "Add an address first",
+  "noSlotsLeft": "No times left on this day",
+  "noSlotsLeftBody": "Try another day.",
+  "prosFree": "{count, plural, =1{1 pro free} other{{count} pros free}}",
+  "@prosFree": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "slotFull": "Full",
+  "serviceAddress": "Service address",
+  "addNewAddress": "Add a new address",
+  "bookingDraftLost": "This booking was not finished. Please start again.",
+  "backToHome": "Back to home",
+  "chooseProTitle": "Choose a professional",
+  "letFixitChoose": "Let Fixit choose the best match",
+  "letFixitChooseBody": "Nearest, highest-rated pro who is free",
+  "jobsDone": "{count, plural, =1{1 job} other{{count} jobs}}",
+  "@jobsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kmAway": "{km} km away",
+  "@kmAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "estimate": "Estimate {price}",
+  "@estimate": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "viewProfile": "View profile",
+  "badgeId": "ID verified",
+  "badgeTrade": "Trade certified",
+  "badgePolice": "Police cleared",
+  "badgeBackground": "Background checked",
+  "fixitTeamWillHandle": "Fixit Team will handle it",
+  "fixitTeamWillHandleBody": "No independent professional is free right now. A trained Fixit Team professional will come to your home.",
+  "priceLabel": "Price",
+  "warrantyLabel": "Warranty",
+  "fixitTeamWarranty": "Guaranteed by Fixit",
+  "earliestVisit": "Earliest visit",
+  "noTeamThisWeek": "No one free in the next 7 days",
+  "fixitTeamAccepted": "Fixit Team selected",
+  "acceptFixitTeam": "Accept Fixit Team",
+  "pickAnotherTime": "Pick another time",
+  "reviewConfirm": "Review and confirm",
+  "confirmBooking": "Confirm booking",
+  "photosAttached": "{count, plural, =1{1 photo attached} other{{count} photos attached}}",
+  "@photosAttached": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photosNotUploaded": "Booking made, but the photos could not be uploaded.",
+  "paymentMethod": "Payment method",
+  "cashAfterJob": "Cash after job",
+  "payAfterJobNote": "You pay after the job is done.",
+  "voucher": "Voucher",
+  "noVoucher": "Don't use a voucher",
+  "voucherOff": "{amount} off",
+  "@voucherOff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedCost": "Estimated cost",
+  "youPayAfterJob": "You pay after the job",
+  "finalPriceNote": "The final price is on your invoice, based on the work and parts used.",
+  "cancellationPolicy": "Free cancellation until a professional accepts. After that a {fee} fee applies.",
+  "@cancellationPolicy": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingConfirmedTitle": "Booking confirmed!",
+  "bookingId": "Booking ID {ref}",
+  "@bookingId": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "whatHappensNext": "What happens next",
+  "nextMarket1": "We send your request to the professional, who accepts within 15 minutes.",
+  "nextMarket2": "If they can't, we offer it to the next best pro, or Fixit Team comes instead.",
+  "nextTeam1": "Fixit dispatch assigns a trained Fixit Team member to your booking.",
+  "nextTeam2": "You'll see their name, photo and verification badges here.",
+  "nextCommon3": "Track them live on the day. After the job, your record and warranty appear in Records.",
+  "viewBooking": "View booking",
+  "proProfile": "Professional",
+  "proUnavailable": "This professional is not available",
+  "ratingShort": "Rating",
+  "jobsShort": "Jobs",
+  "yearsShort": "Years",
+  "acceptShort": "Accepts",
+  "about": "About",
+  "skillsAreas": "Skills and areas",
+  "verificationDetails": "What Fixit checked",
+  "verificationDetailsBody": "Each check and the date it was done",
+  "notChecked": "Not checked",
+  "checkedOn": "Checked {date}",
+  "@checkedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "idRef": "ID {ref}",
+  "@idRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "warrantyPolicy": "Warranty policy",
+  "reviewsCount": "{count, plural, =0{Reviews} =1{1 review} other{{count} reviews}}",
+  "@reviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noReviewsYet": "No reviews yet",
+  "verifiedReview": "Verified",
+  "choosePro": "Choose {name}",
+  "@choosePro": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagOnTime": "On time",
+  "tagCleanWork": "Clean work",
+  "tagFairPrice": "Fair price",
+  "tagPolite": "Polite",
+  "payWith": "Pay with {method}",
+  "@payWith": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "demoPaymentNote": "Demo payment: no real money moves. eSewa and Khalti will be connected later.",
+  "demoPaySuccess": "Simulate successful payment",
+  "demoPayFail": "Simulate failed payment",
+  "payCash": "Cash",
+  "payEsewa": "eSewa",
+  "payKhalti": "Khalti",
+  "demoTag": "Demo",
+  "qrPayTitle": "Scan to pay",
+  "qrPaySteps": "Open the {method} app and scan this code. Paying from this phone? Take a screenshot, then choose Scan from gallery in the app.",
+  "@qrPaySteps": {"placeholders": {"method": {"type": "String"}}},
+  "qrPayExact": "Pay the exact amount, then tap I've paid.",
+  "qrPaid": "I've paid",
+  "qrCodeLabel": "{method} QR code",
+  "@qrCodeLabel": {"placeholders": {"method": {"type": "String"}}},
+  "qrCodesTitle": "Fixit's payment QR codes",
+  "walletQrBody": "Pay by scanning Fixit's QR code",
+  "shopEssentials": "Shop Essentials",
+  "myOrders": "My Orders",
+  "myOrdersBody": "Track deliveries and past orders",
+  "cart": "Cart",
+  "searchProducts": "Search products, tools and materials",
+  "allProducts": "All products",
+  "showingItems": "{count, plural, =1{Showing 1 item} other{Showing {count} items}}",
+  "@showingItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inStockOnly": "In stock",
+  "sortBy": "Sort",
+  "sortPopular": "Most popular",
+  "sortPriceLow": "Price: low to high",
+  "sortPriceHigh": "Price: high to low",
+  "sortName": "Name",
+  "noProductsFound": "No products found",
+  "fastDelivery": "Fast delivery",
+  "deliveryBannerTitle": "Hardware and repair materials, delivered across the valley",
+  "deliveryBannerBody": "From local depots, usually the same day.",
+  "freeDeliveryAbove": "Free delivery on orders above {amount}.",
+  "@freeDeliveryAbove": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "inCartCount": "{count} in cart, add one more",
+  "@inCartCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addToCart": "Add to cart",
+  "addedToCart": "{name} added to cart",
+  "@addedToCart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "outOfStock": "Out of stock",
+  "lowStock": "Only {count} left",
+  "@lowStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inStock": "In stock",
+  "cartSummary": "{count, plural, =1{1 item} other{{count} items}} · {total}",
+  "@cartSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "viewCart": "View cart",
+  "product": "Product",
+  "productUnavailable": "This product is no longer available",
+  "unitPrice": "Unit price",
+  "deliveryHighlight": "Delivered to your door",
+  "deliveryHighlightBody": "Usually the same day inside the Kathmandu Valley.",
+  "genuineHighlight": "Genuine parts",
+  "genuineHighlightBody": "Sourced from authorised dealers.",
+  "addToJobHighlight": "Add to my job",
+  "addToJobHighlightBody": "Your professional can bring it to your booking.",
+  "needProInstall": "Need a pro to install?",
+  "needProInstallBody": "Verified professionals, often within the hour.",
+  "bookPro": "Book a pro",
+  "promoInvalid": "This promo code is not valid",
+  "promoApplied": "{code} applied",
+  "@promoApplied": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "storeOrder": "Fixit store order",
+  "paymentFailed": "Payment failed. Nothing was charged.",
+  "orderPlaced": "Order placed",
+  "orderPlacedBody": "Order {ref} for {total} is confirmed.",
+  "@orderPlacedBody": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartEmpty": "Your cart is empty",
+  "cartEmptyBody": "Add parts and supplies from the store.",
+  "browseStore": "Browse the store",
+  "promoCode": "Promo code",
+  "usePoints": "Use my points ({points} available)",
+  "@usePoints": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "usePointsBody": "1 point = रु 1, up to 20% of the items",
+  "deliveryAddress": "Delivery address",
+  "addToMyJob": "Bring with my booking",
+  "addToMyJobHelp": "The professional brings these parts to the job.",
+  "deliverToDoor": "No, deliver to my door",
+  "cashOnDelivery": "Cash on delivery",
+  "deliveryFee": "Delivery",
+  "pointsDiscount": "Points ({points})",
+  "@pointsDiscount": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "genuineGuarantee": "Genuine repair materials guarantee",
+  "placeOrder": "Place order ({total})",
+  "@placeOrder": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPlacedStatus": "Placed",
+  "orderPacked": "Packed",
+  "orderOutForDelivery": "Out for delivery",
+  "orderDelivered": "Delivered",
+  "orderCancelled": "Cancelled",
+  "noOrders": "No orders yet",
+  "order": "Order",
+  "orderNotFound": "Order not found",
+  "trackOrder": "Order tracking",
+  "orderCancelledBody": "This order was cancelled. Any points or vouchers were returned.",
+  "orderedOn": "Ordered",
+  "bringWithJob": "Brought with booking",
+  "cancelOrderQ": "Cancel this order?",
+  "cancelOrderBody": "You can cancel until the order is packed. Points and vouchers are returned.",
+  "cancelOrder": "Cancel order",
+  "statusRequested": "Requested",
+  "statusAwaitingDispatch": "Fixit Team assigning",
+  "statusAccepted": "Accepted",
+  "statusRejected": "Finding another pro",
+  "statusExpired": "Finding another pro",
+  "statusOnTheWay": "On the way",
+  "statusArrived": "Arrived",
+  "statusInProgress": "In progress",
+  "statusCompleted": "Completed",
+  "statusCancelledByCustomer": "Cancelled",
+  "statusCancelledByPro": "Pro cancelled",
+  "statusDisputed": "Under review",
+  "statusClosed": "Closed",
+  "helpRequested": "We have sent your request to a verified professional and are waiting for them to accept.",
+  "helpAwaitingDispatch": "Fixit Team is taking care of your booking. A member will be assigned shortly.",
+  "helpAccepted": "{name} accepted. You can chat with them before the visit.",
+  "@helpAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helpFindingAnother": "We are finding another professional for you.",
+  "helpOnTheWay": "{name} is on the way. Track them live.",
+  "@helpOnTheWay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helpArrived": "{name} has arrived at your home.",
+  "@helpArrived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helpInProgress": "{name} is working on the job.",
+  "@helpInProgress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helpCompleted": "Done! Your service record and warranty are saved.",
+  "helpCancelled": "This booking was cancelled.",
+  "helpDisputed": "Fixit staff are reviewing your report.",
+  "proSubtitle": "{experience} · {jobs}",
+  "@proSubtitle": {
+    "placeholders": {
+      "experience": {
+        "type": "String"
+      },
+      "jobs": {
+        "type": "String"
+      }
+    }
+  },
+  "yearsExp": "{years, plural, =1{1 yr exp} other{{years} yrs exp}}",
+  "@yearsExp": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "callPro": "Call {name}",
+  "@callPro": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatWith": "Chat with {name}",
+  "@chatWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "completedOn": "Completed {date}",
+  "@completedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assignedTo": "{name} (assigned)",
+  "@assignedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceAvailable": "Invoice available",
+  "cancelFeeCharged": "Cancellation fee {fee}",
+  "@cancelFeeCharged": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "liveTracking": "Live tracking",
+  "viewWarrantyInvoice": "Warranty & invoice",
+  "viewDetails": "View details",
+  "warrantyExpired": "Warranty expired",
+  "warrantyActiveDays": "{days, plural, =1{Warranty active · 1 day left} other{Warranty active · {days} days left}}",
+  "@warrantyActiveDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "tabInProgress": "In progress",
+  "tabUpcoming": "Upcoming",
+  "tabCompleted": "Completed",
+  "tabCancelled": "Cancelled",
+  "myBookings": "My Bookings",
+  "myBookingsBody": "Manage scheduled and active services",
+  "activeTasks": "{count, plural, =1{1 active} other{{count} active}}",
+  "@activeTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noActiveBookings": "No job in progress right now",
+  "noUpcomingBookings": "No upcoming bookings",
+  "noPastBookings": "No completed jobs yet",
+  "noCancelledBookings": "No cancelled bookings",
+  "completedWarranties": "Records & warranties",
+  "allRecords": "All records",
+  "householdHistory": "Household history",
+  "householdHistoryBody": "Spending, jobs and maintenance due",
+  "booking": "Booking",
+  "shareJob": "Share job details",
+  "emergencyHelp": "Emergency help",
+  "bookingNotFound": "Booking not found",
+  "shareText": "Fixit job {ref}: {service}, {when}. Professional: {name}, verified ID {id}.",
+  "@shareText": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "rateJob": "Rate this job",
+  "when": "When",
+  "problem": "Problem",
+  "cancellationFee": "Cancellation fee",
+  "reason": "Reason",
+  "serviceRecord": "Service record",
+  "reportOpen": "Your report is open. Fixit staff will contact you.",
+  "chat": "Chat",
+  "reschedule": "Reschedule",
+  "reportProblem": "Report a problem",
+  "cancelBooking": "Cancel booking",
+  "cancelFeeApplies": "A {fee} cancellation fee applies because a professional has accepted.",
+  "@cancelFeeApplies": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelFree": "Free to cancel: no professional has accepted yet.",
+  "reasonChangedMind": "I changed my mind",
+  "reasonFixedMyself": "I fixed it myself",
+  "reasonWrongTime": "Wrong time or address",
+  "reasonTooLong": "Taking too long",
+  "reasonOther": "Other",
+  "cancelBookingQ": "Cancel this booking?",
+  "keepBooking": "Keep booking",
+  "cancelledWithFee": "Booking cancelled. A {fee} fee was charged.",
+  "@cancelledWithFee": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingCancelled": "Booking cancelled",
+  "reportProblemBody": "Tell us what went wrong. Fixit staff review every report.",
+  "reportHint": "e.g. The pro asked for more than the estimate",
+  "reportSent": "Report sent. We will be in touch.",
+  "timeline": "Status",
+  "rescheduledOn": "Rescheduled on {date}",
+  "@rescheduledOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "problemPhoto": "Problem photo",
+  "emergencyBody": "If you feel unsafe, call the police first. Then tell Fixit.",
+  "callPolice": "Call Police (100)",
+  "callFixitSupport": "Call Fixit support",
+  "rescheduledTo": "Moved to {when}",
+  "@rescheduledTo": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "yourHome": "Your home",
+  "mapUnavailable": "Map unavailable for this address",
+  "etaMinutes": "~{minutes} min",
+  "@etaMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingStopped": "Tracking has stopped: the professional is no longer travelling.",
+  "waitingForLocation": "Waiting for the professional's location…",
+  "lastUpdated": "Updated {time}",
+  "@lastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSafety": "Keep conversations on Fixit for your protection.",
+  "chatNotOpen": "Chat opens once a professional is assigned.",
+  "noMessages": "No messages yet. Say namaste!",
+  "chatReadOnly": "This booking is closed, so the chat is read-only.",
+  "sendPhoto": "Send a photo",
+  "typeMessage": "Type a message",
+  "chatPhoto": "Photo in chat",
+  "sent": "Sent",
+  "read": "Read",
+  "reviewThanks": "Thanks! You earned {points} points.",
+  "@reviewThanks": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "howWasJob": "How was the job with {name}?",
+  "@howWasJob": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "starsLabel": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@starsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewHint": "Tell others about the work (optional)",
+  "reviewPointsNote": "Verified reviews earn reward points.",
+  "submitReview": "Submit review",
+  "claimSubmitted": "Submitted",
+  "claimAccepted": "Accepted",
+  "claimRevisitScheduled": "Revisit scheduled",
+  "claimResolved": "Resolved",
+  "claimRejected": "Rejected",
+  "claimEscalated": "With Fixit staff",
+  "serviceRecords": "Service records",
+  "serviceRecordsBody": "Every job, invoice and warranty",
+  "noRecords": "No service records yet",
+  "noRecordsBody": "Records appear here after each completed job.",
+  "claimLabel": "Claim: {status}",
+  "@claimLabel": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "recordNotFound": "Record not found",
+  "downloadInvoice": "Download PDF invoice",
+  "warrantyUntil": "{days}-day warranty, valid until {date}",
+  "@warrantyUntil": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "warrantyByFixit": "Warranty provided by Fixit",
+  "claimWarranty": "Claim warranty",
+  "scopeOfWork": "Scope of work",
+  "proNotes": "Professional's notes",
+  "invoice": "Invoice",
+  "labour": "Labour",
+  "visitCharge": "Visit charge",
+  "parts": "Parts",
+  "invoiceNo": "Invoice no.",
+  "completedLabel": "Completed",
+  "beforeAfter": "Before and after",
+  "before": "Before",
+  "after": "After",
+  "bookAgain": "Book this service again",
+  "warrantyClaim": "Warranty claim",
+  "preferredRevisit": "Preferred revisit: {when}",
+  "@preferredRevisit": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "claimRespondBy": "The professional answers by {when}, or Fixit staff take over.",
+  "@claimRespondBy": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "claimEscalatedBody": "Fixit staff are handling this claim.",
+  "claimRejectedBody": "Reason: {reason}. You can contact support.",
+  "@claimRejectedBody": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "claimSentTitle": "Claim sent",
+  "claimSentFixit": "Fixit will schedule a free revisit.",
+  "claimSentBody": "{name} has 24 hours to respond. If not, Fixit staff take over.",
+  "@claimSentBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "claimIntro": "Your warranty is active until {date}. Revisits for the same work are free.",
+  "@claimIntro": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsWrongNow": "What's wrong now?",
+  "claimHint": "e.g. The joint started leaking again",
+  "pickRevisit": "Preferred revisit time",
+  "pickRevisitBody": "Optional. The professional confirms the final time.",
+  "claimHowItWorks": "The same professional is asked first. If they do not respond within 24 hours, the claim goes to Fixit staff.",
+  "submitClaim": "Submit claim",
+  "suggestedMaintenance": "Suggested maintenance",
+  "lastDoneMonths": "{months, plural, =0{Last done this month} =1{Last done 1 month ago} other{Last done {months} months ago}}",
+  "@lastDoneMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "spendPerYear": "Spent per year",
+  "jobsCount": "{count, plural, =1{1 job} other{{count} jobs}}",
+  "@jobsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jobsPerCategory": "Jobs per category",
+  "tierBronze": "Bronze",
+  "tierSilver": "Silver",
+  "tierGold": "Gold",
+  "ledgerBooking": "Completed booking",
+  "ledgerReview": "Verified review",
+  "ledgerReferral": "Referral bonus",
+  "ledgerWelcome": "Welcome bonus",
+  "ledgerVoucher": "Voucher redeemed",
+  "ledgerStore": "Store purchase",
+  "ledgerStoreRedeem": "Used at store checkout",
+  "ledgerStoreRefund": "Returned from cancelled order",
+  "redeemQ": "Redeem this reward?",
+  "redeemBody": "{title} for {points} points.",
+  "@redeemBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "redeemed": "Voucher {code} added to your account",
+  "@redeemed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "fixitRewards": "Fixit Rewards",
+  "fixitRewardsBody": "Household savings club",
+  "earnMorePoints": "Earn more points",
+  "earnBooking": "Book a home service",
+  "earnBookingBody": "On every completed job",
+  "ptsPer100": "+{points} / रु 100",
+  "@ptsPer100": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "earnStore": "Shop repair essentials",
+  "earnStoreBody": "Added when your order is delivered",
+  "earnReview": "Leave a verified review",
+  "earnReviewBody": "Rate a completed job",
+  "earnReferral": "Invite a friend",
+  "earnReferralBody": "When they complete their first booking",
+  "yourCode": "Your code: {code} (tap to share)",
+  "@yourCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "referralShare": "Join me on Fixit for verified home services in the valley. Use my code {code}.",
+  "@referralShare": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "myVouchers": "My vouchers",
+  "useInStore": "Store",
+  "useOnBooking": "Booking",
+  "expiresOn": "expires {date}",
+  "@expiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "availableRewards": "Available rewards",
+  "pointsHistory": "Points history",
+  "noPointsYet": "No points yet. Complete a booking to start earning.",
+  "currentBalance": "Current balance",
+  "tierMember": "{tier} member",
+  "@tierMember": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "topTier": "You are at the top tier",
+  "progressTo": "Progress to {tier}",
+  "@progressTo": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsToGo": "{points} to go",
+  "@pointsToGo": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "pointValue": "1 point = रु 1 off. Tiers follow lifetime points earned.",
+  "lockedFor": "{tier} members",
+  "@lockedFor": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "storeVoucher": "Store voucher",
+  "serviceVoucher": "Service voucher",
+  "lockedShort": "Locked",
+  "needMorePoints": "Need {points} more",
+  "@needMorePoints": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseAddress": "Choose an address",
+  "manageAddresses": "Manage addresses",
+  "rewardsStrip": "Earn on services and shop items",
+  "warrantyEndsOn": "Ends {date}",
+  "@warrantyEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repairEssentials": "Home repair essentials",
+  "repairEssentialsBody": "Genuine spares and DIY kits",
+  "shopAll": "Shop all",
+  "specialOffer": "Special offer",
+  "offerTitle": "Your home, fixed easily",
+  "offerBody": "Book verified professionals with a warranty on every job.",
+  "offerPromo": "Use code {code} for {amount} off repair essentials.",
+  "@offerPromo": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "activeBooking": "Active booking",
+  "nextBooking": "Next booking",
+  "popularServices": "Popular services",
+  "popularServicesBody": "Most booked near you",
+  "fromPrice": "From {price}",
+  "@fromPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "trySearching": "Browse by category",
+  "noResults": "Nothing found for \"{query}\"",
+  "@noResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "servicesTitle": "Services",
+  "productsTitle": "Products",
+  "myProfile": "My Profile",
+  "verifiedAccount": "Verified account",
+  "editProfile": "Edit profile",
+  "viewPerks": "View perks",
+  "activeCoverage": "Active warranty coverage",
+  "coverageLine": "{covered, plural, =1{1 job covered} other{{covered} jobs covered}} · {claims, plural, =0{no open claims} =1{1 open claim} other{{claims} open claims}}",
+  "@coverageLine": {
+    "placeholders": {
+      "covered": {
+        "type": "int"
+      },
+      "claims": {
+        "type": "int"
+      }
+    }
+  },
+  "personalInfo": "Personal information",
+  "personalInfoBody": "Name and phone",
+  "savedAddresses": "Saved addresses",
+  "paymentMethods": "Payment methods",
+  "paymentMethodsBody": "Your default way to pay",
+  "preferredIs": "Default: {method}",
+  "@preferredIs": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "inTransit": "{count} open",
+  "@inTransit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invoicesWarranties": "Invoices & service warranties",
+  "invoicesWarrantiesBody": "Download invoices, claim warranties",
+  "rewardsVouchers": "Fixit Rewards & vouchers",
+  "vouchersAvailable": "{count, plural, =0{No vouchers yet} =1{1 voucher available} other{{count} vouchers available}}",
+  "@vouchersAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "helpSupport": "Help, support & FAQs",
+  "helpSupportBody": "Call us, email us, emergency help",
+  "appSettings": "App settings & notifications",
+  "appSettingsBody": "Language, dark mode, text size, alerts",
+  "signOutQ": "Log out?",
+  "signOutBody": "You can sign in again any time with your email.",
+  "appVersion": "Fixit app v{version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyShort": "Data handled under Nepal's Privacy Act 2018",
+  "emailChangeNote": "Your email is your sign-in and can't be changed here.",
+  "noAddresses": "No saved addresses",
+  "defaultLabel": "Default",
+  "makeDefault": "Make default",
+  "deleteAddressQ": "Delete this address?",
+  "editAddress": "Edit address",
+  "addressLabel": "Label",
+  "addressLabelHint": "Home, Office, Parents' house…",
+  "cashBody": "Pay the professional or courier in cash",
+  "walletDemoBody": "Demo wallet: payments are simulated",
+  "textSize": "Text size",
+  "textNormal": "Normal",
+  "textLarge": "Large",
+  "textLarger": "Larger",
+  "notificationPrefs": "Notifications",
+  "notifBookings": "Booking updates",
+  "notifBookingsBody": "Always on, so you never miss your professional",
+  "notifWarranty": "Warranty reminders",
+  "notifPromotions": "Offers and promotions",
+  "termsPrivacy": "Terms & privacy",
+  "deleteAccountQ": "Delete your account?",
+  "deleteAccountBody": "Your name, phone and addresses are removed. Invoices are kept without your details, as the law requires. This cannot be undone.",
+  "deleteAccount": "Delete account",
+  "callUs": "Call us",
+  "emailUs": "Email us",
+  "faqTitle": "Frequently asked questions",
+  "legalTermsTitle": "Terms of use",
+  "legalTermsBody": "Fixit connects you with independent and Fixit Team professionals. Prices shown before booking are estimates; the invoice shows the final amount. Cancelling is free until a professional accepts, after which the cancellation fee shown at booking applies.",
+  "legalPrivacyTitle": "Privacy",
+  "legalPrivacyBody": "Your data is handled under Nepal's Privacy Act, 2075 (2018). We collect only what a booking needs: your name, phone, address and job details. Your exact address is shown to a professional only after they accept.",
+  "legalDataTitle": "Location and photos",
+  "legalDataBody": "A professional's location is shared only while they are on the way to you and is deleted afterwards. Photos you add are private to you, the professional and Fixit staff.",
+  "legalWarrantyTitle": "Warranty",
+  "legalWarrantyBody": "Each job carries the warranty shown on its service record. Claims are answered by the professional within 24 hours, or handled by Fixit. For Fixit Team jobs, Fixit is the warranty provider.",
+  "fixitPro": "Fixit Pro",
+  "proTag": "PRO",
+  "teamTag": "TEAM",
+  "navRequests": "Requests",
+  "navAssigned": "Assigned",
+  "navEarnings": "Earnings",
+  "navWorkLog": "Work log",
+  "accept": "Accept",
+  "reject": "Reject",
+  "job": "Job",
+  "goBack": "Go back",
+  "thisWeek": "This week",
+  "thisMonth": "This month",
+  "commission": "Fixit commission",
+  "payout": "Payout",
+  "earned": "Earned",
+  "freeRevisit": "Free revisit",
+  "salaried": "Salaried",
+  "salariedBody": "You are a Fixit Team member: this job is part of your salary, not paid per job.",
+  "reasonTooFar": "Too far",
+  "reasonBusy": "Busy at that time",
+  "reasonNotMySkill": "Not my skill",
+  "customerJobs": "{count, plural, =1{1 job with Fixit} other{{count} jobs with Fixit}}",
+  "@customerJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newCustomer": "New customer",
+  "urgentTag": "Urgent",
+  "warrantyRevisitTag": "Warranty revisit",
+  "proStatusScheduled": "Scheduled",
+  "handedBack": "Handed back",
+  "cancelledByCustomer": "Cancelled by customer",
+  "startTravel": "Start travel · On my way",
+  "markArrived": "I've arrived",
+  "startWork": "Start work",
+  "completeJob": "Complete job",
+  "nextJob": "Next job",
+  "quickActions": "Quick actions",
+  "todaySchedule": "Today's schedule",
+  "noJobsToday": "No jobs today. Stay online to get requests.",
+  "adminNote": "Note from Fixit: {note}",
+  "@adminNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "startVerification": "Get verified",
+  "updateAndResubmit": "Update and resubmit",
+  "pendingMeanwhile": "Meanwhile, set your weekly availability so you are ready on day one.",
+  "verifyDraftShort": "Not submitted",
+  "verifyPendingShort": "In review",
+  "verifyApprovedShort": "Approved",
+  "verifyNeedsInfoShort": "Needs info",
+  "verifyRejectedShort": "Not approved",
+  "youAreOnline": "You're online",
+  "youAreOffline": "You're offline",
+  "onlineBody": "Customers can send you requests",
+  "offlineBody": "Turn on to receive new requests",
+  "todaysJobs": "Today's jobs",
+  "jobsThisMonth": "Jobs this month",
+  "newRequests": "New requests",
+  "hoursThisMonth": "Hours this month",
+  "thisWeekNet": "This week (net)",
+  "ratingCountLabel": "{count, plural, =1{Rating · 1 review} other{Rating · {count} reviews}}",
+  "@ratingCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "acceptanceRate": "Acceptance rate",
+  "openClaims": "Open claims",
+  "myShifts": "My shifts",
+  "availability": "Availability",
+  "warrantyClaimsShort": "Claims",
+  "myProProfile": "Pro profile",
+  "myProProfileBody": "Trades, areas, bio and warranty policy",
+  "tabNew": "New",
+  "tabAccepted": "Accepted",
+  "tabRejected": "Rejected",
+  "tabAssigned": "Assigned",
+  "customerRequests": "Customer requests",
+  "customerRequestsBody": "Jobs near you, matched to your skills and hours",
+  "assignedJobs": "Assigned jobs",
+  "assignedJobsBody": "Jobs Fixit dispatch has assigned to you",
+  "notApprovedYet": "Get verified to receive jobs",
+  "notApprovedYetBody": "Customers only see professionals Fixit has verified.",
+  "offlineNoRequests": "You're offline",
+  "noNewRequests": "No new requests right now",
+  "noNewRequestsBody": "New requests appear here instantly. Keep your availability up to date.",
+  "noAcceptedJobs": "No accepted jobs",
+  "noRejected": "Nothing rejected in the last 30 days",
+  "noCompletedJobs": "No completed jobs yet",
+  "expiredTag": "Expired",
+  "rejectedBecause": "Rejected · {reason}",
+  "@rejectedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "syncedWithSchedule": "Accepted jobs are added to your schedule automatically.",
+  "expiresIn": "Expires in {time}",
+  "@expiresIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "callCustomer": "Call customer",
+  "whyReject": "Why are you rejecting?",
+  "whyRejectBody": "The request goes to the next professional straight away.",
+  "rejectRequest": "Reject request",
+  "requestRejected": "Request passed on",
+  "confirmAcceptance": "Confirm booking acceptance",
+  "confirmAcceptanceBody": "Review the terms and lock this slot in your schedule.",
+  "scheduleVerified": "Schedule verified: no overlapping jobs between {start} and {end}.",
+  "@scheduleVerified": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleClash": "You already have {ref} at this time. Reject this request or reschedule that job.",
+  "@scheduleClash": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceRequest": "Service request",
+  "scheduledAppointment": "Appointment",
+  "serviceLocation": "Location",
+  "pricingSummary": "Pricing summary",
+  "customerEstimate": "Customer estimate",
+  "fixitCommission": "Fixit commission ({pct}%)",
+  "@fixitCommission": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "yourPayout": "Your payout",
+  "payoutNote": "Final amount follows your invoice: labour, visit and parts.",
+  "paymentTerms": "Payment terms",
+  "customerPays": "Customer pays",
+  "depositRequired": "Deposit from you",
+  "noneRequired": "None (रु 0)",
+  "commitArrive": "I will arrive within the time window, or tell the customer at least 30 minutes before.",
+  "confirmAccept": "Confirm booking",
+  "stepAcceptedPro": "Accepted",
+  "stepAcceptedProBody": "The customer has been told and can chat with you.",
+  "stepTravel": "On the day: start travel",
+  "stepTravelBody": "Your live location is shared only while you travel.",
+  "stepRepair": "Arrive and do the work",
+  "stepRepairBody": "Take a before photo, then fix the problem.",
+  "stepRecord": "Complete the record",
+  "stepRecordBody": "Scope, parts, charges and an after photo create the invoice and warranty.",
+  "appointmentConfirmed": "Appointment confirmed!",
+  "addedToSchedule": "Added to your schedule: {when}",
+  "@addedToSchedule": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "viewJob": "View job",
+  "backToDashboard": "Back to dashboard",
+  "mySchedule": "My schedule",
+  "myScheduleBody": "Upcoming jobs by day, then your history",
+  "noUpcomingJobs": "No upcoming jobs",
+  "noUpcomingJobsBody": "Accepted requests appear here.",
+  "jobHistory": "History",
+  "locationSharingOn": "On your way. Your location is shared with the customer.",
+  "flagProblem": "Flag a problem",
+  "flagProblemBody": "Can't make it? The job goes back to Fixit dispatch for someone else.",
+  "cancelJob": "Cancel this job",
+  "cancelJobBody": "Fixit Team will take over so the customer is still served. Frequent cancellations lower your ranking.",
+  "handBackHint": "Reason (e.g. bike broke down)",
+  "keepJob": "Keep job",
+  "sendToDispatch": "Send to dispatch",
+  "handedBackDone": "Job handed back to Fixit",
+  "jobNotFound": "Job not found",
+  "issueDescription": "Issue description",
+  "customerReview": "Customer's review",
+  "rateCustomer": "Rate {name}",
+  "@rateCustomer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rateCustomerBody": "Only Fixit staff see customer ratings.",
+  "optionalNote": "Note (optional)",
+  "thanksForRating": "Thanks for the rating",
+  "sharingLocation": "Sharing your location with the customer every 10 seconds.",
+  "landmarkIs": "Landmark: {landmark}",
+  "@landmarkIs": {
+    "placeholders": {
+      "landmark": {
+        "type": "String"
+      }
+    }
+  },
+  "exactAddressAfterAccept": "Exact address and phone appear once you accept.",
+  "openInMaps": "Open in Maps",
+  "costPayout": "Cost & payout",
+  "invoiceTotal": "Invoice total",
+  "yourEarning": "Your earning",
+  "warrantyRevisitBody": "Warranty revisit: free for the customer. Fix the original problem and complete the record.",
+  "needAfterPhoto": "Add at least one \"after\" photo",
+  "describeWorkDone": "Pick the work done or describe it",
+  "jobCompleted": "Job completed",
+  "jobCompletedBody": "Invoice {invoice} for {total} is in the customer's records, with the warranty.",
+  "@jobCompletedBody": {
+    "placeholders": {
+      "invoice": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "workDoneHint": "What did you do? (e.g. replaced cartridge, tested for leaks)",
+  "partsUsed": "Parts used",
+  "addPart": "Add part",
+  "noPartsUsed": "No parts added",
+  "labourCharge": "Labour charge",
+  "freeUnderWarranty": "Free under warranty",
+  "photosBefore": "Before photos",
+  "photosAfter": "After photos",
+  "photosAfterRequired": "At least one is required",
+  "warrantyPeriod": "Warranty period",
+  "warrantyMin": "At least {days} days for this service",
+  "@warrantyMin": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "warrantyDaysValue": "{days, plural, =1{1 day} other{{days} days}}",
+  "@warrantyDaysValue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentReceived": "Payment received",
+  "notesForCustomer": "Notes for the customer (optional)",
+  "submitCompletion": "Complete job & create invoice",
+  "fromCatalogue": "From the Fixit store",
+  "otherPart": "Other part (type it in)",
+  "partName": "Part name",
+  "ledgerOverline": "Financial & service ledger",
+  "earningsDesk": "Earnings & warranty desk",
+  "workLog": "Work log",
+  "jobsDoneLabel": "Jobs done",
+  "grossRevenue": "Gross revenue",
+  "completedJobs": "Completed",
+  "warrantyBy": "Warranty by",
+  "pendingSettlement": "Pending settlement",
+  "netEarnings": "Net earnings",
+  "jobsLast7Days": "Jobs, last 7 days",
+  "netLast7Days": "Net per day, last 7 days",
+  "recentInvoice": "Recent invoice",
+  "paidVia": "Paid · {method}",
+  "@paidVia": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "customerLabel": "Customer",
+  "transactionHistory": "Job history",
+  "noEarningsPeriod": "No completed jobs in this period.",
+  "grossCommission": "{gross} − {commission}",
+  "@grossCommission": {
+    "placeholders": {
+      "gross": {
+        "type": "String"
+      },
+      "commission": {
+        "type": "String"
+      }
+    }
+  },
+  "payouts": "Payouts",
+  "payoutPending": "Pending",
+  "paidOn": "Paid {date}",
+  "@paidOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "revisitScheduled": "Revisit booked for {when}",
+  "@revisitScheduled": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectClaim": "Reject claim",
+  "rejectClaimBody": "Fixit staff will review your reason and may still order a revisit.",
+  "rejectClaimHint": "e.g. New leak is in a different pipe, not my work",
+  "claimSentToFixit": "Claim sent to Fixit staff",
+  "warrantyClaimsTitle": "Warranty claims",
+  "warrantyClaimsBody": "Answer within 24 hours or Fixit takes over",
+  "noClaims": "No warranty claims",
+  "originalWork": "Original job {date}: {scope}",
+  "@originalWork": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "answerBy": "Answer by {when}",
+  "@answerBy": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "yourReason": "Your reason: {reason}",
+  "@yourReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleRevisit": "Schedule revisit",
+  "viewRevisit": "View revisit job",
+  "claimNeedsAnswer": "Needs answer",
+  "daySun": "Sunday",
+  "dayMon": "Monday",
+  "dayTue": "Tuesday",
+  "dayWed": "Wednesday",
+  "dayThu": "Thursday",
+  "dayFri": "Friday",
+  "daySat": "Saturday",
+  "rangeInvalid": "Each time range must end after it starts",
+  "availabilitySaved": "Availability saved",
+  "availabilityBody": "Customers can only book times you are free",
+  "shiftsBody": "Set by Fixit dispatch",
+  "availabilityMenuBody": "Weekly hours, days off, travel buffer",
+  "weeklyHours": "Weekly hours",
+  "weeklyHoursBody": "Your regular pattern. Add more than one range for split shifts.",
+  "working": "Working",
+  "dayOff": "Day off",
+  "addTimeRange": "Add hours",
+  "maxJobs": "Max jobs",
+  "travelBuffer": "Travel buffer",
+  "travelBufferBody": "Gap kept free between jobs for travel across the valley.",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "saveAvailability": "Save availability",
+  "shiftsSetByFixit": "As a Fixit Team member, your shifts are set by Fixit dispatch. Contact dispatch to change them.",
+  "daysOff": "Days off",
+  "daysOffBody": "No bookings are offered to you on these days",
+  "addDayOff": "Add",
+  "noDaysOff": "No days off planned",
+  "holidaySuggestions": "Public holidays",
+  "docCitizenshipFront": "Citizenship / NID (front)",
+  "docCitizenshipBack": "Citizenship / NID (back)",
+  "docTradeCertificate": "Trade certificate (e.g. CTEVT)",
+  "docPoliceClearance": "Police clearance report",
+  "docSelfie": "Selfie holding your ID",
+  "pickTrade": "Pick at least one trade",
+  "pickArea": "Pick at least one area",
+  "yourTrades": "Your trades",
+  "yourTradesBody": "You get requests only for these",
+  "serviceAreas": "Service areas",
+  "serviceAreasBody": "Where you are happy to travel. The first is your base.",
+  "yearsExperience": "Years of experience",
+  "aboutYou": "About you",
+  "aboutYouHint": "e.g. Plumber for 12 years, leaks and motor repair",
+  "warrantyPolicyHint": "e.g. Free revisit for any fault in my work",
+  "submittedTitle": "Sent for review",
+  "submittedBody": "Fixit usually reviews documents within 2 working days. We will notify you.",
+  "getVerified": "Get verified",
+  "verifyStepNeeds": "What you need",
+  "verifyStepTrades": "Trades and areas",
+  "verifyStepDocs": "Upload documents",
+  "verifyIntro": "Fixit checks every professional so customers can trust who comes to their home. Each check appears as a badge on your profile, with its date.",
+  "needId": "Citizenship or National ID",
+  "needIdBody": "Clear photos of the front and back.",
+  "needTrade": "Trade certificate (optional)",
+  "needTradeBody": "CTEVT or an institute diploma earns the \"Trade certified\" badge.",
+  "needPolice": "Police clearance (optional)",
+  "needPoliceBody": "The Nepal Police clearance report earns the \"Police cleared\" badge.",
+  "needSelfie": "A selfie",
+  "needSelfieBody": "Holding your ID, so we can match your face.",
+  "proProtection": "Fixit Pro protection",
+  "proProtectionBody": "No joining fee. If no one is free, customers are never left waiting: Fixit Team steps in, so your rating is protected.",
+  "docsPrivate": "Documents are stored privately and only Fixit staff can see them.",
+  "uploadedTapReplace": "Uploaded · tap to replace",
+  "requiredDoc": "Required",
+  "optionalDoc": "Optional",
+  "submitForReview": "Submit for review",
+  "noBadgesYet": "Badges appear once Fixit has checked your documents.",
+  "exactLocation": "Exact location",
+  "pinExactLocationBody": "Pin your house on the map so the professional can drive straight to your door.",
+  "pinBaseLocationBody": "Pin where you usually start work from. Customers never see this exact spot.",
+  "pinOnMap": "Pin on map",
+  "changePin": "Move pin",
+  "removePin": "Remove pin",
+  "pinLocationTitle": "Pin your location",
+  "dragMapHint": "Move the map until the pin is on your house.",
+  "useMyLocation": "Use my location",
+  "confirmLocation": "Confirm location",
+  "locationNotFound": "Couldn't get your location. Move the map to your house instead.",
+  "locationOutsideValley": "That spot is outside the Kathmandu Valley. Fixit works only inside the valley.",
+  "listView": "List",
+  "mapView": "Map",
+  "prosMapNote": "Pins show each professional's base area, not their home.",
+  "approximateArea": "Approximate area",
+  "noPinYet": "The customer hasn't pinned the house. Use the landmark to find it.",
+  "exactPin": "Customer's pinned location"
 }

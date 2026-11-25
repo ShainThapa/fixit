@@ -11,6 +11,8 @@ _ServiceArea _$ServiceAreaFromJson(Map<String, dynamic> json) => _ServiceArea(
   district: $enumDecode(_$DistrictEnumMap, json['district']),
   name: json['name'] as String,
   nameNe: json['name_ne'] as String?,
+  lat: (json['lat'] as num?)?.toDouble(),
+  lng: (json['lng'] as num?)?.toDouble(),
 );
 
 Map<String, dynamic> _$ServiceAreaToJson(_ServiceArea instance) => <String, dynamic>{
@@ -18,6 +20,8 @@ Map<String, dynamic> _$ServiceAreaToJson(_ServiceArea instance) => <String, dyna
   'district': _$DistrictEnumMap[instance.district]!,
   'name': instance.name,
   'name_ne': instance.nameNe,
+  'lat': instance.lat,
+  'lng': instance.lng,
 };
 
 const _$DistrictEnumMap = {
@@ -52,6 +56,8 @@ _Service _$ServiceFromJson(Map<String, dynamic> json) => _Service(
   priceMin: (json['price_min'] as num).toInt(),
   priceMax: (json['price_max'] as num).toInt(),
   defaultWarrantyDays: (json['default_warranty_days'] as num?)?.toInt() ?? 30,
+  fixitTeamPrice: (json['fixit_team_price'] as num?)?.toInt(),
+  quickChips: (json['quick_chips'] as List<dynamic>?)?.map((e) => e as String).toList() ?? const <String>[],
 );
 
 Map<String, dynamic> _$ServiceToJson(_Service instance) => <String, dynamic>{
@@ -62,4 +68,6 @@ Map<String, dynamic> _$ServiceToJson(_Service instance) => <String, dynamic>{
   'price_min': instance.priceMin,
   'price_max': instance.priceMax,
   'default_warranty_days': instance.defaultWarrantyDays,
+  'fixit_team_price': instance.fixitTeamPrice,
+  'quick_chips': instance.quickChips,
 };

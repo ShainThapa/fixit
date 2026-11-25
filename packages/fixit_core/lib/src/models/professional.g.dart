@@ -10,8 +10,7 @@ _Professional _$ProfessionalFromJson(Map<String, dynamic> json) => _Professional
   id: json['id'] as String,
   proType: $enumDecodeNullable(_$ProTypeEnumMap, json['pro_type']) ?? ProType.independent,
   verificationStatus:
-      $enumDecodeNullable(_$VerificationStatusEnumMap, json['verification_status']) ??
-      VerificationStatus.draft,
+      $enumDecodeNullable(_$VerificationStatusEnumMap, json['verification_status']) ?? VerificationStatus.draft,
   verificationNote: json['verification_note'] as String?,
   bio: json['bio'] as String?,
   experienceYears: (json['experience_years'] as num?)?.toInt() ?? 0,

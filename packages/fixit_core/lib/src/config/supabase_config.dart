@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Connection settings for Supabase, read at build time.
@@ -27,6 +28,17 @@ class SupabaseConfig {
 /// when the app was built without config, so the UI can explain what to do.
 Future<bool> initSupabase(SupabaseConfig config) async {
   if (!config.isConfigured) return false;
-  await Supabase.initialize(url: config.url, publishableKey: config.publishableKey);
+  await Supabase.initialize(url: deviceReachableUrl(config.url), publishableKey: config.publishableKey);
   return true;
+}
+
+/// The Android emulator cannot reach the computer at 127.0.0.1/localhost (that
+/// is the emulator itself); the host machine is 10.0.2.2 there. Rewrites the
+/// local Supabase URL so `.env` works unchanged on web, iOS simulator and the
+/// Android emulator. A real phone still needs the computer's LAN IP in `.env`.
+String deviceReachableUrl(String url, {TargetPlatform? platform, bool isWeb = kIsWeb}) {
+  if (isWeb || (platform ?? defaultTargetPlatform) != TargetPlatform.android) return url;
+  final uri = Uri.tryParse(url);
+  if (uri == null || (uri.host != '127.0.0.1' && uri.host != 'localhost')) return url;
+  return uri.replace(host: '10.0.2.2').toString();
 }

@@ -7,6 +7,9 @@ import '../models/catalogue.dart';
 abstract interface class CatalogueRepository {
   Future<List<Category>> fetchCategories();
   Future<List<Service>> fetchServices(int categoryId);
+
+  /// Every active service (for search and "popular" lists).
+  Future<List<Service>> fetchAllServices();
   Future<List<ServiceArea>> fetchServiceAreas();
 }
 
@@ -20,7 +23,7 @@ class SupabaseCatalogueRepository implements CatalogueRepository {
         .from('categories')
         .select('id, slug, name, name_ne, icon, sort_order')
         .eq('active', true)
-        .order('sort_order');
+        .order('sort_order', ascending: true);
     return rows.map(Category.fromJson).toList();
   }
 
@@ -28,10 +31,25 @@ class SupabaseCatalogueRepository implements CatalogueRepository {
   Future<List<Service>> fetchServices(int categoryId) async {
     final rows = await _client
         .from('services')
-        .select('id, category_id, name, name_ne, price_min, price_max, default_warranty_days')
+        .select(_serviceColumns)
         .eq('category_id', categoryId)
         .eq('active', true)
-        .order('sort_order');
+        .order('sort_order', ascending: true);
+    return rows.map(Service.fromJson).toList();
+  }
+
+  static const _serviceColumns =
+      'id, category_id, name, name_ne, price_min, price_max, default_warranty_days, '
+      'fixit_team_price, quick_chips';
+
+  @override
+  Future<List<Service>> fetchAllServices() async {
+    final rows = await _client
+        .from('services')
+        .select(_serviceColumns)
+        .eq('active', true)
+        .order('category_id', ascending: true)
+        .order('sort_order', ascending: true);
     return rows.map(Service.fromJson).toList();
   }
 
@@ -39,10 +57,10 @@ class SupabaseCatalogueRepository implements CatalogueRepository {
   Future<List<ServiceArea>> fetchServiceAreas() async {
     final rows = await _client
         .from('service_areas')
-        .select('id, district, name, name_ne')
+        .select('id, district, name, name_ne, lat, lng')
         .eq('active', true)
-        .order('district')
-        .order('name');
+        .order('district', ascending: true)
+        .order('name', ascending: true);
     return rows.map(ServiceArea.fromJson).toList();
   }
 }
