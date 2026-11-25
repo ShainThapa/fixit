@@ -29,6 +29,7 @@ test:
 
 db-check:
 	psql "$(DB_URL)" -v ON_ERROR_STOP=1 -q -f supabase/tests/p1_checks.sql
+	psql "$(DB_URL)" -v ON_ERROR_STOP=1 -q -f supabase/tests/push_checks.sql
 
 reset-demo:
 	supabase db reset
