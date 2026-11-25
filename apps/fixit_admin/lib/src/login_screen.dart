@@ -31,9 +31,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
       _error = null;
     });
     try {
-      await ref
-          .read(authRepositoryProvider)
-          .signInWithPassword(email: _email.text, password: _password.text);
+      await ref.read(authRepositoryProvider).signInWithPassword(email: _email.text, password: _password.text);
     } on AuthFailure catch (e) {
       setState(() => _error = e.message);
     } finally {
@@ -59,17 +57,9 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Icon(
-                          Icons.admin_panel_settings,
-                          size: 48,
-                          color: theme.colorScheme.primary,
-                        ),
+                        Icon(Icons.admin_panel_settings, size: 48, color: theme.colorScheme.primary),
                         const SizedBox(height: FixitSpacing.sm),
-                        Text(
-                          'Fixit Admin',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.headlineSmall,
-                        ),
+                        Text('Fixit Admin', textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
                         const SizedBox(height: FixitSpacing.lg),
                         TextFormField(
                           controller: _email,
@@ -94,19 +84,13 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                               Icon(Icons.error_outline, color: theme.colorScheme.error),
                               const SizedBox(width: FixitSpacing.sm),
                               Expanded(
-                                child: Text(
-                                  _error!,
-                                  style: TextStyle(color: theme.colorScheme.error),
-                                ),
+                                child: Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
                               ),
                             ],
                           ),
                         ],
                         const SizedBox(height: FixitSpacing.lg),
-                        FilledButton(
-                          onPressed: _busy ? null : _signIn,
-                          child: Text(_busy ? 'Signing in…' : 'Sign in'),
-                        ),
+                        FilledButton(onPressed: _busy ? null : _signIn, child: Text(_busy ? 'Signing in…' : 'Sign in')),
                       ],
                     ),
                   ),

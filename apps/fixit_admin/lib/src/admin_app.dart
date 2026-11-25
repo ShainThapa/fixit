@@ -40,7 +40,6 @@ class AdminApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final themeMode = ref.watch(settingsProvider.select((s) => s.themeMode));
     final stage = ref.watch(adminStageProvider);
 
     return MaterialApp(
@@ -48,15 +47,14 @@ class AdminApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: FixitTheme.light(),
       darkTheme: FixitTheme.dark(),
-      themeMode: themeMode,
+      // Always light: the console's panels and tables are designed on white
+      // (Figma). Following a dark system theme made the text unreadable.
+      themeMode: ThemeMode.light,
       // The console is English-only; AppLocalizations is still registered
       // because shared widgets read it.
       locale: const Locale('en'),
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
+      localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
       home: switch (stage) {
         AdminStage.misconfigured => const _Message(
           icon: Icons.settings_suggest_outlined,
@@ -68,10 +66,7 @@ class AdminApp extends ConsumerWidget {
         AdminStage.error => _Message(
           icon: Icons.cloud_off_outlined,
           text: 'Could not load your account. Check the connection and retry.',
-          action: FilledButton(
-            onPressed: () => ref.invalidate(currentProfileProvider),
-            child: const Text('Retry'),
-          ),
+          action: FilledButton(onPressed: () => ref.invalidate(currentProfileProvider), child: const Text('Retry')),
         ),
         AdminStage.signedOut => const AdminLoginScreen(),
         AdminStage.notStaff => _Message(

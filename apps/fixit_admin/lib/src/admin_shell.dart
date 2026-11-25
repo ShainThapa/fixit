@@ -1,38 +1,87 @@
 import 'package:fixit_core/fixit_core.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// A console section and the build phase that implements it (docs/PLAN.md).
-typedef AdminSection = ({String label, IconData icon, String phase, bool superOnly});
+import 'data/admin_api.dart';
+import 'sections/bookings.dart';
+import 'sections/claims.dart';
+import 'sections/content.dart';
+import 'sections/dashboard.dart';
+import 'sections/people.dart';
+import 'sections/store_rewards.dart';
+import 'sections/system.dart';
+import 'sections/verification.dart';
+import 'ui/kit.dart';
 
-const adminSections = <AdminSection>[
-  (label: 'Dashboard', icon: Icons.dashboard_outlined, phase: '4', superOnly: false),
-  (label: 'Verification', icon: Icons.fact_check_outlined, phase: '4', superOnly: false),
-  (label: 'Dispatch', icon: Icons.support_agent_outlined, phase: '2', superOnly: false),
-  (label: 'Bookings', icon: Icons.event_note_outlined, phase: '4', superOnly: false),
-  (label: 'Professionals', icon: Icons.engineering_outlined, phase: '4', superOnly: false),
-  (label: 'Customers', icon: Icons.people_outline, phase: '4', superOnly: false),
-  (label: 'Claims & disputes', icon: Icons.gavel_outlined, phase: '4', superOnly: false),
-  (label: 'Catalogue', icon: Icons.category_outlined, phase: '4', superOnly: false),
-  (label: 'Store', icon: Icons.storefront_outlined, phase: '5', superOnly: false),
-  (label: 'Rewards & promos', icon: Icons.stars_outlined, phase: '5', superOnly: false),
-  (label: 'Payouts', icon: Icons.payments_outlined, phase: '4', superOnly: false),
-  (label: 'Content', icon: Icons.campaign_outlined, phase: '5', superOnly: false),
-  (label: 'User study', icon: Icons.science_outlined, phase: '6', superOnly: false),
-  (label: 'Audit log', icon: Icons.history_outlined, phase: '4', superOnly: false),
-  (label: 'Settings', icon: Icons.settings_outlined, phase: '4', superOnly: true),
+/// A console section. [badge] reads a count from the dashboard data.
+typedef AdminSection = ({
+  String label,
+  IconData icon,
+  bool superOnly,
+  Widget Function() build,
+  int Function(J dash)? badge,
+});
+
+final adminSections = <AdminSection>[
+  (label: 'Dashboard', icon: Icons.dashboard_outlined, superOnly: false, build: DashboardSection.new, badge: null),
+  (
+    label: 'Verification',
+    icon: Icons.fact_check_outlined,
+    superOnly: false,
+    build: VerificationSection.new,
+    badge: (d) => d.i('pending_verifications'),
+  ),
+  (
+    label: 'Dispatch',
+    icon: Icons.support_agent_outlined,
+    superOnly: false,
+    build: DispatchSection.new,
+    badge: (d) => d.i('awaiting_dispatch'),
+  ),
+  (label: 'Bookings', icon: Icons.event_note_outlined, superOnly: false, build: BookingsSection.new, badge: null),
+  (
+    label: 'Professionals',
+    icon: Icons.engineering_outlined,
+    superOnly: false,
+    build: ProfessionalsSection.new,
+    badge: null,
+  ),
+  (label: 'Customers', icon: Icons.people_outline, superOnly: false, build: CustomersSection.new, badge: null),
+  (
+    label: 'Claims & disputes',
+    icon: Icons.gavel_outlined,
+    superOnly: false,
+    build: ClaimsSection.new,
+    badge: (d) => d.i('escalated_claims') + d.i('open_disputes'),
+  ),
+  (label: 'Catalogue', icon: Icons.category_outlined, superOnly: false, build: CatalogueSection.new, badge: null),
+  (
+    label: 'Store',
+    icon: Icons.storefront_outlined,
+    superOnly: false,
+    build: StoreSection.new,
+    badge: (d) => d.l('low_stock').length,
+  ),
+  (label: 'Rewards & promos', icon: Icons.stars_outlined, superOnly: false, build: RewardsSection.new, badge: null),
+  (label: 'Payouts', icon: Icons.payments_outlined, superOnly: false, build: PayoutsSection.new, badge: null),
+  (label: 'Content', icon: Icons.campaign_outlined, superOnly: false, build: ContentSection.new, badge: null),
+  (label: 'User study', icon: Icons.science_outlined, superOnly: false, build: StudySection.new, badge: null),
+  (label: 'Audit log', icon: Icons.history_outlined, superOnly: false, build: AuditSection.new, badge: null),
+  (label: 'Settings', icon: Icons.settings_outlined, superOnly: true, build: SettingsSection.new, badge: null),
 ];
 
-final _selectedSectionProvider = NotifierProvider<_SelectedSection, int>(_SelectedSection.new);
+final selectedSectionProvider = NotifierProvider<SelectedSection, String>(SelectedSection.new);
 
-class _SelectedSection extends Notifier<int> {
+class SelectedSection extends Notifier<String> {
   @override
-  int build() => 0;
-  void select(int i) => state = i;
+  String build() => 'Dashboard';
+  void select(String label) => state = label;
 }
 
-/// Sidebar layout: a navigation rail on desktop/tablet, a drawer on narrow
-/// screens.
+/// Figma admin layout: brand sidebar on the left, header with breadcrumb,
+/// date and profile pill, section content on the right. On narrow screens
+/// the sidebar becomes a drawer.
 class AdminShell extends ConsumerWidget {
   const AdminShell({super.key});
 
@@ -44,73 +93,39 @@ class AdminShell extends ConsumerWidget {
       for (final s in adminSections)
         if (!s.superOnly || isSuper) s,
     ];
-    final selected = ref.watch(_selectedSectionProvider).clamp(0, sections.length - 1);
-    final section = sections[selected];
-    void select(int i) => ref.read(_selectedSectionProvider.notifier).select(i);
+    final label = ref.watch(selectedSectionProvider);
+    final section = sections.where((s) => s.label == label).firstOrNull ?? sections.first;
+    final dash = ref.watch(dashboardProvider).value;
 
-    final appBar = AppBar(
-      title: Text(section.label),
-      actions: [
-        if (profile != null)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: FixitSpacing.sm),
-            child: Center(
-              child: Text('${profile.fullName} · ${isSuper ? 'Super admin' : 'Admin'}'),
-            ),
-          ),
-        IconButton(
-          tooltip: 'Sign out',
-          icon: const Icon(Icons.logout),
-          onPressed: () => ref.read(authRepositoryProvider).signOut(),
-        ),
-      ],
+    Widget sidebar(bool inDrawer) => _Sidebar(
+      sections: sections,
+      selected: section.label,
+      dash: dash,
+      onSelect: (s) {
+        ref.read(selectedSectionProvider.notifier).select(s);
+        if (inDrawer) Navigator.of(context).pop();
+      },
     );
-    final body = _SectionPlaceholder(section: section);
 
     return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth < 800) {
-          return Scaffold(
-            appBar: appBar,
-            drawer: NavigationDrawer(
-              selectedIndex: selected,
-              onDestinationSelected: (i) {
-                select(i);
-                Navigator.of(context).pop();
-              },
-              children: [
-                for (final s in sections)
-                  NavigationDrawerDestination(icon: Icon(s.icon), label: Text(s.label)),
-              ],
-            ),
-            body: body,
-          );
-        }
+      builder: (context, c) {
+        final wide = c.maxWidth >= 900;
         return Scaffold(
-          appBar: appBar,
+          backgroundColor: FixitColors.background,
+          drawer: wide ? null : Drawer(child: sidebar(true)),
           body: Row(
             children: [
-              SingleChildScrollView(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: constraints.maxHeight - kToolbarHeight),
-                  child: IntrinsicHeight(
-                    child: NavigationRail(
-                      extended: constraints.maxWidth >= 1100,
-                      selectedIndex: selected,
-                      onDestinationSelected: select,
-                      labelType: constraints.maxWidth >= 1100
-                          ? NavigationRailLabelType.none
-                          : NavigationRailLabelType.all,
-                      destinations: [
-                        for (final s in sections)
-                          NavigationRailDestination(icon: Icon(s.icon), label: Text(s.label)),
-                      ],
+              if (wide) SizedBox(width: 250, child: sidebar(false)),
+              Expanded(
+                child: Column(
+                  children: [
+                    _Header(section: section.label, showMenu: !wide, isSuper: isSuper, name: profile?.fullName ?? ''),
+                    Expanded(
+                      child: KeyedSubtree(key: ValueKey(section.label), child: section.build()),
                     ),
-                  ),
+                  ],
                 ),
               ),
-              const VerticalDivider(width: 1),
-              Expanded(child: body),
             ],
           ),
         );
@@ -119,22 +134,203 @@ class AdminShell extends ConsumerWidget {
   }
 }
 
-class _SectionPlaceholder extends StatelessWidget {
-  const _SectionPlaceholder({required this.section});
-  final AdminSection section;
+class _Sidebar extends ConsumerWidget {
+  const _Sidebar({required this.sections, required this.selected, required this.dash, required this.onSelect});
+  final List<AdminSection> sections;
+  final String selected;
+  final J? dash;
+  final ValueChanged<String> onSelect;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+    return Container(
+      color: FixitColors.ink,
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Row(
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(color: FixitColors.primary, borderRadius: BorderRadius.circular(10)),
+                      child: const Icon(Icons.handyman, color: Colors.white, size: 20),
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      'Fixit',
+                      style: theme.textTheme.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(color: FixitColors.mint, borderRadius: BorderRadius.circular(20)),
+                      child: const Text(
+                        'ADMIN',
+                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: FixitColors.onMint),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                children: [
+                  for (final s in sections)
+                    () {
+                      final count = dash == null ? 0 : (s.badge?.call(dash!) ?? 0);
+                      final on = s.label == selected;
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 2),
+                        child: Material(
+                          color: on ? Colors.white.withValues(alpha: 0.12) : Colors.transparent,
+                          borderRadius: BorderRadius.circular(10),
+                          child: ListTile(
+                            dense: true,
+                            selected: on,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            leading: Icon(s.icon, color: on ? FixitColors.mint : Colors.white70, size: 20),
+                            title: Text(
+                              s.label,
+                              style: TextStyle(
+                                color: on ? Colors.white : Colors.white70,
+                                fontWeight: on ? FontWeight.w700 : FontWeight.w500,
+                              ),
+                            ),
+                            trailing: count > 0
+                                ? Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: FixitColors.mint,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Text(
+                                      '$count',
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w800,
+                                        color: FixitColors.onMint,
+                                      ),
+                                    ),
+                                  )
+                                : null,
+                            onTap: () => onSelect(s.label),
+                          ),
+                        ),
+                      );
+                    }(),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: TextButton.icon(
+                style: TextButton.styleFrom(foregroundColor: Colors.white70),
+                onPressed: () => ref.read(authRepositoryProvider).signOut(),
+                icon: const Icon(Icons.logout, size: 18),
+                label: const Text('Sign out'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Header extends ConsumerWidget {
+  const _Header({required this.section, required this.showMenu, required this.isSuper, required this.name});
+  final String section;
+  final bool showMenu;
+  final bool isSuper;
+  final String name;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final now = DateTime.now();
+    return Container(
+      height: 64,
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(bottom: BorderSide(color: FixitColors.outlineSoft)),
+      ),
+      child: Row(
         children: [
-          Icon(section.icon, size: 56, color: theme.colorScheme.primary),
-          const SizedBox(height: FixitSpacing.md),
-          Text(section.label, style: theme.textTheme.titleLarge),
-          const SizedBox(height: FixitSpacing.sm),
-          Text('Coming in phase ${section.phase}'),
+          if (showMenu)
+            Builder(
+              builder: (context) => IconButton(
+                tooltip: 'Menu',
+                onPressed: () => Scaffold.of(context).openDrawer(),
+                icon: const Icon(Icons.menu),
+              ),
+            ),
+          Text('Admin  /  ', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Text(section, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+          const Spacer(),
+          if (MediaQuery.sizeOf(context).width > 700) ...[
+            Text(
+              '${DateFormat('EEE, d MMM yyyy').format(now)} · ${fmtBs(now)}',
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(width: 12),
+          ],
+          IconButton(
+            tooltip: 'Refresh',
+            onPressed: () {
+              for (final p in [
+                dashboardProvider,
+                prosProvider,
+                customersProvider,
+                bookingsProvider,
+                claimsProvider,
+                payoutsProvider,
+                auditProvider,
+                studyProvider,
+                ordersAdminProvider,
+                productsAdminProvider,
+              ]) {
+                ref.invalidate(p);
+              }
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.fromLTRB(6, 4, 14, 4),
+            decoration: BoxDecoration(color: FixitColors.surfaceMuted, borderRadius: BorderRadius.circular(30)),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 15,
+                  backgroundColor: FixitColors.mint,
+                  child: Text(
+                    name.isEmpty ? '?' : name[0],
+                    style: const TextStyle(color: FixitColors.onMint, fontWeight: FontWeight.w800),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(name, style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
+                    Text(isSuper ? 'Super admin' : 'Admin', style: theme.textTheme.labelSmall),
+                  ],
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
