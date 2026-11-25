@@ -33,6 +33,12 @@ end $$;
 
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
+-- Clear fixtures a previously failed run may have left behind, so reruns work.
+delete from public.reviews where booking_id = '11111111-1111-4111-8111-111111111111';
+delete from public.bookings where id = '11111111-1111-4111-8111-111111111111';
+delete from public.study_sessions where id = '44444444-4444-4444-8444-444444444444';
+delete from auth.users where id in ('22222222-2222-4222-8222-222222222222', '33333333-3333-4333-8333-333333333333');
+
 -- ------------------------------------------------------------ seed shape -----
 select pg_temp.check((select count(*) from public.categories) = 6, '6 categories');
 select pg_temp.check(
@@ -97,8 +103,14 @@ select pg_temp.check((select count(*) from public.profiles where role = 'custome
 select pg_temp.check((select count(*) from public.profiles where role = 'professional') = 16,
   'customer sees approved pros (12 independent + 4 team), not pending ones');
 select pg_temp.check((select count(*) from public.addresses) = 1, 'customer sees only own address');
-select pg_temp.check((select count(*) from public.bookings) = 1, 'customer sees own booking');
-select pg_temp.check((select count(*) from public.booking_addresses) = 1, 'customer sees own booking address');
+select pg_temp.check((select count(*) from public.bookings where id = '11111111-1111-4111-8111-111111111111') = 1, 'customer sees own booking');
+select pg_temp.check(not exists (select 1 from public.bookings where customer_id <> auth.uid()),
+  '...and no one else''s bookings');
+select pg_temp.check((select count(*) from public.booking_addresses where booking_id = '11111111-1111-4111-8111-111111111111') = 1,
+  'customer sees own booking address');
+select pg_temp.check(not exists (select 1 from public.booking_addresses ba where not exists (
+  select 1 from public.bookings b where b.id = ba.booking_id and b.customer_id = auth.uid())),
+  '...and no one else''s addresses');
 select pg_temp.check((select count(*) from public.verification_documents) = 0, 'customer cannot see documents');
 select pg_temp.check((select count(*) from public.audit_logs) = 0, 'customer cannot read audit log');
 select pg_temp.check_rejected(
@@ -113,8 +125,8 @@ select pg_temp.check_rejected(
   $$insert into public.bookings (customer_id, service_id, scheduled_start, scheduled_end, estimated_min,
       estimated_max, area_id, landmark) values (auth.uid(), 1, now(), now() + interval '1h', 1, 2, 1, 'x')$$,
   'customer cannot insert bookings directly (must use create_booking)');
-update public.bookings set status = 'cancelled_by_customer';  -- no UPDATE policy: affects 0 rows
-select pg_temp.check((select status from public.bookings) = 'requested',
+update public.bookings set status = 'cancelled_by_customer' where id = '11111111-1111-4111-8111-111111111111';  -- no UPDATE policy: affects 0 rows
+select pg_temp.check((select status from public.bookings where id = '11111111-1111-4111-8111-111111111111') = 'requested',
   'customer cannot update booking rows directly');
 rollback;
 
@@ -122,14 +134,15 @@ rollback;
 begin;
 set local role authenticated;
 select set_config('request.jwt.claim.sub', pg_temp.uid_of('hari.shrestha@fixit.test')::text, true);
-select pg_temp.check((select count(*) from public.bookings) = 1, 'offered pro sees the booking');
-select pg_temp.check((select landmark from public.bookings) is not null, '...including area + landmark');
-select pg_temp.check((select count(*) from public.booking_addresses) = 0,
+select pg_temp.check((select count(*) from public.bookings where id = '11111111-1111-4111-8111-111111111111') = 1, 'offered pro sees the booking');
+select pg_temp.check((select landmark from public.bookings where id = '11111111-1111-4111-8111-111111111111') is not null, '...including area + landmark');
+select pg_temp.check((select count(*) from public.booking_addresses where booking_id = '11111111-1111-4111-8111-111111111111') = 0,
   '...but NOT the exact address before accepting');
 select pg_temp.check((select count(*) from public.profiles
   where id = pg_temp.uid_of('demo.customer@fixit.test')) = 1, '...and the customer''s name');
-select pg_temp.check((select count(*) from public.profiles where role = 'customer') = 1,
-  '...but no other customers');
+select pg_temp.check(not exists (select 1 from public.profiles p where p.role = 'customer'
+  and not exists (select 1 from public.bookings b where b.customer_id = p.id)),
+  '...but no customers outside their own bookings/offers');
 select pg_temp.check_rejected(
   $$update public.professionals set verification_status = 'approved', rating_avg = 5 where id = auth.uid()$$,
   'pro cannot change own rating');
@@ -164,9 +177,11 @@ select pg_temp.check(not exists (select 1 from public.pro_locations
 begin;
 set local role authenticated;
 select set_config('request.jwt.claim.sub', pg_temp.uid_of('demo.pro@fixit.test')::text, true);
-select pg_temp.check((select count(*) from public.booking_addresses) = 1, 'assigned pro sees exact address');
+select pg_temp.check((select count(*) from public.booking_addresses where booking_id = '11111111-1111-4111-8111-111111111111') = 1,
+  'assigned pro sees exact address');
 select set_config('request.jwt.claim.sub', pg_temp.uid_of('hari.shrestha@fixit.test')::text, true);
-select pg_temp.check((select count(*) from public.bookings) = 0, 'pro whose offer ended no longer sees it');
+select pg_temp.check((select count(*) from public.bookings where id = '11111111-1111-4111-8111-111111111111') = 0,
+  'pro whose offer ended no longer sees it');
 rollback;
 
 -- -------------------------------------------------------- pending pro --------
@@ -232,9 +247,12 @@ select pg_temp.check(storage.foldername('abc/def/file.jpg') = array['abc', 'def'
 insert into public.study_sessions (id, participant_code) values ('44444444-4444-4444-8444-444444444444', 'P01');
 insert into public.study_sus_responses (session_id, answers) values
   ('44444444-4444-4444-8444-444444444444', array[5,1,5,1,5,1,5,1,5,1]);
-select pg_temp.check((select score from public.study_sus_responses) = 100, 'SUS best case = 100');
-update public.study_sus_responses set answers = array[3,3,3,3,3,3,3,3,3,3];
-select pg_temp.check((select score from public.study_sus_responses) = 50, 'SUS neutral = 50');
+select pg_temp.check((select score from public.study_sus_responses
+  where session_id = '44444444-4444-4444-8444-444444444444') = 100, 'SUS best case = 100');
+update public.study_sus_responses set answers = array[3,3,3,3,3,3,3,3,3,3]
+ where session_id = '44444444-4444-4444-8444-444444444444';
+select pg_temp.check((select score from public.study_sus_responses
+  where session_id = '44444444-4444-4444-8444-444444444444') = 50, 'SUS neutral = 50');
 select pg_temp.check_rejected(
   $$insert into public.study_sessions (participant_code) values ('Ram Thapa')$$,
   'participant code must be anonymous (P01 style)');
@@ -243,14 +261,14 @@ select pg_temp.check_rejected(
 insert into public.reviews (booking_id, direction, reviewer_id, reviewee_id, rating)
 values ('11111111-1111-4111-8111-111111111111', 'customer_to_pro',
         pg_temp.uid_of('demo.customer@fixit.test'), pg_temp.uid_of('demo.pro@fixit.test'), 5);
-select pg_temp.check((select not verified from public.reviews), 'review on an unfinished booking is not verified');
+select pg_temp.check((select not verified from public.reviews where booking_id = '11111111-1111-4111-8111-111111111111'), 'review on an unfinished booking is not verified');
 
 select pg_temp.check(not exists (
   select 1 from pg_tables where schemaname = 'public' and not rowsecurity), 'RLS enabled on every public table');
 
--- Leave the database as the seed left it.
-delete from public.reviews;
-delete from public.study_sessions;
+-- Leave the database as the seed left it (only remove the fixtures this file made).
+delete from public.reviews where booking_id = '11111111-1111-4111-8111-111111111111';
+delete from public.study_sessions where id = '44444444-4444-4444-8444-444444444444';
 delete from public.bookings where id = '11111111-1111-4111-8111-111111111111';
 delete from auth.users where id in ('22222222-2222-4222-8222-222222222222', '33333333-3333-4333-8333-333333333333');
 \echo 'All P1 database checks passed.'
