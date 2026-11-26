@@ -37,6 +37,8 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> signInWithPassword({required String email, required String password}) async {
+    // Simulates the backend being down (e.g. Docker stopped).
+    if (password == 'offline') throw const AuthFailure('raw socket error', isNetwork: true);
     if (password != 'FixitDemo2026!') throw const AuthFailure('Invalid login');
     _set(AppUser(id: 'user-1', email: email));
   }

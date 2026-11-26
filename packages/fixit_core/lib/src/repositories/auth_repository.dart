@@ -21,8 +21,12 @@ class AppUser {
 
 /// A user-facing auth failure (wrong code, network down, ...).
 class AuthFailure implements Exception {
-  const AuthFailure(this.message);
+  const AuthFailure(this.message, {this.isNetwork = false});
   final String message;
+
+  /// The server couldn't be reached; screens show their translated offline
+  /// message instead of [message].
+  final bool isNetwork;
   @override
   String toString() => message;
 }
@@ -86,14 +90,22 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() => _guard(_auth.signOut);
 
+  static const _offline = 'Could not reach Fixit. Check your connection and try again.';
+
   /// Turns SDK/network errors into [AuthFailure] with a readable message.
   Future<void> _guard(Future<Object?> Function() action) async {
     try {
       await action();
+    } on AuthRetryableFetchException catch (e) {
+      // The SDK's wrapper for network errors; its message is the raw
+      // ClientException/SocketException text, not for users.
+      debugPrint('Auth request failed: $e');
+      throw const AuthFailure(_offline, isNetwork: true);
     } on AuthException catch (e) {
       throw AuthFailure(e.message);
     } on Exception catch (e) {
-      throw AuthFailure('Could not reach Fixit. Check your connection. ($e)');
+      debugPrint('Auth request failed: $e');
+      throw const AuthFailure(_offline, isNetwork: true);
     }
   }
 }
