@@ -39,7 +39,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       await action(ref.read(authRepositoryProvider));
     } on AuthFailure catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.isNetwork ? context.l10n.errorOffline : e.message)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);

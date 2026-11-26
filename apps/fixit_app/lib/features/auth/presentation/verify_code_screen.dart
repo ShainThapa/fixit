@@ -32,7 +32,9 @@ class _VerifyCodeScreenState extends ConsumerState<VerifyCodeScreen> {
       await action();
     } on AuthFailure catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.isNetwork ? context.l10n.errorOffline : e.message)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);

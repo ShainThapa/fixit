@@ -218,6 +218,13 @@ void main() {
     await tap(find.widgetWithText(OutlinedButton, 'Sign in'));
   }
 
+  testWidgets('an unreachable server shows the offline message, not the raw error', (tester) async {
+    await pumpApp(tester, prefs: {'settings.onboardingSeen': true});
+    await demoSignIn(tester, password: 'offline');
+    expect(find.text("You're offline. Check your connection and try again."), findsOneWidget);
+    expect(find.textContaining('raw socket error'), findsNothing);
+  });
+
   testWidgets('demo login asks for the password when it is empty', (tester) async {
     await pumpApp(tester, prefs: {'settings.onboardingSeen': true});
     await demoSignIn(tester, password: '');
