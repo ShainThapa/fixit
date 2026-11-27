@@ -48,19 +48,19 @@ abstract interface class ProRepository {
   Future<void> removeDayOff(String id);
 
   Future<ProSetup> setup();
-  /// [areaIds] null leaves the areas as they are (verified pros change them
-  /// with [requestAreaChange]).
+  /// [places] null leaves places and areas as they are (verified pros change
+  /// them with [requestAreaChange]). The first place's area is the base.
   Future<void> saveSetup({
     required String bio,
     required int experienceYears,
     required String warrantyPolicy,
     required Set<int> categoryIds,
     required Set<int> serviceIds,
-    required Set<int>? areaIds,
+    required List<ProPlace>? places,
   });
 
-  /// Asks an admin to approve new service areas (verified pros only).
-  Future<void> requestAreaChange({required Set<int> areaIds, required int baseAreaId, String? note});
+  /// Asks an admin to approve new places and areas (verified pros only).
+  Future<void> requestAreaChange({required List<ProPlace> places, required int baseAreaId, String? note});
 
   /// Uploads a profile photo and returns its public URL.
   Future<String> uploadAvatar(PickedPhoto photo);
@@ -366,9 +366,14 @@ class SupabaseProRepository implements ProRepository {
     final profile = await _client.from('profiles').select('avatar_url').eq('id', uid).single();
     final skills = await _client.from('professional_skills').select('category_id').eq('professional_id', uid);
     final services = await _client.from('professional_services').select('service_id').eq('professional_id', uid);
+    final places = await _client
+        .from('professional_places')
+        .select('name, area_id')
+        .eq('professional_id', uid)
+        .order('created_at', ascending: true);
     final request = await _client
         .from('area_change_requests')
-        .select('id, area_ids, base_area_id, status, note, admin_note, created_at')
+        .select('id, area_ids, base_area_id, places, status, note, admin_note, created_at')
         .eq('professional_id', uid)
         .order('created_at', ascending: false)
         .limit(1)
@@ -389,6 +394,7 @@ class SupabaseProRepository implements ProRepository {
       categoryIds: {for (final s in skills) (s['category_id'] as num).toInt()},
       serviceIds: {for (final s in services) (s['service_id'] as num).toInt()},
       areaIds: {for (final a in areas) (a['area_id'] as num).toInt()},
+      places: [for (final p in places) ProPlace.fromJson(p)],
       baseAreaId: (pro['base_area_id'] as num?)?.toInt(),
       approved: pro['verification_status'] == 'approved',
       avatarUrl: profile['avatar_url'] as String?,
@@ -405,9 +411,10 @@ class SupabaseProRepository implements ProRepository {
     required String warrantyPolicy,
     required Set<int> categoryIds,
     required Set<int> serviceIds,
-    required Set<int>? areaIds,
+    required List<ProPlace>? places,
   }) => _guard(() async {
     final uid = _uid;
+    final areaIds = places == null ? null : {for (final p in places) p.areaId};
     await _client
         .from('professionals')
         .update({
@@ -429,20 +436,26 @@ class SupabaseProRepository implements ProRepository {
         for (final s in serviceIds) {'professional_id': uid, 'service_id': s},
       ]);
     }
-    if (areaIds == null) return;
+    if (places == null || areaIds == null) return;
     await _client.from('professional_areas').delete().eq('professional_id', uid);
     if (areaIds.isNotEmpty) {
       await _client.from('professional_areas').insert([
         for (final a in areaIds) {'professional_id': uid, 'area_id': a},
       ]);
     }
+    await _client.from('professional_places').delete().eq('professional_id', uid);
+    if (places.isNotEmpty) {
+      await _client.from('professional_places').insert([
+        for (final p in places) {'professional_id': uid, 'name': p.name, 'area_id': p.areaId},
+      ]);
+    }
   });
 
   @override
-  Future<void> requestAreaChange({required Set<int> areaIds, required int baseAreaId, String? note}) => _guard(
+  Future<void> requestAreaChange({required List<ProPlace> places, required int baseAreaId, String? note}) => _guard(
     () => _client.rpc<void>(
       'pro_request_area_change',
-      params: {'p_area_ids': areaIds.toList(), 'p_base_area': baseAreaId, 'p_note': note},
+      params: {'p_places': [for (final p in places) p.toJson()], 'p_base_area': baseAreaId, 'p_note': note},
     ),
   );
 

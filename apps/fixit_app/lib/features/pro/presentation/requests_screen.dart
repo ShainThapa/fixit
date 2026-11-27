@@ -482,7 +482,7 @@ class _AcceptSheetState extends ConsumerState<_AcceptSheet> {
                         SummaryRow(
                           label: l10n.serviceLocation,
                           value: [
-                            localized(j.areaName, j.areaNameNe, context.lang),
+                            jobPlace(context, j),
                             if (j.distanceKm != null) l10n.kmAway(context.digits(j.distanceKm!.toStringAsFixed(1))),
                           ].join(' · '),
                         ),
@@ -663,7 +663,7 @@ class AcceptedScreen extends ConsumerWidget {
                                     style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                                   ),
                                   Text(
-                                    '${job.address!.wardTole}, ${localized(job.areaName, job.areaNameNe, context.lang)}',
+                                    '${job.address!.wardTole}, ${jobPlace(context, job)}',
                                   ),
                                   Text(job.address!.landmark, style: theme.textTheme.bodySmall),
                                 ],

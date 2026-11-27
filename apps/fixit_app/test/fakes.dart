@@ -47,7 +47,7 @@ class FakeAuthRepository implements AuthRepository {
   Future<void> signInWithPassword({required String email, required String password}) async {
     // Simulates the backend being down (e.g. Docker stopped).
     if (password == 'offline') throw const AuthFailure('raw socket error', isNetwork: true);
-    if (password != 'FixitDemo2026!') throw const AuthFailure('Invalid login');
+    if (password != 'FixitDemo2026!') throw const AuthFailure('Invalid login credentials');
     _set(AppUser(id: 'user-1', email: email));
   }
 
@@ -514,7 +514,8 @@ class FakeProRepository implements ProRepository {
   Set<int> cats = {};
   Set<int> services = {};
   Set<int> areas = {};
-  ({Set<int> areaIds, int baseAreaId, String? note})? areaRequest;
+  List<ProPlace> places = [];
+  ({List<ProPlace> places, int baseAreaId, String? note})? areaRequest;
   String? avatar;
   bool submitted = false;
 
@@ -653,6 +654,7 @@ class FakeProRepository implements ProRepository {
     categoryIds: cats,
     serviceIds: services,
     areaIds: areas,
+    places: places,
     approved: verification == VerificationStatus.approved,
     avatarUrl: avatar,
     documents: Map.of(docs),
@@ -665,16 +667,19 @@ class FakeProRepository implements ProRepository {
     required String warrantyPolicy,
     required Set<int> categoryIds,
     required Set<int> serviceIds,
-    required Set<int>? areaIds,
+    required List<ProPlace>? places,
   }) async {
     cats = categoryIds;
     services = serviceIds;
-    if (areaIds != null) areas = areaIds;
+    if (places != null) {
+      this.places = places;
+      areas = {for (final p in places) p.areaId};
+    }
   }
 
   @override
-  Future<void> requestAreaChange({required Set<int> areaIds, required int baseAreaId, String? note}) async =>
-      areaRequest = (areaIds: areaIds, baseAreaId: baseAreaId, note: note);
+  Future<void> requestAreaChange({required List<ProPlace> places, required int baseAreaId, String? note}) async =>
+      areaRequest = (places: places, baseAreaId: baseAreaId, note: note);
 
   @override
   Future<String> uploadAvatar(PickedPhoto photo) async => avatar = 'https://example.test/avatar.jpg';

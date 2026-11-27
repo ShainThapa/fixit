@@ -2957,6 +2957,32 @@ class AppLocalizationsNe extends AppLocalizations {
       'आफूले लिने काम मात्र छान्नुहोस्। कुनै नछानेमा यस पेशाका सबै काम पाउनुहुन्छ।';
 
   @override
+  String get placesYouCover => 'तपाईं काम गर्ने ठाउँहरू';
+
+  @override
+  String get placesYouCoverBody =>
+      'जाने हरेक टोल वा ठाउँ लेख्नुहोस्, जस्तै धापाखेल वा कुपण्डोल, र जति चाहे थप्नुहोस्। सुझाव छान्नुहोस्, वा हामीलाई थाहा नभएको ठाउँका लागि नजिकको सेवा क्षेत्र छान्नुहोस्।';
+
+  @override
+  String get addPlace => 'ठाउँ थप्नुहोस्';
+
+  @override
+  String get noPlacesYet => 'अहिलेसम्म कुनै ठाउँ थपिएको छैन';
+
+  @override
+  String get addAtLeastOnePlace => 'काम गर्ने कम्तीमा एउटा ठाउँ थप्नुहोस्';
+
+  @override
+  String get emailNotConfirmed =>
+      'यो खाताको इमेल पक्का भएको छैन, त्यसैले साइन इन हुँदैन। Fixit सपोर्टलाई पक्का गर्न भन्नुहोस्।';
+
+  @override
+  String get invalidLogin => 'इमेल वा पासवर्ड मिलेन। नयाँ हुनुहुन्छ? खाता बनाउनुहोस् थिच्नुहोस्।';
+
+  @override
+  String get alreadyRegistered => 'यो इमेलको खाता पहिले नै छ। साइन इन गर्नुहोस्।';
+
+  @override
   String get yearsExperience => 'अनुभवका वर्ष';
 
   @override

@@ -118,7 +118,7 @@ class ProHomeScreen extends ConsumerWidget {
                                   style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                                 ),
                                 Text(
-                                  '${j.customer.firstName} · ${localized(j.areaName, j.areaNameNe, context.lang)}',
+                                  '${j.customer.firstName} · ${jobPlace(context, j)}',
                                   style: theme.textTheme.bodySmall,
                                 ),
                               ],

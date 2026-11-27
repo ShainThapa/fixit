@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../common/fixit_ui.dart';
 import '../../../common/format.dart';
 import '../../../common/photo_picker.dart';
+import '../../../common/place_field.dart';
 import '../../../common/widgets.dart';
 import '../../../router/app_stage.dart';
 import '../../booking/presentation/booking_finish.dart' show badgeLabel;
@@ -36,7 +37,8 @@ class _SetupForm extends ConsumerStatefulWidget {
 class _SetupFormState extends ConsumerState<_SetupForm> {
   late final Set<int> _cats = {...widget.setup.categoryIds};
   late final Set<int> _services = {...widget.setup.serviceIds};
-  late final Set<int> _areas = {...widget.setup.areaIds};
+  /// Set once the area names are loaded (see [initialPlaces]).
+  List<ProPlace>? _places;
   late String? _avatar = widget.setup.avatarUrl;
   late AreaChangeRequest? _areaRequest = widget.setup.latestAreaRequest;
   bool _uploading = false;
@@ -55,7 +57,9 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
   Future<void> _save() async {
     final l10n = context.l10n;
     if (_cats.isEmpty) return showSnack(context, l10n.pickTrade);
-    if (!widget.setup.approved && _areas.isEmpty) return showSnack(context, l10n.pickArea);
+    final areas = ref.read(serviceAreasProvider).value ?? const <ServiceArea>[];
+    final places = _places ?? initialPlaces(widget.setup.places, widget.setup.areaIds, areas, context.lang);
+    if (!widget.setup.approved && places.isEmpty) return showSnack(context, l10n.addAtLeastOnePlace);
     // Services of trades the pro unticked don't count.
     final allServices = ref.read(allServicesProvider).value ?? const <Service>[];
     final serviceIds = {
@@ -72,8 +76,8 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
             warrantyPolicy: _policy.text,
             categoryIds: _cats,
             serviceIds: serviceIds,
-            // Verified pros change areas through an admin-approved request.
-            areaIds: widget.setup.approved ? null : _areas,
+            // Verified pros change places through an admin-approved request.
+            places: widget.setup.approved ? null : places,
           );
       return true;
     });
@@ -207,7 +211,7 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
                   ),
               ],
               const SizedBox(height: 12),
-              SectionTitle(title: l10n.serviceAreas, subtitle: l10n.serviceAreasBody),
+              SectionTitle(title: l10n.placesYouCover, subtitle: l10n.serviceAreasBody),
               if (widget.setup.approved)
                 _LockedAreas(
                   setup: widget.setup,
@@ -216,22 +220,13 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
                   // Kept in this form's state so unsaved edits above survive.
                   onRequested: (r) => setState(() => _areaRequest = r),
                 )
-              else
-              for (final d in District.values) ...[
+              else ...[
+                const SizedBox(height: 4),
+                Text(l10n.placesYouCoverBody, style: theme.textTheme.bodySmall),
                 const SizedBox(height: 8),
-                Text(d.label(l10n), style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final a in areas.where((a) => a.district == d))
-                      FilterChip(
-                        label: Text(a.localizedName(context.lang)),
-                        selected: _areas.contains(a.id),
-                        onSelected: (on) => setState(() => on ? _areas.add(a.id) : _areas.remove(a.id)),
-                      ),
-                  ],
+                PlacesPicker(
+                  places: _places ?? initialPlaces(widget.setup.places, widget.setup.areaIds, areas, context.lang),
+                  onChanged: (p) => setState(() => _places = p),
                 ),
               ],
               const SizedBox(height: 16),
@@ -278,6 +273,16 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
   }
 }
 
+/// The pro's places, or for a pro set up before places existed, one place
+/// per service area (named after the area). Empty until area names load.
+List<ProPlace> initialPlaces(List<ProPlace> places, Set<int> areaIds, List<ServiceArea> areas, String lang) {
+  if (places.isNotEmpty) return [...places];
+  return [
+    for (final id in areaIds)
+      if (areas.where((a) => a.id == id).firstOrNull case final a?) ProPlace(name: a.localizedName(lang), areaId: id),
+  ];
+}
+
 /// A verified pro's areas: read-only, with the state of their last change
 /// request and a button to ask for a new one.
 class _LockedAreas extends StatelessWidget {
@@ -303,10 +308,10 @@ class _LockedAreas extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final id in setup.areaIds)
+            for (final p in initialPlaces(setup.places, setup.areaIds, areas, context.lang))
               Chip(
-                avatar: id == setup.baseAreaId ? const Icon(Icons.home_outlined, size: 16) : null,
-                label: Text(name(id)),
+                avatar: Icon(p.areaId == setup.baseAreaId ? Icons.home_outlined : Icons.place_outlined, size: 16),
+                label: Text(p.name == name(p.areaId) ? p.name : '${p.name} · ${name(p.areaId)}'),
               ),
           ],
         ),
@@ -330,7 +335,10 @@ class _LockedAreas extends StatelessWidget {
                         style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                       ),
                       Text(
-                        request.isPending ? request.areaIds.map(name).join(', ') : (request.adminNote ?? ''),
+                        request.isPending
+                            ? (request.places.isEmpty ? request.areaIds.map(name) : request.places.map((p) => p.name))
+                                .join(', ')
+                            : (request.adminNote ?? ''),
                         style: theme.textTheme.bodySmall,
                       ),
                     ],
@@ -370,7 +378,11 @@ class AreaChangeScreen extends ConsumerStatefulWidget {
 
 class _AreaChangeScreenState extends ConsumerState<AreaChangeScreen> {
   late final bool _editingPending = widget.request?.isPending ?? false;
-  late final Set<int> _areas = {...(_editingPending ? widget.request!.areaIds : widget.setup.areaIds)};
+  /// Null until the pro edits; until then the current (or pending) places.
+  List<ProPlace>? _places;
+  List<ProPlace> _initial(List<ServiceArea> areas) => _editingPending
+      ? initialPlaces(widget.request!.places, widget.request!.areaIds, areas, context.lang)
+      : initialPlaces(widget.setup.places, widget.setup.areaIds, areas, context.lang);
   late int? _base = _editingPending ? widget.request!.baseAreaId : widget.setup.baseAreaId;
   final _note = TextEditingController();
   bool _busy = false;
@@ -383,13 +395,15 @@ class _AreaChangeScreenState extends ConsumerState<AreaChangeScreen> {
 
   Future<void> _send() async {
     final l10n = context.l10n;
-    if (_areas.isEmpty) return showSnack(context, l10n.pickArea);
-    final base = _areas.contains(_base) ? _base! : _areas.first;
+    final places = _places ?? _initial(ref.read(serviceAreasProvider).value ?? const <ServiceArea>[]);
+    if (places.isEmpty) return showSnack(context, l10n.addAtLeastOnePlace);
+    final areaIds = {for (final p in places) p.areaId};
+    final base = areaIds.contains(_base) ? _base! : areaIds.first;
     setState(() => _busy = true);
     final ok = await guarded(context, () async {
       await ref
           .read(proRepositoryProvider)
-          .requestAreaChange(areaIds: _areas, baseAreaId: base, note: _note.text.trim());
+          .requestAreaChange(places: places, baseAreaId: base, note: _note.text.trim());
       return true;
     });
     if (!mounted) return;
@@ -397,7 +411,14 @@ class _AreaChangeScreenState extends ConsumerState<AreaChangeScreen> {
     if (ok == true) {
       showSnack(context, l10n.areaChangeSent);
       Navigator.of(context).pop(
-        AreaChangeRequest(id: '', areaIds: {..._areas}, baseAreaId: base, status: 'pending', createdAt: DateTime.now()),
+        AreaChangeRequest(
+          id: '',
+          areaIds: areaIds,
+          baseAreaId: base,
+          places: places,
+          status: 'pending',
+          createdAt: DateTime.now(),
+        ),
       );
     }
   }
@@ -407,7 +428,8 @@ class _AreaChangeScreenState extends ConsumerState<AreaChangeScreen> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final areas = ref.watch(serviceAreasProvider).value ?? const <ServiceArea>[];
-    final picked = areas.where((a) => _areas.contains(a.id)).toList();
+    final places = _places ?? _initial(areas);
+    final picked = areas.where((a) => places.any((p) => p.areaId == a.id)).toList();
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -417,23 +439,9 @@ class _AreaChangeScreenState extends ConsumerState<AreaChangeScreen> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                 children: [
-                  for (final d in District.values) ...[
-                    const SizedBox(height: 8),
-                    Text(d.label(l10n), style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final a in areas.where((a) => a.district == d))
-                          FilterChip(
-                            label: Text(a.localizedName(context.lang)),
-                            selected: _areas.contains(a.id),
-                            onSelected: (on) => setState(() => on ? _areas.add(a.id) : _areas.remove(a.id)),
-                          ),
-                      ],
-                    ),
-                  ],
+                  Text(l10n.placesYouCoverBody, style: theme.textTheme.bodySmall),
+                  const SizedBox(height: 8),
+                  PlacesPicker(places: places, onChanged: (p) => setState(() => _places = p)),
                   const SizedBox(height: 16),
                   if (picked.isNotEmpty)
                     LabeledField(

@@ -132,10 +132,16 @@ void main() {
     await tapText(tester, 'Get verified');
     await tapText(tester, 'Continue');
     await tapText(tester, 'Plumbing');
-    await tapText(tester, 'Baneshwor');
+    // Places are typed: a suggestion adds the place with its service area.
+    final place = find.byKey(const ValueKey('proPlace'));
+    await tester.ensureVisible(place);
+    await tester.enterText(place, 'Shanti');
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Shantinagar');
     await tapText(tester, 'Continue');
     expect(pro.cats, {1});
     expect(pro.areas, {1});
+    expect(pro.places, const [ProPlace(name: 'Shantinagar', areaId: 1)]);
     expect(find.text('Upload documents'), findsWidgets);
     // Uploading needs the camera/gallery; simulate the three required files.
     for (final t in DocumentType.values.where((t) => t.required)) {
@@ -188,9 +194,24 @@ void main() {
     expect(find.byType(FilterChip).evaluate().where((e) => (e.widget as FilterChip).label is Text &&
         ((e.widget as FilterChip).label as Text).data == 'Thamel'), isEmpty);
     await tapText(tester, 'Request area change');
+    // The current area shows as a place; add a known place and a new one.
+    expect(find.text('Baneshwor'), findsWidgets);
+    await tester.enterText(find.byKey(const ValueKey('proPlace')), 'Tham');
+    await tester.pumpAndSettle();
     await tapText(tester, 'Thamel');
+    await tester.enterText(find.byKey(const ValueKey('proPlace')), 'Naya Basti');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('proPlaceNearest')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Baneshwor, Kathmandu').last);
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Add place');
     await tapText(tester, 'Send request');
-    expect(pro.areaRequest?.areaIds, {1, 2});
+    expect(pro.areaRequest?.places, const [
+      ProPlace(name: 'Baneshwor', areaId: 1),
+      ProPlace(name: 'Thamel', areaId: 2),
+      ProPlace(name: 'Naya Basti', areaId: 1),
+    ]);
     expect(pro.areas, {1}, reason: 'nothing changes until an admin approves');
 
     // Back on the profile (once the "request sent" message has gone, as it
