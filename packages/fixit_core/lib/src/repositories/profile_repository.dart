@@ -49,7 +49,7 @@ class SupabaseProfileRepository implements ProfileRepository {
   Future<List<Address>> fetchAddresses(String userId) async {
     final rows = await _client
         .from('addresses')
-        .select('id, label, district, area_id, ward_tole, landmark, lat, lng, is_default')
+        .select('id, label, district, area_id, locality, ward_tole, landmark, lat, lng, is_default')
         .eq('user_id', userId)
         .order('is_default', ascending: false);
     return rows.map(Address.fromJson).toList();
@@ -71,6 +71,7 @@ class SupabaseProfileRepository implements ProfileRepository {
         'p_landmark': a.landmark.trim(),
         'p_lat': a.lat,
         'p_lng': a.lng,
+        'p_locality': a.locality?.trim(),
       },
     );
   }

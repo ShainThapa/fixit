@@ -16,7 +16,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Address {
 
- String? get id; String get label; District get district; int? get areaId; String get wardTole; String get landmark; double? get lat; double? get lng; bool get isDefault;
+ String? get id; String get label; District get district; int? get areaId;/// The place name the customer typed (e.g. Dhapakhel); [areaId] is the
+/// service area it belongs to.
+ String? get locality; String get wardTole; String get landmark; double? get lat; double? get lng; bool get isDefault;
 /// Create a copy of Address
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +32,20 @@ $AddressCopyWith<Address> get copyWith => _$AddressCopyWithImpl<Address>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Address;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Address&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.district, _this.district) || other.district == _this.district)&&(identical(other.areaId, _this.areaId) || other.areaId == _this.areaId)&&(identical(other.wardTole, _this.wardTole) || other.wardTole == _this.wardTole)&&(identical(other.landmark, _this.landmark) || other.landmark == _this.landmark)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lng, _this.lng) || other.lng == _this.lng)&&(identical(other.isDefault, _this.isDefault) || other.isDefault == _this.isDefault));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Address&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.district, _this.district) || other.district == _this.district)&&(identical(other.areaId, _this.areaId) || other.areaId == _this.areaId)&&(identical(other.locality, _this.locality) || other.locality == _this.locality)&&(identical(other.wardTole, _this.wardTole) || other.wardTole == _this.wardTole)&&(identical(other.landmark, _this.landmark) || other.landmark == _this.landmark)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lng, _this.lng) || other.lng == _this.lng)&&(identical(other.isDefault, _this.isDefault) || other.isDefault == _this.isDefault));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Address;
-  return Object.hash(runtimeType,_this.id,_this.label,_this.district,_this.areaId,_this.wardTole,_this.landmark,_this.lat,_this.lng,_this.isDefault);
+  return Object.hash(runtimeType,_this.id,_this.label,_this.district,_this.areaId,_this.locality,_this.wardTole,_this.landmark,_this.lat,_this.lng,_this.isDefault);
 }
 
 @override
 String toString() {
   final _this = this as Address;
-  return 'Address(id: ${_this.id}, label: ${_this.label}, district: ${_this.district}, areaId: ${_this.areaId}, wardTole: ${_this.wardTole}, landmark: ${_this.landmark}, lat: ${_this.lat}, lng: ${_this.lng}, isDefault: ${_this.isDefault})';
+  return 'Address(id: ${_this.id}, label: ${_this.label}, district: ${_this.district}, areaId: ${_this.areaId}, locality: ${_this.locality}, wardTole: ${_this.wardTole}, landmark: ${_this.landmark}, lat: ${_this.lat}, lng: ${_this.lng}, isDefault: ${_this.isDefault})';
 }
 
 
@@ -54,7 +56,7 @@ abstract mixin class $AddressCopyWith<$Res>  {
   factory $AddressCopyWith(Address value, $Res Function(Address) _then) = _$AddressCopyWithImpl;
 @useResult
 $Res call({
- String? id, String label, District district, int? areaId, String wardTole, String landmark, double? lat, double? lng, bool isDefault
+ String? id, String label, District district, int? areaId, String? locality, String wardTole, String landmark, double? lat, double? lng, bool isDefault
 });
 
 
@@ -71,13 +73,14 @@ class _$AddressCopyWithImpl<$Res>
 
 /// Create a copy of Address
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? label = null,Object? district = null,Object? areaId = freezed,Object? wardTole = null,Object? landmark = null,Object? lat = freezed,Object? lng = freezed,Object? isDefault = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? label = null,Object? district = null,Object? areaId = freezed,Object? locality = freezed,Object? wardTole = null,Object? landmark = null,Object? lat = freezed,Object? lng = freezed,Object? isDefault = null,}) {
   return _then(Address(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,district: null == district ? _self.district : district // ignore: cast_nullable_to_non_nullable
 as District,areaId: freezed == areaId ? _self.areaId : areaId // ignore: cast_nullable_to_non_nullable
-as int?,wardTole: null == wardTole ? _self.wardTole : wardTole // ignore: cast_nullable_to_non_nullable
+as int?,locality: freezed == locality ? _self.locality : locality // ignore: cast_nullable_to_non_nullable
+as String?,wardTole: null == wardTole ? _self.wardTole : wardTole // ignore: cast_nullable_to_non_nullable
 as String,landmark: null == landmark ? _self.landmark : landmark // ignore: cast_nullable_to_non_nullable
 as String,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
 as double?,lng: freezed == lng ? _self.lng : lng // ignore: cast_nullable_to_non_nullable
@@ -167,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String label,  District district,  int? areaId,  String wardTole,  String landmark,  double? lat,  double? lng,  bool isDefault)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String label,  District district,  int? areaId,  String? locality,  String wardTole,  String landmark,  double? lat,  double? lng,  bool isDefault)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Address() when $default != null:
-return $default(_that.id,_that.label,_that.district,_that.areaId,_that.wardTole,_that.landmark,_that.lat,_that.lng,_that.isDefault);case _:
+return $default(_that.id,_that.label,_that.district,_that.areaId,_that.locality,_that.wardTole,_that.landmark,_that.lat,_that.lng,_that.isDefault);case _:
   return orElse();
 
 }
@@ -188,10 +191,10 @@ return $default(_that.id,_that.label,_that.district,_that.areaId,_that.wardTole,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String label,  District district,  int? areaId,  String wardTole,  String landmark,  double? lat,  double? lng,  bool isDefault)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String label,  District district,  int? areaId,  String? locality,  String wardTole,  String landmark,  double? lat,  double? lng,  bool isDefault)  $default,) {final _that = this;
 switch (_that) {
 case _Address():
-return $default(_that.id,_that.label,_that.district,_that.areaId,_that.wardTole,_that.landmark,_that.lat,_that.lng,_that.isDefault);case _:
+return $default(_that.id,_that.label,_that.district,_that.areaId,_that.locality,_that.wardTole,_that.landmark,_that.lat,_that.lng,_that.isDefault);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +211,10 @@ return $default(_that.id,_that.label,_that.district,_that.areaId,_that.wardTole,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String label,  District district,  int? areaId,  String wardTole,  String landmark,  double? lat,  double? lng,  bool isDefault)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String label,  District district,  int? areaId,  String? locality,  String wardTole,  String landmark,  double? lat,  double? lng,  bool isDefault)?  $default,) {final _that = this;
 switch (_that) {
 case _Address() when $default != null:
-return $default(_that.id,_that.label,_that.district,_that.areaId,_that.wardTole,_that.landmark,_that.lat,_that.lng,_that.isDefault);case _:
+return $default(_that.id,_that.label,_that.district,_that.areaId,_that.locality,_that.wardTole,_that.landmark,_that.lat,_that.lng,_that.isDefault);case _:
   return null;
 
 }
@@ -223,13 +226,16 @@ return $default(_that.id,_that.label,_that.district,_that.areaId,_that.wardTole,
 @JsonSerializable()
 
 class _Address implements Address {
-  const _Address({this.id, this.label = 'Home', required this.district, this.areaId, required this.wardTole, required this.landmark, this.lat, this.lng, this.isDefault = false});
+  const _Address({this.id, this.label = 'Home', required this.district, this.areaId, this.locality, required this.wardTole, required this.landmark, this.lat, this.lng, this.isDefault = false});
   factory _Address.fromJson(Map<String, dynamic> json) => _$AddressFromJson(json);
 
 @override final  String? id;
 @override@JsonKey() final  String label;
 @override final  District district;
 @override final  int? areaId;
+/// The place name the customer typed (e.g. Dhapakhel); [areaId] is the
+/// service area it belongs to.
+@override final  String? locality;
 @override final  String wardTole;
 @override final  String landmark;
 @override final  double? lat;
@@ -249,18 +255,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Address&&(identical(other.id, id) || other.id == id)&&(identical(other.label, label) || other.label == label)&&(identical(other.district, district) || other.district == district)&&(identical(other.areaId, areaId) || other.areaId == areaId)&&(identical(other.wardTole, wardTole) || other.wardTole == wardTole)&&(identical(other.landmark, landmark) || other.landmark == landmark)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.isDefault, isDefault) || other.isDefault == isDefault));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Address&&(identical(other.id, id) || other.id == id)&&(identical(other.label, label) || other.label == label)&&(identical(other.district, district) || other.district == district)&&(identical(other.areaId, areaId) || other.areaId == areaId)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.wardTole, wardTole) || other.wardTole == wardTole)&&(identical(other.landmark, landmark) || other.landmark == landmark)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.isDefault, isDefault) || other.isDefault == isDefault));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,label,district,areaId,wardTole,landmark,lat,lng,isDefault);
+    return Object.hash(runtimeType,id,label,district,areaId,locality,wardTole,landmark,lat,lng,isDefault);
 }
 
 @override
 String toString() {
-    return 'Address(id: $id, label: $label, district: $district, areaId: $areaId, wardTole: $wardTole, landmark: $landmark, lat: $lat, lng: $lng, isDefault: $isDefault)';
+    return 'Address(id: $id, label: $label, district: $district, areaId: $areaId, locality: $locality, wardTole: $wardTole, landmark: $landmark, lat: $lat, lng: $lng, isDefault: $isDefault)';
 }
 
 
@@ -271,7 +277,7 @@ abstract mixin class _$AddressCopyWith<$Res> implements $AddressCopyWith<$Res> {
   factory _$AddressCopyWith(_Address value, $Res Function(_Address) _then) = __$AddressCopyWithImpl;
 @override @useResult
 $Res call({
- String? id, String label, District district, int? areaId, String wardTole, String landmark, double? lat, double? lng, bool isDefault
+ String? id, String label, District district, int? areaId, String? locality, String wardTole, String landmark, double? lat, double? lng, bool isDefault
 });
 
 
@@ -288,13 +294,14 @@ class __$AddressCopyWithImpl<$Res>
 
 /// Create a copy of Address
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? label = null,Object? district = null,Object? areaId = freezed,Object? wardTole = null,Object? landmark = null,Object? lat = freezed,Object? lng = freezed,Object? isDefault = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? label = null,Object? district = null,Object? areaId = freezed,Object? locality = freezed,Object? wardTole = null,Object? landmark = null,Object? lat = freezed,Object? lng = freezed,Object? isDefault = null,}) {
   return _then(_Address(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,district: null == district ? _self.district : district // ignore: cast_nullable_to_non_nullable
 as District,areaId: freezed == areaId ? _self.areaId : areaId // ignore: cast_nullable_to_non_nullable
-as int?,wardTole: null == wardTole ? _self.wardTole : wardTole // ignore: cast_nullable_to_non_nullable
+as int?,locality: freezed == locality ? _self.locality : locality // ignore: cast_nullable_to_non_nullable
+as String?,wardTole: null == wardTole ? _self.wardTole : wardTole // ignore: cast_nullable_to_non_nullable
 as String,landmark: null == landmark ? _self.landmark : landmark // ignore: cast_nullable_to_non_nullable
 as String,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
 as double?,lng: freezed == lng ? _self.lng : lng // ignore: cast_nullable_to_non_nullable

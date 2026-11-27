@@ -16,6 +16,7 @@ void main() {
     Map<String, Object> prefs = const {},
     FakeProfileRepository? profiles,
     Size physicalSize = const Size(1080, 2400),
+    bool googleEnabled = false,
   }) async {
     // A tall phone so long forms fit without scrolling in most steps.
     tester.view.physicalSize = physicalSize;
@@ -24,7 +25,7 @@ void main() {
 
     SharedPreferences.setMockInitialValues(prefs);
     final sp = await SharedPreferences.getInstance();
-    final auth = FakeAuthRepository();
+    final auth = FakeAuthRepository()..googleEnabled = googleEnabled;
     final profileRepo = profiles ?? FakeProfileRepository();
 
     await tester.pumpWidget(
@@ -54,7 +55,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('new customer: onboarding → role → email code → profile → home', (tester) async {
+  testWidgets('new customer: onboarding → role → create account → profile → home', (tester) async {
     final (auth, profiles) = await pumpApp(tester);
 
     // 1. Onboarding slides, skippable.
@@ -66,22 +67,27 @@ void main() {
     expect(find.text('How will you use Fixit?'), findsOneWidget);
     await chooseRole(tester, 'I need a service');
 
-    // 3. Email sign-in with validation.
-    await tester.tap(find.text('Send code'));
+    // 3. Create an account with email + password, with validation.
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    final submit = find.byKey(const ValueKey('authSubmit'));
+    await tester.tap(submit);
     await tester.pumpAndSettle();
     expect(find.text('Enter a valid email address'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextFormField).first, 'aasha@example.com');
-    await tester.tap(find.text('Send code'));
+    await tester.enterText(find.byKey(const ValueKey('email')), 'aasha@example.com');
+    await tester.enterText(find.byKey(const ValueKey('password')), '123');
+    await tester.tap(submit);
     await tester.pumpAndSettle();
-    expect(auth.sentCodes.single.email, 'aasha@example.com');
-    expect(auth.sentCodes.single.role, UserRole.customer, reason: 'role sent as sign-up metadata');
+    expect(find.text('Use at least 6 characters'), findsOneWidget);
 
-    // 4. Verify code -> router moves to profile setup by itself.
-    expect(find.textContaining('aasha@example.com'), findsOneWidget);
-    await tester.enterText(find.byType(TextFormField), '123456');
-    await tester.tap(find.text('Verify'));
+    await tester.enterText(find.byKey(const ValueKey('password')), 'aasha-pass-1');
+    await tester.tap(submit);
     await tester.pumpAndSettle();
+    expect(auth.signUps.single.email, 'aasha@example.com');
+    expect(auth.signUps.single.role, UserRole.customer, reason: 'role sent as sign-up metadata');
+
+    // 4. Signed in straight away -> router moves to profile setup by itself.
     expect(find.text('Set up your profile'), findsOneWidget);
 
     // 5. Profile setup validates phone and the required landmark.
@@ -99,10 +105,8 @@ void main() {
 
     await enter('fullName', 'Aasha Sharma');
     await enter('phone', '984-123-4567');
-    final area = find.byType(DropdownButtonFormField<int>);
-    await tester.ensureVisible(area);
-    await tester.pumpAndSettle();
-    await tester.tap(area);
+    // Type a place; picking a suggestion fills in its service area.
+    await enter('place', 'Banesh');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Baneshwor').last);
     await tester.pumpAndSettle();
@@ -155,11 +159,9 @@ void main() {
     );
     await chooseRole(tester, 'I provide services');
 
-    await tester.enterText(find.byType(TextFormField).first, 'demo.pro@fixit.test');
-    await tester.tap(find.text('Demo account (testing only)'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'FixitDemo2026!');
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Sign in'));
+    await tester.enterText(find.byKey(const ValueKey('email')), 'demo.pro@fixit.test');
+    await tester.enterText(find.byKey(const ValueKey('password')), 'FixitDemo2026!');
+    await tester.tap(find.byKey(const ValueKey('authSubmit')));
     await tester.pumpAndSettle();
 
     expect(find.text('Fixit Pro'), findsOneWidget);
@@ -184,11 +186,9 @@ void main() {
       profiles: FakeProfileRepository(role: UserRole.admin, onboarded: true),
     );
     await chooseRole(tester, 'I need a service');
-    await tester.enterText(find.byType(TextFormField).first, 'demo.admin@fixit.test');
-    await tester.tap(find.text('Demo account (testing only)'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'FixitDemo2026!');
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Sign in'));
+    await tester.enterText(find.byKey(const ValueKey('email')), 'demo.admin@fixit.test');
+    await tester.enterText(find.byKey(const ValueKey('password')), 'FixitDemo2026!');
+    await tester.tap(find.byKey(const ValueKey('authSubmit')));
     await tester.pumpAndSettle();
 
     expect(find.text('Use the admin console'), findsOneWidget);
@@ -211,12 +211,27 @@ void main() {
     final email = find.byKey(const ValueKey('email'));
     await reveal(email);
     await tester.enterText(email, 'demo.customer@fixit.test');
-    await tap(find.text('Demo account (testing only)'));
-    final passwordField = find.widgetWithText(TextFormField, 'Password');
+    final passwordField = find.byKey(const ValueKey('password'));
     await reveal(passwordField);
     await tester.enterText(passwordField, password);
-    await tap(find.widgetWithText(OutlinedButton, 'Sign in'));
+    await tap(find.byKey(const ValueKey('authSubmit')));
   }
+
+  testWidgets('Google sign-in only shows when the server has it switched on', (tester) async {
+    await pumpApp(tester, prefs: {'settings.onboardingSeen': true});
+    await tester.tap(find.text('I need a service'));
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Continue with Google'), findsNothing, reason: 'local backend: Google is off');
+  });
+
+  testWidgets('Google sign-in shows when the server enables it', (tester) async {
+    await pumpApp(tester, prefs: {'settings.onboardingSeen': true}, googleEnabled: true);
+    await tester.tap(find.text('I need a service'));
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Continue with Google'), findsOneWidget);
+  });
 
   testWidgets('an unreachable server shows the offline message, not the raw error', (tester) async {
     await pumpApp(tester, prefs: {'settings.onboardingSeen': true});

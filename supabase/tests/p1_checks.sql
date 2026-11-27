@@ -40,10 +40,15 @@ delete from public.study_sessions where id = '44444444-4444-4444-8444-4444444444
 delete from auth.users where id in ('22222222-2222-4222-8222-222222222222', '33333333-3333-4333-8333-333333333333');
 
 -- ------------------------------------------------------------ seed shape -----
-select pg_temp.check((select count(*) from public.categories) = 6, '6 categories');
+select pg_temp.check((select count(*) from public.categories) = 12, '12 categories');
 select pg_temp.check(
-  (select bool_and(n between 4 and 6) from (select count(*) n from public.services group by category_id) s),
-  '4-6 services per category');
+  (select bool_and(n between 4 and 9) from (select count(*) n from public.services group by category_id) s),
+  '4-9 services per category');
+select pg_temp.check((select count(*) from public.localities) >= 130, 'named places in every district');
+select pg_temp.check(
+  (select bool_and(exists (select 1 from public.professional_skills k join public.professionals p on p.id = k.professional_id
+                            where k.category_id = c.id and p.pro_type = 'fixit_team')) from public.categories c),
+  'Fixit Team covers every trade');
 select pg_temp.check((select count(*) from public.professionals
   where pro_type = 'independent' and verification_status = 'approved') = 12, '12 approved independent pros');
 select pg_temp.check((select count(*) from public.professionals where verification_status = 'pending') = 3,

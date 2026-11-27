@@ -13,8 +13,12 @@ _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
   phone: json['phone'] as String?,
   avatarUrl: json['avatar_url'] as String?,
   language: json['language'] as String? ?? 'en',
-  status: $enumDecodeNullable(_$AccountStatusEnumMap, json['status']) ?? AccountStatus.active,
-  onboardedAt: json['onboarded_at'] == null ? null : DateTime.parse(json['onboarded_at'] as String),
+  status:
+      $enumDecodeNullable(_$AccountStatusEnumMap, json['status']) ??
+      AccountStatus.active,
+  onboardedAt: json['onboarded_at'] == null
+      ? null
+      : DateTime.parse(json['onboarded_at'] as String),
 );
 
 Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{

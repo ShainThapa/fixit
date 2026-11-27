@@ -299,6 +299,288 @@ as double?,
 
 
 /// @nodoc
+mixin _$Locality {
+
+ int get id; District get district; String get name; String? get nameNe; int get areaId;
+/// Create a copy of Locality
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LocalityCopyWith<Locality> get copyWith => _$LocalityCopyWithImpl<Locality>(this as Locality, _$identity);
+
+  /// Serializes this Locality to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Locality;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Locality&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.district, _this.district) || other.district == _this.district)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.nameNe, _this.nameNe) || other.nameNe == _this.nameNe)&&(identical(other.areaId, _this.areaId) || other.areaId == _this.areaId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Locality;
+  return Object.hash(runtimeType,_this.id,_this.district,_this.name,_this.nameNe,_this.areaId);
+}
+
+@override
+String toString() {
+  final _this = this as Locality;
+  return 'Locality(id: ${_this.id}, district: ${_this.district}, name: ${_this.name}, nameNe: ${_this.nameNe}, areaId: ${_this.areaId})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LocalityCopyWith<$Res>  {
+  factory $LocalityCopyWith(Locality value, $Res Function(Locality) _then) = _$LocalityCopyWithImpl;
+@useResult
+$Res call({
+ int id, District district, String name, String? nameNe, int areaId
+});
+
+
+
+
+}
+/// @nodoc
+class _$LocalityCopyWithImpl<$Res>
+    implements $LocalityCopyWith<$Res> {
+  _$LocalityCopyWithImpl(this._self, this._then);
+
+  final Locality _self;
+  final $Res Function(Locality) _then;
+
+/// Create a copy of Locality
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? district = null,Object? name = null,Object? nameNe = freezed,Object? areaId = null,}) {
+  return _then(Locality(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,district: null == district ? _self.district : district // ignore: cast_nullable_to_non_nullable
+as District,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,nameNe: freezed == nameNe ? _self.nameNe : nameNe // ignore: cast_nullable_to_non_nullable
+as String?,areaId: null == areaId ? _self.areaId : areaId // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [Locality].
+extension LocalityPatterns on Locality {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Locality value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Locality() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Locality value)  $default,){
+final _that = this;
+switch (_that) {
+case _Locality():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Locality value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Locality() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  District district,  String name,  String? nameNe,  int areaId)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Locality() when $default != null:
+return $default(_that.id,_that.district,_that.name,_that.nameNe,_that.areaId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  District district,  String name,  String? nameNe,  int areaId)  $default,) {final _that = this;
+switch (_that) {
+case _Locality():
+return $default(_that.id,_that.district,_that.name,_that.nameNe,_that.areaId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  District district,  String name,  String? nameNe,  int areaId)?  $default,) {final _that = this;
+switch (_that) {
+case _Locality() when $default != null:
+return $default(_that.id,_that.district,_that.name,_that.nameNe,_that.areaId);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Locality extends Locality {
+  const _Locality({required this.id, required this.district, required this.name, this.nameNe, required this.areaId}): super._();
+  factory _Locality.fromJson(Map<String, dynamic> json) => _$LocalityFromJson(json);
+
+@override final  int id;
+@override final  District district;
+@override final  String name;
+@override final  String? nameNe;
+@override final  int areaId;
+
+/// Create a copy of Locality
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LocalityCopyWith<_Locality> get copyWith => __$LocalityCopyWithImpl<_Locality>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LocalityToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Locality&&(identical(other.id, id) || other.id == id)&&(identical(other.district, district) || other.district == district)&&(identical(other.name, name) || other.name == name)&&(identical(other.nameNe, nameNe) || other.nameNe == nameNe)&&(identical(other.areaId, areaId) || other.areaId == areaId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,district,name,nameNe,areaId);
+}
+
+@override
+String toString() {
+    return 'Locality(id: $id, district: $district, name: $name, nameNe: $nameNe, areaId: $areaId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LocalityCopyWith<$Res> implements $LocalityCopyWith<$Res> {
+  factory _$LocalityCopyWith(_Locality value, $Res Function(_Locality) _then) = __$LocalityCopyWithImpl;
+@override @useResult
+$Res call({
+ int id, District district, String name, String? nameNe, int areaId
+});
+
+
+
+
+}
+/// @nodoc
+class __$LocalityCopyWithImpl<$Res>
+    implements _$LocalityCopyWith<$Res> {
+  __$LocalityCopyWithImpl(this._self, this._then);
+
+  final _Locality _self;
+  final $Res Function(_Locality) _then;
+
+/// Create a copy of Locality
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? district = null,Object? name = null,Object? nameNe = freezed,Object? areaId = null,}) {
+  return _then(_Locality(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,district: null == district ? _self.district : district // ignore: cast_nullable_to_non_nullable
+as District,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,nameNe: freezed == nameNe ? _self.nameNe : nameNe // ignore: cast_nullable_to_non_nullable
+as String?,areaId: null == areaId ? _self.areaId : areaId // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$Category {
 
  int get id; String get slug; String get name; String? get nameNe;/// Material Symbols icon name, e.g. "plumbing".

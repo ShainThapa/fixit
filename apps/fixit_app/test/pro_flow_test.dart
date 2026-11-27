@@ -171,4 +171,34 @@ void main() {
       expect(tester.takeException(), isNull, reason: tab);
     }
   });
+
+  testWidgets('verified pro: pick specific services, and areas change only via admin request', (tester) async {
+    final pro = FakeProRepository()
+      ..cats = {1}
+      ..areas = {1};
+    await pumpPro(tester, pro);
+    await openTab(tester, 'Profile');
+    await tapText(tester, 'Pro profile');
+
+    // Specific services inside the Plumbing trade.
+    await tapText(tester, 'Leaking tap');
+
+    // Areas are read-only for a verified pro; changes go to an admin.
+    expect(find.text("You're verified, so area changes need admin approval."), findsOneWidget);
+    expect(find.byType(FilterChip).evaluate().where((e) => (e.widget as FilterChip).label is Text &&
+        ((e.widget as FilterChip).label as Text).data == 'Thamel'), isEmpty);
+    await tapText(tester, 'Request area change');
+    await tapText(tester, 'Thamel');
+    await tapText(tester, 'Send request');
+    expect(pro.areaRequest?.areaIds, {1, 2});
+    expect(pro.areas, {1}, reason: 'nothing changes until an admin approves');
+
+    // Back on the profile (once the "request sent" message has gone, as it
+    // covers the button): saving keeps the picked service.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Save');
+    expect(pro.services, {11});
+    expect(pro.areas, {1});
+  });
 }

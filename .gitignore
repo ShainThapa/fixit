@@ -52,6 +52,7 @@ build/
 **/build/
 .env
 .env.lan
+.env.hosted
 supabase/.env
 supabase/.branches
 supabase/.temp

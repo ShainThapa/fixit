@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/admin_api.dart';
+import 'sections/area_changes.dart';
 import 'sections/bookings.dart';
 import 'sections/claims.dart';
 import 'sections/content.dart';
@@ -45,6 +46,13 @@ final adminSections = <AdminSection>[
     icon: Icons.engineering_outlined,
     superOnly: false,
     build: ProfessionalsSection.new,
+    badge: null,
+  ),
+  (
+    label: 'Area changes',
+    icon: Icons.edit_location_alt_outlined,
+    superOnly: false,
+    build: AreaChangesSection.new,
     badge: null,
   ),
   (label: 'Customers', icon: Icons.people_outline, superOnly: false, build: CustomersSection.new, badge: null),

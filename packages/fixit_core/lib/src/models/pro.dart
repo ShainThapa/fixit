@@ -587,6 +587,42 @@ class ProAvailability {
   final List<AvailabilityRange> shifts;
 }
 
+/// A verified pro's request to change service areas, decided by an admin.
+@immutable
+class AreaChangeRequest {
+  const AreaChangeRequest({
+    required this.id,
+    required this.areaIds,
+    required this.baseAreaId,
+    required this.status,
+    this.note,
+    this.adminNote,
+    required this.createdAt,
+  });
+
+  factory AreaChangeRequest.fromJson(Map<String, Object?> j) => AreaChangeRequest(
+    id: j['id'] as String,
+    areaIds: {for (final a in (j['area_ids'] as List? ?? const [])) (a as num).toInt()},
+    baseAreaId: (j['base_area_id'] as num).toInt(),
+    status: j['status'] as String,
+    note: j['note'] as String?,
+    adminNote: j['admin_note'] as String?,
+    createdAt: DateTime.parse(j['created_at'] as String),
+  );
+
+  final String id;
+  final Set<int> areaIds;
+  final int baseAreaId;
+
+  /// pending, approved or rejected.
+  final String status;
+  final String? note;
+  final String? adminNote;
+  final DateTime createdAt;
+
+  bool get isPending => status == 'pending';
+}
+
 /// The pro's own editable profile (bio, skills, areas, documents).
 @immutable
 class ProSetup {
@@ -595,7 +631,12 @@ class ProSetup {
     this.experienceYears = 0,
     this.warrantyPolicy,
     this.categoryIds = const {},
+    this.serviceIds = const {},
     this.areaIds = const {},
+    this.baseAreaId,
+    this.approved = false,
+    this.avatarUrl,
+    this.latestAreaRequest,
     this.documents = const {},
     this.badges = const [],
   });
@@ -603,7 +644,17 @@ class ProSetup {
   final int experienceYears;
   final String? warrantyPolicy;
   final Set<int> categoryIds;
+
+  /// Specific services the pro picked. A trade with none picked means the pro
+  /// does every service in it.
+  final Set<int> serviceIds;
   final Set<int> areaIds;
+  final int? baseAreaId;
+
+  /// Verified pros change their areas through [AreaChangeRequest]s.
+  final bool approved;
+  final String? avatarUrl;
+  final AreaChangeRequest? latestAreaRequest;
 
   /// doc_type -> storage path.
   final Map<String, String> documents;

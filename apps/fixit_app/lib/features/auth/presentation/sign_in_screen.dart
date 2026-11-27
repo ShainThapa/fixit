@@ -2,14 +2,13 @@ import 'package:fixit_core/fixit_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../common/fixit_ui.dart';
-import '../../../router/app_stage.dart';
 
 final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
-/// Email OTP (main path), Google, and a demo password login for testers.
+/// Email + password (demo accounts included), a create-account mode, and
+/// Google when the server has it switched on.
 class SignInScreen extends ConsumerStatefulWidget {
   const SignInScreen({super.key});
 
@@ -22,7 +21,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _busy = false;
-  bool _demoTried = false;
+  bool _creating = false;
+  bool _showPassword = false;
 
   @override
   void dispose() {
@@ -48,23 +48,31 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     }
   }
 
-  Future<void> _sendCode() async {
-    _demoTried = false;
-    if (!_formKey.currentState!.validate()) return;
-    final email = _email.text.trim();
-    final role = ref.read(settingsProvider).pendingRole;
-    await _run((repo) async {
-      await repo.sendEmailOtp(email, role: role);
-      if (mounted) {
-        context.push(Uri(path: Routes.verify, queryParameters: {'email': email}).toString());
-      }
-    });
+  String? _validatePassword(String? v) {
+    final password = v ?? '';
+    if (password.isEmpty) return context.l10n.fieldRequired;
+    if (_creating && password.length < 6) return context.l10n.passwordTooShort;
+    return null;
   }
 
-  Future<void> _demoSignIn() async {
-    _demoTried = true;
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    await _run((repo) => repo.signInWithPassword(email: _email.text.trim(), password: _password.text));
+    final email = _email.text.trim();
+    final password = _password.text;
+    if (!_creating) {
+      // On success the auth state changes and the router moves on by itself.
+      await _run((repo) => repo.signInWithPassword(email: email, password: password));
+      return;
+    }
+    final role = ref.read(settingsProvider).pendingRole;
+    await _run((repo) async {
+      final signedIn = await repo.signUpWithPassword(email: email, password: password, role: role);
+      // Not signed in yet: the server wants the email confirmed first.
+      if (!signedIn && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.confirmEmailSent)));
+        setState(() => _creating = false);
+      }
+    });
   }
 
   @override
@@ -87,7 +95,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       const Center(child: FixitLogoMark(size: 80)),
                       const SizedBox(height: 16),
                       Text(
-                        l10n.signInTitle,
+                        _creating ? l10n.createAccountTitle : l10n.signInTitle,
                         textAlign: TextAlign.center,
                         style: theme.textTheme.headlineMedium?.copyWith(
                           fontSize: 28,
@@ -98,38 +106,42 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        l10n.signInSubtitle,
+                        _creating ? l10n.createAccountSubtitle : l10n.signInSubtitle,
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                       ),
                       const SizedBox(height: FixitSpacing.lg),
-                      OutlinedButton.icon(
-                        onPressed: _busy ? null : () => _run((repo) => repo.signInWithGoogle()),
-                        icon: SvgPicture.asset('assets/google_g.svg', width: 20, height: 20),
-                        label: Text(l10n.continueWithGoogle),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 20),
-                        child: Row(
-                          children: [
-                            const Expanded(child: Divider()),
-                            ConstrainedBox(
-                              constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.6),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 12),
-                                child: Text(
-                                  l10n.orContinueWithEmail,
-                                  textAlign: TextAlign.center,
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant,
+                      // Hidden when the server has Google switched off (e.g. the local
+                      // backend), where tapping it would open a page that can't load.
+                      if (ref.watch(googleSignInEnabledProvider).value ?? false) ...[
+                        OutlinedButton.icon(
+                          onPressed: _busy ? null : () => _run((repo) => repo.signInWithGoogle()),
+                          icon: SvgPicture.asset('assets/google_g.svg', width: 20, height: 20),
+                          label: Text(l10n.continueWithGoogle),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 20),
+                          child: Row(
+                            children: [
+                              const Expanded(child: Divider()),
+                              ConstrainedBox(
+                                constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.6),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  child: Text(
+                                    l10n.orContinueWithEmail,
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.labelMedium?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                            const Expanded(child: Divider()),
-                          ],
+                              const Expanded(child: Divider()),
+                            ],
+                          ),
                         ),
-                      ),
+                      ],
                       LabeledField(
                         label: l10n.emailLabel,
                         child: TextFormField(
@@ -137,17 +149,57 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                           controller: _email,
                           keyboardType: TextInputType.emailAddress,
                           autofillHints: const [AutofillHints.email],
-                          textInputAction: TextInputAction.done,
+                          textInputAction: TextInputAction.next,
                           decoration: const InputDecoration(
                             hintText: 'yourname@example.com',
                             prefixIcon: Icon(Icons.mail_outline, size: 20),
                           ),
                           validator: _validateEmail,
-                          onFieldSubmitted: (_) => _sendCode(),
                         ),
                       ),
                       const SizedBox(height: 14),
-                      ActionButton(label: l10n.sendCode, busy: _busy, onPressed: _sendCode),
+                      LabeledField(
+                        label: l10n.passwordLabel,
+                        child: TextFormField(
+                          key: const ValueKey('password'),
+                          controller: _password,
+                          obscureText: !_showPassword,
+                          autofillHints: [_creating ? AutofillHints.newPassword : AutofillHints.password],
+                          textInputAction: TextInputAction.done,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(Icons.lock_outline, size: 20),
+                            suffixIcon: IconButton(
+                              icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                              tooltip: _showPassword ? l10n.hidePassword : l10n.showPassword,
+                              onPressed: () => setState(() => _showPassword = !_showPassword),
+                            ),
+                          ),
+                          validator: _validatePassword,
+                          onFieldSubmitted: (_) => _submit(),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      ActionButton(
+                        key: const ValueKey('authSubmit'),
+                        label: _creating ? l10n.createAccount : l10n.signIn,
+                        busy: _busy,
+                        onPressed: _submit,
+                      ),
+                      const SizedBox(height: FixitSpacing.sm),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            _creating ? l10n.haveAccountPrompt : l10n.noAccountPrompt,
+                            style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                          ),
+                          TextButton(
+                            onPressed: _busy ? null : () => setState(() => _creating = !_creating),
+                            child: Text(_creating ? l10n.signIn : l10n.createAccount),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: FixitSpacing.lg),
                       Center(
                         child: InfoPill(
@@ -155,34 +207,6 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                           label: l10n.secureNetwork,
                           foreground: theme.colorScheme.onSurfaceVariant,
                         ),
-                      ),
-                      const SizedBox(height: FixitSpacing.lg),
-                      // Demo accounts (seeded, password login) so testers and markers
-                      // don't need an inbox. Uses the same email field above.
-                      ExpansionTile(
-                        tilePadding: EdgeInsets.zero,
-                        shape: const Border(),
-                        collapsedShape: const Border(),
-                        leading: const Icon(Icons.science_outlined),
-                        title: Text(l10n.demoLoginTitle, style: theme.textTheme.bodyMedium),
-                        children: [
-                          TextFormField(
-                            controller: _password,
-                            obscureText: true,
-                            decoration: InputDecoration(
-                              labelText: l10n.passwordLabel,
-                              prefixIcon: const Icon(Icons.lock_outline, size: 20),
-                            ),
-                            // Required only for the demo button, not for "Send code".
-                            validator: (v) => _demoTried && (v ?? '').isEmpty ? l10n.fieldRequired : null,
-                            onFieldSubmitted: (_) => _demoSignIn(),
-                          ),
-                          const SizedBox(height: FixitSpacing.sm),
-                          SizedBox(
-                            width: double.infinity,
-                            child: OutlinedButton(onPressed: _busy ? null : _demoSignIn, child: Text(l10n.signIn)),
-                          ),
-                        ],
                       ),
                     ],
                   ),

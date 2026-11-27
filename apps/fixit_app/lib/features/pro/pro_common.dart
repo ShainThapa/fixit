@@ -40,7 +40,12 @@ class ProHeader extends ConsumerWidget {
         Stack(
           clipBehavior: Clip.none,
           children: [
-            PersonAvatar(name: profile?.fullName ?? '', size: 44, fixitTeam: dash?.isFixitTeam ?? false),
+            PersonAvatar(
+              name: profile?.fullName ?? '',
+              size: 44,
+              fixitTeam: dash?.isFixitTeam ?? false,
+              photoUrl: profile?.avatarUrl,
+            ),
             if (dash != null && dash.approved && !dash.isFixitTeam)
               Positioned(
                 right: -2,

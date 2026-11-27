@@ -54,7 +54,7 @@ class ProfileTab extends ConsumerWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      PersonAvatar(name: profile?.fullName ?? '', size: 64),
+                      PersonAvatar(name: profile?.fullName ?? '', size: 64, photoUrl: profile?.avatarUrl),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(

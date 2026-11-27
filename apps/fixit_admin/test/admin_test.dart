@@ -21,6 +21,12 @@ class _FakeAuth implements AuthRepository {
   Future<void> verifyEmailOtp({required String email, required String code}) async {}
   @override
   Future<void> signInWithGoogle() async {}
+
+  @override
+  Future<bool> isGoogleEnabled() async => false;
+
+  @override
+  Future<bool> signUpWithPassword({required String email, required String password, UserRole? role}) async => true;
   @override
   Future<void> signInWithPassword({required String email, required String password}) async =>
       throw const AuthFailure('Invalid login credentials');

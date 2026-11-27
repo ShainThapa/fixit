@@ -107,6 +107,9 @@ final dashboardProvider = FutureProvider<J>(
 final prosProvider = FutureProvider<List<J>>(
   (ref) async => _list(await ref.watch(adminApiProvider).rpc('admin_professionals')),
 );
+final areaChangesProvider = FutureProvider<List<J>>(
+  (ref) async => _list(await ref.watch(adminApiProvider).rpc('admin_area_change_requests')),
+);
 final customersProvider = FutureProvider<List<J>>(
   (ref) async => _list(await ref.watch(adminApiProvider).rpc('admin_customers')),
 );

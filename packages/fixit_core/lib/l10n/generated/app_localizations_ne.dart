@@ -31,7 +31,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get onboarding3Title => 'तपाईंको वारेन्टी, सधैं रेकर्डमा';
 
   @override
-  String get onboarding3Body => 'हरेक काम बिल र वारेन्टीसहितको रेकर्ड बन्छ, जसलाई एकै ट्यापमा दाबी गर्न सकिन्छ।';
+  String get onboarding3Body =>
+      'हरेक काम बिल र वारेन्टीसहितको रेकर्ड बन्छ, जसलाई एकै ट्यापमा दाबी गर्न सकिन्छ।';
 
   @override
   String get skip => 'छोड्नुहोस्';
@@ -61,7 +62,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get signInTitle => 'साइन इन';
 
   @override
-  String get signInSubtitle => 'हामी तपाईंलाई ६ अंकको कोड इमेल गर्छौं। पासवर्ड चाहिँदैन।';
+  String get signInSubtitle => 'आफ्नो इमेल र पासवर्डले साइन इन गर्नुहोस्।';
 
   @override
   String get emailLabel => 'इमेल';
@@ -85,7 +86,34 @@ class AppLocalizationsNe extends AppLocalizations {
   String get passwordLabel => 'पासवर्ड';
 
   @override
+  String get showPassword => 'पासवर्ड देखाउनुहोस्';
+
+  @override
+  String get hidePassword => 'पासवर्ड लुकाउनुहोस्';
+
+  @override
   String get signIn => 'साइन इन';
+
+  @override
+  String get createAccountTitle => 'आफ्नो खाता बनाउनुहोस्';
+
+  @override
+  String get createAccountSubtitle => 'इमेल र पासवर्ड राखेर साइन अप गर्नुहोस्।';
+
+  @override
+  String get createAccount => 'खाता बनाउनुहोस्';
+
+  @override
+  String get noAccountPrompt => 'Fixit मा नयाँ हुनुहुन्छ?';
+
+  @override
+  String get haveAccountPrompt => 'पहिले नै खाता छ?';
+
+  @override
+  String get passwordTooShort => 'कम्तीमा ६ अक्षर राख्नुहोस्';
+
+  @override
+  String get confirmEmailSent => 'खाता पक्का गर्न इमेल हेर्नुहोस्, अनि साइन इन गर्नुहोस्।';
 
   @override
   String get verifyTitle => 'आफ्नो कोड लेख्नुहोस्';
@@ -162,7 +190,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get saveAndContinue => 'सेभ गरेर अगाडि बढ्नुहोस्';
 
   @override
-  String get privacyNotice => 'तपाईंको डाटा नेपालको वैयक्तिक गोपनीयता ऐन, २०७५ अनुसार व्यवस्थापन गरिन्छ।';
+  String get privacyNotice =>
+      'तपाईंको डाटा नेपालको वैयक्तिक गोपनीयता ऐन, २०७५ अनुसार व्यवस्थापन गरिन्छ।';
 
   @override
   String get districtKathmandu => 'काठमाडौं';
@@ -288,7 +317,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get staffOnlyTitle => 'एडमिन कन्सोल प्रयोग गर्नुहोस्';
 
   @override
-  String get staffOnlyBody => 'एडमिन खाताहरू यो एपमा होइन, वेबको फिक्सइट एडमिन कन्सोलमा साइन इन गर्छन्।';
+  String get staffOnlyBody =>
+      'एडमिन खाताहरू यो एपमा होइन, वेबको फिक्सइट एडमिन कन्सोलमा साइन इन गर्छन्।';
 
   @override
   String get configMissingTitle => 'फिक्सइट कन्फिगर गरिएको छैन';
@@ -343,7 +373,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get stepDone => 'सम्पन्न';
 
   @override
-  String get profileSetupSubtitle => 'यसले तपाईंको फिक्सइट घरायसी सेवा अनुभवलाई व्यक्तिगत बनाउन मद्दत गर्छ।';
+  String get profileSetupSubtitle =>
+      'यसले तपाईंको फिक्सइट घरायसी सेवा अनुभवलाई व्यक्तिगत बनाउन मद्दत गर्छ।';
 
   @override
   String get seeAll => 'सबै हेर्नुहोस्';
@@ -517,7 +548,8 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get chooseServiceBody => 'मूल्य फिक्सिटले तोकेको अनुमान हो। काम सकिएपछि अन्तिम रकम तिर्नुहुन्छ।';
+  String get chooseServiceBody =>
+      'मूल्य फिक्सिटले तोकेको अनुमान हो। काम सकिएपछि अन्तिम रकम तिर्नुहुन्छ।';
 
   @override
   String get noServices => 'यो श्रेणीमा अहिले कुनै सेवा छैन';
@@ -727,7 +759,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get whatHappensNext => 'अब के हुन्छ';
 
   @override
-  String get nextMarket1 => 'तपाईंको अनुरोध पेशेवरलाई पठाइन्छ, उहाँले १५ मिनेटभित्र स्वीकार गर्नुहुन्छ।';
+  String get nextMarket1 =>
+      'तपाईंको अनुरोध पेशेवरलाई पठाइन्छ, उहाँले १५ मिनेटभित्र स्वीकार गर्नुहुन्छ।';
 
   @override
   String get nextMarket2 => 'उहाँले नसके अर्को उत्तम पेशेवर वा फिक्सिट टिम आउँछ।';
@@ -739,7 +772,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get nextTeam2 => 'उहाँको नाम, फोटो र प्रमाणीकरण यहीँ देख्नुहुनेछ।';
 
   @override
-  String get nextCommon3 => 'त्यस दिन प्रत्यक्ष ट्र्याक गर्नुहोस्। काम पछि रेकर्ड र वारेन्टी रेकर्डमा देखिन्छ।';
+  String get nextCommon3 =>
+      'त्यस दिन प्रत्यक्ष ट्र्याक गर्नुहोस्। काम पछि रेकर्ड र वारेन्टी रेकर्डमा देखिन्छ।';
 
   @override
   String get viewBooking => 'बुकिङ हेर्नुहोस्';
@@ -1158,7 +1192,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get statusClosed => 'बन्द';
 
   @override
-  String get helpRequested => 'तपाईंको अनुरोध प्रमाणित पेशेवरलाई पठाइएको छ, स्वीकृतिको प्रतीक्षामा।';
+  String get helpRequested =>
+      'तपाईंको अनुरोध प्रमाणित पेशेवरलाई पठाइएको छ, स्वीकृतिको प्रतीक्षामा।';
 
   @override
   String get helpAwaitingDispatch => 'फिक्सिट टिमले तपाईंको बुकिङ सम्हाल्दैछ। चाँडै सदस्य तोकिनेछ।';
@@ -1405,7 +1440,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get problemPhoto => 'समस्याको फोटो';
 
   @override
-  String get emergencyBody => 'असुरक्षित लागे पहिले प्रहरीलाई फोन गर्नुहोस्। त्यसपछि फिक्सिटलाई भन्नुहोस्।';
+  String get emergencyBody =>
+      'असुरक्षित लागे पहिले प्रहरीलाई फोन गर्नुहोस्। त्यसपछि फिक्सिटलाई भन्नुहोस्।';
 
   @override
   String get callPolice => 'प्रहरी (१००) मा फोन';
@@ -1629,7 +1665,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get pickRevisitBody => 'ऐच्छिक। पेशेवरले अन्तिम समय पुष्टि गर्नुहुन्छ।';
 
   @override
-  String get claimHowItWorks => 'पहिले उही पेशेवरलाई सोधिन्छ। २४ घण्टाभित्र जवाफ नआए दाबी फिक्सिट कर्मचारीकहाँ जान्छ।';
+  String get claimHowItWorks =>
+      'पहिले उही पेशेवरलाई सोधिन्छ। २४ घण्टाभित्र जवाफ नआए दाबी फिक्सिट कर्मचारीकहाँ जान्छ।';
 
   @override
   String get submitClaim => 'दाबी पठाउनुहोस्';
@@ -2128,7 +2165,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get salaried => 'तलबी';
 
   @override
-  String get salariedBody => 'तपाईं फिक्सिट टिम सदस्य हुनुहुन्छ: यो काम तलबमै पर्छ, प्रति काम भुक्तानी हुँदैन।';
+  String get salariedBody =>
+      'तपाईं फिक्सिट टिम सदस्य हुनुहुन्छ: यो काम तलबमै पर्छ, प्रति काम भुक्तानी हुँदैन।';
 
   @override
   String get reasonTooFar => 'धेरै टाढा';
@@ -2198,7 +2236,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get updateAndResubmit => 'सच्याएर फेरि पठाउनुहोस्';
 
   @override
-  String get pendingMeanwhile => 'त्यतिन्जेल साप्ताहिक समय मिलाउनुहोस्, ताकि पहिलो दिनदेखि तयार हुनुहुन्छ।';
+  String get pendingMeanwhile =>
+      'त्यतिन्जेल साप्ताहिक समय मिलाउनुहोस्, ताकि पहिलो दिनदेखि तयार हुनुहुन्छ।';
 
   @override
   String get verifyDraftShort => 'पेश गरिएको छैन';
@@ -2305,7 +2344,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get noNewRequests => 'अहिले कुनै नयाँ अनुरोध छैन';
 
   @override
-  String get noNewRequestsBody => 'नयाँ अनुरोध तुरुन्तै यहाँ देखिन्छ। उपलब्धता अद्यावधिक राख्नुहोस्।';
+  String get noNewRequestsBody =>
+      'नयाँ अनुरोध तुरुन्तै यहाँ देखिन्छ। उपलब्धता अद्यावधिक राख्नुहोस्।';
 
   @override
   String get noAcceptedJobs => 'स्वीकृत काम छैन';
@@ -2685,7 +2725,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get rejectClaim => 'दाबी अस्वीकार';
 
   @override
-  String get rejectClaimBody => 'फिक्सिट कर्मचारीले तपाईंको कारण हेर्छन् र फेरि जान भन्न पनि सक्छन्।';
+  String get rejectClaimBody =>
+      'फिक्सिट कर्मचारीले तपाईंको कारण हेर्छन् र फेरि जान भन्न पनि सक्छन्।';
 
   @override
   String get rejectClaimHint => 'जस्तै: नयाँ चुहावट अर्कै पाइपमा हो, मेरो काम होइन';
@@ -2847,6 +2888,75 @@ class AppLocalizationsNe extends AppLocalizations {
   String get serviceAreasBody => 'जहाँसम्म जान सक्नुहुन्छ। पहिलो तपाईंको आधार हो।';
 
   @override
+  String get placeLabel => 'तपाईंको ठाउँ (टोल / स्थान)';
+
+  @override
+  String get placeHint => 'जस्तै: धापाखेल, कुपण्डोल, गोंगबु';
+
+  @override
+  String placeInArea(String area) {
+    return '$area क्षेत्र';
+  }
+
+  @override
+  String get serviceAreaTag => 'सेवा क्षेत्र';
+
+  @override
+  String get nearestAreaLabel => 'नजिकको सेवा क्षेत्र';
+
+  @override
+  String get nearestAreaHelp =>
+      'यो ठाउँ हामीलाई थाहा छैन। नजिकको क्षेत्र छान्नुहोस्, ताकि नजिकका पेशेवरले अनुरोध पाऊन्।';
+
+  @override
+  String get requestAreaChange => 'क्षेत्र परिवर्तन अनुरोध';
+
+  @override
+  String get areaChangeTitle => 'सेवा क्षेत्र परिवर्तन';
+
+  @override
+  String get areaChangeBody =>
+      'काम गर्न चाहेका क्षेत्र छान्नुहोस्। लागू हुनु अघि Fixit एडमिनले जाँच गर्नुहुन्छ।';
+
+  @override
+  String get baseAreaLabel => 'मुख्य क्षेत्र (जहाँबाट सुरु गर्नुहुन्छ)';
+
+  @override
+  String get areaChangeNoteHint => 'किन क्षेत्र बदल्दै हुनुहुन्छ? (ऐच्छिक)';
+
+  @override
+  String get sendRequest => 'अनुरोध पठाउनुहोस्';
+
+  @override
+  String get areaChangePending => 'क्षेत्र परिवर्तन एडमिनको स्वीकृतिको पर्खाइमा';
+
+  @override
+  String get areaChangeRejected => 'तपाईंको पछिल्लो क्षेत्र परिवर्तन स्वीकृत भएन';
+
+  @override
+  String get areaChangeSent => 'अनुरोध पठाइयो। Fixit एडमिनले जाँच गर्नुहुनेछ।';
+
+  @override
+  String get areasLockedBody =>
+      'तपाईं प्रमाणित हुनुहुन्छ, त्यसैले क्षेत्र बदल्न एडमिनको स्वीकृति चाहिन्छ।';
+
+  @override
+  String get profilePhoto => 'प्रोफाइल फोटो';
+
+  @override
+  String get changePhoto => 'फोटो बदल्नुहोस्';
+
+  @override
+  String get photoUpdated => 'फोटो अपडेट भयो';
+
+  @override
+  String get servicesYouDo => 'तपाईंले गर्ने सेवाहरू';
+
+  @override
+  String get servicesYouDoBody =>
+      'आफूले लिने काम मात्र छान्नुहोस्। कुनै नछानेमा यस पेशाका सबै काम पाउनुहुन्छ।';
+
+  @override
   String get yearsExperience => 'अनुभवका वर्ष';
 
   @override
@@ -2933,7 +3043,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get exactLocation => 'ठ्याक्कै स्थान';
 
   @override
-  String get pinExactLocationBody => 'पेसाकर्मी सिधै तपाईंको ढोकासम्म आउन सकून् भनेर नक्सामा घर पिन गर्नुहोस्।';
+  String get pinExactLocationBody =>
+      'पेसाकर्मी सिधै तपाईंको ढोकासम्म आउन सकून् भनेर नक्सामा घर पिन गर्नुहोस्।';
 
   @override
   String get pinBaseLocationBody =>
@@ -2964,7 +3075,8 @@ class AppLocalizationsNe extends AppLocalizations {
   String get locationNotFound => 'तपाईंको स्थान भेटिएन। बरु नक्सा सारेर घरमा पिन राख्नुहोस्।';
 
   @override
-  String get locationOutsideValley => 'यो स्थान काठमाडौं उपत्यकाबाहिर छ। फिक्सिट उपत्यकाभित्र मात्र उपलब्ध छ।';
+  String get locationOutsideValley =>
+      'यो स्थान काठमाडौं उपत्यकाबाहिर छ। फिक्सिट उपत्यकाभित्र मात्र उपलब्ध छ।';
 
   @override
   String get listView => 'सूची';

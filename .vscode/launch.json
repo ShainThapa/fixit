@@ -3,12 +3,33 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Fixit app (Android / iOS device)",
+      // The hosted Supabase project: works on any phone, anywhere, and is the
+      // only setup where Google sign-in works. Values in .env.hosted.
+      "name": "Fixit app (online server)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "apps/fixit_app",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define-from-file=../../.env.hosted"]
+    },
+    {
+      "name": "Fixit app (emulator / simulator)",
       "type": "dart",
       "request": "launch",
       "cwd": "apps/fixit_app",
       "program": "lib/main.dart",
       "toolArgs": ["--dart-define-from-file=../../.env"]
+    },
+    {
+      // A real phone can't reach 127.0.0.1 or 10.0.2.2 (that's the emulator's
+      // alias for this computer). .env.lan points at this computer's Wi-Fi IP;
+      // see README "Live demo on a phone".
+      "name": "Fixit app (real phone over Wi-Fi)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "apps/fixit_app",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define-from-file=../../.env.lan"]
     },
     {
       "name": "Fixit app (web)",

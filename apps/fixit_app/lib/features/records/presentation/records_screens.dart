@@ -386,7 +386,7 @@ class RecordDetailScreen extends ConsumerWidget {
                   FixitCard(
                     child: Row(
                       children: [
-                        PersonAvatar(name: r.pro.fullName, fixitTeam: r.pro.isFixitTeam),
+                        PersonAvatar(name: r.pro.fullName, fixitTeam: r.pro.isFixitTeam, photoUrl: r.pro.avatarUrl),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(

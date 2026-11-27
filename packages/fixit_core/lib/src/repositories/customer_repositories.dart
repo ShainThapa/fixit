@@ -675,6 +675,7 @@ class SupabaseAccountRepository implements AccountRepository {
       'label': a.label.trim().isEmpty ? 'Home' : a.label.trim(),
       'district': a.district.name,
       'area_id': a.areaId,
+      'locality': (a.locality?.trim().isEmpty ?? true) ? null : a.locality!.trim(),
       'ward_tole': a.wardTole.trim(),
       'landmark': a.landmark.trim(),
       'lat': a.lat,
