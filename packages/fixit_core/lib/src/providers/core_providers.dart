@@ -29,6 +29,8 @@ final supabaseClientProvider = Provider<SupabaseClient>((ref) => Supabase.instan
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => SupabaseAuthRepository(ref.watch(supabaseClientProvider)),
 );
+/// Shows the Google button only when the server can actually do it.
+final googleSignInEnabledProvider = FutureProvider<bool>((ref) => ref.watch(authRepositoryProvider).isGoogleEnabled());
 final profileRepositoryProvider = Provider<ProfileRepository>(
   (ref) => SupabaseProfileRepository(ref.watch(supabaseClientProvider)),
 );
@@ -68,6 +70,9 @@ final categoriesProvider = FutureProvider<List<Category>>(
 
 final serviceAreasProvider = FutureProvider<List<ServiceArea>>(
   (ref) => ref.watch(catalogueRepositoryProvider).fetchServiceAreas(),
+);
+final localitiesProvider = FutureProvider<List<Locality>>(
+  (ref) => ref.watch(catalogueRepositoryProvider).fetchLocalities(),
 );
 
 // ------------------------------------------------------- customer data -------

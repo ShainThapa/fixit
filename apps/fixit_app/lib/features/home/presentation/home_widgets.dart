@@ -43,7 +43,7 @@ class GreetingHeader extends ConsumerWidget {
         InkWell(
           customBorder: const CircleBorder(),
           onTap: () => context.go(Routes.profile),
-          child: PersonAvatar(name: profile?.fullName ?? '', size: 44),
+          child: PersonAvatar(name: profile?.fullName ?? '', size: 44, photoUrl: profile?.avatarUrl),
         ),
         const SizedBox(width: 12),
         Expanded(

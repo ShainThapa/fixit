@@ -11,6 +11,9 @@ abstract interface class CatalogueRepository {
   /// Every active service (for search and "popular" lists).
   Future<List<Service>> fetchAllServices();
   Future<List<ServiceArea>> fetchServiceAreas();
+
+  /// Named places inside the service areas, for place suggestions.
+  Future<List<Locality>> fetchLocalities();
 }
 
 class SupabaseCatalogueRepository implements CatalogueRepository {
@@ -62,5 +65,14 @@ class SupabaseCatalogueRepository implements CatalogueRepository {
         .order('district', ascending: true)
         .order('name', ascending: true);
     return rows.map(ServiceArea.fromJson).toList();
+  }
+
+  @override
+  Future<List<Locality>> fetchLocalities() async {
+    final rows = await _client
+        .from('localities')
+        .select('id, district, name, name_ne, area_id')
+        .order('name', ascending: true);
+    return rows.map(Locality.fromJson).toList();
   }
 }

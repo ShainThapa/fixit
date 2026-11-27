@@ -130,7 +130,7 @@ class _ChooseProScreenState extends ConsumerState<ChooseProScreen> {
                   _ProOption(
                     selected: true,
                     onTap: () {},
-                    leading: PersonAvatar(name: p.fullName),
+                    leading: PersonAvatar(name: p.fullName, photoUrl: p.avatarUrl),
                     title: p.fullName,
                     pro: p,
                     estimate: context.nprRange(service.priceMin, service.priceMax),
@@ -148,7 +148,7 @@ class _ChooseProScreenState extends ConsumerState<ChooseProScreen> {
                   _ProOption(
                     selected: draft.proId == p.id,
                     onTap: () => update((d) => d.copyWith(proId: () => p.id, proName: () => p.fullName)),
-                    leading: PersonAvatar(name: p.fullName),
+                    leading: PersonAvatar(name: p.fullName, photoUrl: p.avatarUrl),
                     title: p.fullName,
                     pro: p,
                     estimate: context.nprRange(service.priceMin, service.priceMax),

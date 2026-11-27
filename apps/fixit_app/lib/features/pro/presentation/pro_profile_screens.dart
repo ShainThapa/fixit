@@ -35,7 +35,11 @@ class _SetupForm extends ConsumerStatefulWidget {
 
 class _SetupFormState extends ConsumerState<_SetupForm> {
   late final Set<int> _cats = {...widget.setup.categoryIds};
+  late final Set<int> _services = {...widget.setup.serviceIds};
   late final Set<int> _areas = {...widget.setup.areaIds};
+  late String? _avatar = widget.setup.avatarUrl;
+  late AreaChangeRequest? _areaRequest = widget.setup.latestAreaRequest;
+  bool _uploading = false;
   late int _years = widget.setup.experienceYears;
   late final _bio = TextEditingController(text: widget.setup.bio ?? '');
   late final _policy = TextEditingController(text: widget.setup.warrantyPolicy ?? '');
@@ -51,7 +55,13 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
   Future<void> _save() async {
     final l10n = context.l10n;
     if (_cats.isEmpty) return showSnack(context, l10n.pickTrade);
-    if (_areas.isEmpty) return showSnack(context, l10n.pickArea);
+    if (!widget.setup.approved && _areas.isEmpty) return showSnack(context, l10n.pickArea);
+    // Services of trades the pro unticked don't count.
+    final allServices = ref.read(allServicesProvider).value ?? const <Service>[];
+    final serviceIds = {
+      for (final s in allServices)
+        if (_services.contains(s.id) && _cats.contains(s.categoryId)) s.id,
+    };
     setState(() => _busy = true);
     final ok = await guarded(context, () async {
       await ref
@@ -61,7 +71,9 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
             experienceYears: _years,
             warrantyPolicy: _policy.text,
             categoryIds: _cats,
-            areaIds: _areas,
+            serviceIds: serviceIds,
+            // Verified pros change areas through an admin-approved request.
+            areaIds: widget.setup.approved ? null : _areas,
           );
       return true;
     });
@@ -70,6 +82,22 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
     if (ok == true) {
       ref.invalidate(proSetupProvider);
       widget.onSaved();
+    }
+  }
+
+  Future<void> _pickPhoto() async {
+    final photos = await PhotoPicker.pick(context, max: 1);
+    if (photos.isEmpty || !mounted) return;
+    setState(() => _uploading = true);
+    final url = await guarded(context, () => ref.read(proRepositoryProvider).uploadAvatar(photos.first));
+    if (!mounted) return;
+    setState(() {
+      _uploading = false;
+      if (url != null) _avatar = url;
+    });
+    if (url != null) {
+      ref.invalidate(currentProfileProvider);
+      showSnack(context, context.l10n.photoUpdated);
     }
   }
 
@@ -87,9 +115,38 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             children: [
+              FixitCard(
+                child: Row(
+                  children: [
+                    PersonAvatar(
+                      name: ref.watch(currentProfileProvider).value?.fullName ?? '',
+                      size: 56,
+                      photoUrl: _avatar,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        l10n.profilePhoto,
+                        style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    if (_uploading)
+                      const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2))
+                    else
+                      TextButton.icon(
+                        onPressed: _pickPhoto,
+                        icon: const Icon(Icons.photo_camera_outlined),
+                        label: Text(l10n.changePhoto),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
               SectionTitle(title: l10n.yourTrades, subtitle: l10n.yourTradesBody),
+              const SizedBox(height: 4),
+              Text(l10n.servicesYouDoBody, style: theme.textTheme.bodySmall),
               const SizedBox(height: 8),
-              for (final c in categories)
+              for (final c in categories) ...[
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Semantics(
@@ -131,8 +188,35 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
                     ),
                   ),
                 ),
+                // Specific services inside a ticked trade (none ticked = all).
+                if (_cats.contains(c.id))
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 0, 0, 12),
+                    child: Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final s in services.where((s) => s.categoryId == c.id))
+                          FilterChip(
+                            label: Text(s.localizedName(context.lang)),
+                            selected: _services.contains(s.id),
+                            onSelected: (on) => setState(() => on ? _services.add(s.id) : _services.remove(s.id)),
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
               const SizedBox(height: 12),
               SectionTitle(title: l10n.serviceAreas, subtitle: l10n.serviceAreasBody),
+              if (widget.setup.approved)
+                _LockedAreas(
+                  setup: widget.setup,
+                  request: _areaRequest,
+                  areas: areas,
+                  // Kept in this form's state so unsaved edits above survive.
+                  onRequested: (r) => setState(() => _areaRequest = r),
+                )
+              else
               for (final d in District.values) ...[
                 const SizedBox(height: 8),
                 Text(d.label(l10n), style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
@@ -190,6 +274,195 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
           child: ActionButton(label: widget.saveLabel, busy: _busy, onPressed: _save),
         ),
       ],
+    );
+  }
+}
+
+/// A verified pro's areas: read-only, with the state of their last change
+/// request and a button to ask for a new one.
+class _LockedAreas extends StatelessWidget {
+  const _LockedAreas({required this.setup, required this.request, required this.areas, required this.onRequested});
+  final ProSetup setup;
+  final AreaChangeRequest? request;
+  final List<ServiceArea> areas;
+  final ValueChanged<AreaChangeRequest> onRequested;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final request = this.request;
+    String name(int id) => areas.where((a) => a.id == id).firstOrNull?.localizedName(context.lang) ?? '';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 8),
+        Text(l10n.areasLockedBody, style: theme.textTheme.bodySmall),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final id in setup.areaIds)
+              Chip(
+                avatar: id == setup.baseAreaId ? const Icon(Icons.home_outlined, size: 16) : null,
+                label: Text(name(id)),
+              ),
+          ],
+        ),
+        if (request != null && request.status != 'approved') ...[
+          const SizedBox(height: 10),
+          FixitCard(
+            color: (request.isPending ? FixitColors.warning : theme.colorScheme.error).withValues(alpha: 0.08),
+            child: Row(
+              children: [
+                Icon(
+                  request.isPending ? Icons.hourglass_top : Icons.info_outline,
+                  color: request.isPending ? FixitColors.warning : theme.colorScheme.error,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        request.isPending ? l10n.areaChangePending : l10n.areaChangeRejected,
+                        style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      Text(
+                        request.isPending ? request.areaIds.map(name).join(', ') : (request.adminNote ?? ''),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: () async {
+            final sent = await Navigator.of(context).push(
+              MaterialPageRoute<AreaChangeRequest>(builder: (_) => AreaChangeScreen(setup: setup, request: request)),
+            );
+            if (sent != null) onRequested(sent);
+          },
+          icon: const Icon(Icons.edit_location_alt_outlined),
+          label: Text(l10n.requestAreaChange),
+        ),
+      ],
+    );
+  }
+}
+
+/// Pick new service areas and send them for admin approval.
+class AreaChangeScreen extends ConsumerStatefulWidget {
+  const AreaChangeScreen({super.key, required this.setup, this.request});
+  final ProSetup setup;
+
+  /// The latest request; a pending one is edited instead of the live areas.
+  final AreaChangeRequest? request;
+
+  @override
+  ConsumerState<AreaChangeScreen> createState() => _AreaChangeScreenState();
+}
+
+class _AreaChangeScreenState extends ConsumerState<AreaChangeScreen> {
+  late final bool _editingPending = widget.request?.isPending ?? false;
+  late final Set<int> _areas = {...(_editingPending ? widget.request!.areaIds : widget.setup.areaIds)};
+  late int? _base = _editingPending ? widget.request!.baseAreaId : widget.setup.baseAreaId;
+  final _note = TextEditingController();
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    final l10n = context.l10n;
+    if (_areas.isEmpty) return showSnack(context, l10n.pickArea);
+    final base = _areas.contains(_base) ? _base! : _areas.first;
+    setState(() => _busy = true);
+    final ok = await guarded(context, () async {
+      await ref
+          .read(proRepositoryProvider)
+          .requestAreaChange(areaIds: _areas, baseAreaId: base, note: _note.text.trim());
+      return true;
+    });
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (ok == true) {
+      showSnack(context, l10n.areaChangeSent);
+      Navigator.of(context).pop(
+        AreaChangeRequest(id: '', areaIds: {..._areas}, baseAreaId: base, status: 'pending', createdAt: DateTime.now()),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final areas = ref.watch(serviceAreasProvider).value ?? const <ServiceArea>[];
+    final picked = areas.where((a) => _areas.contains(a.id)).toList();
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            PageHeader(title: l10n.areaChangeTitle, subtitle: l10n.areaChangeBody),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                children: [
+                  for (final d in District.values) ...[
+                    const SizedBox(height: 8),
+                    Text(d.label(l10n), style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final a in areas.where((a) => a.district == d))
+                          FilterChip(
+                            label: Text(a.localizedName(context.lang)),
+                            selected: _areas.contains(a.id),
+                            onSelected: (on) => setState(() => on ? _areas.add(a.id) : _areas.remove(a.id)),
+                          ),
+                      ],
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  if (picked.isNotEmpty)
+                    LabeledField(
+                      label: l10n.baseAreaLabel,
+                      child: DropdownButtonFormField<int>(
+                        key: ValueKey(picked.length),
+                        initialValue: picked.any((a) => a.id == _base) ? _base : picked.first.id,
+                        isExpanded: true,
+                        items: [
+                          for (final a in picked)
+                            DropdownMenuItem(value: a.id, child: Text(a.localizedName(context.lang))),
+                        ],
+                        onChanged: (v) => setState(() => _base = v),
+                      ),
+                    ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _note,
+                    maxLines: 2,
+                    maxLength: 500,
+                    decoration: InputDecoration(hintText: l10n.areaChangeNoteHint),
+                  ),
+                ],
+              ),
+            ),
+            BottomDock(child: ActionButton(label: l10n.sendRequest, busy: _busy, onPressed: _send)),
+          ],
+        ),
+      ),
     );
   }
 }

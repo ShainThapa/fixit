@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/supabase_config.dart';
@@ -45,8 +48,17 @@ abstract interface class AuthRepository {
 
   Future<void> signInWithGoogle();
 
-  /// For the seeded demo accounts (user testing, marking).
+  /// Whether the server has Google sign-in switched on. False when it can't
+  /// be reached, so the button is only shown when it can work.
+  Future<bool> isGoogleEnabled();
+
+  /// Email + password sign-in (the main way in; demo accounts use it too).
   Future<void> signInWithPassword({required String email, required String password});
+
+  /// Creates an email + password account. [role] is stored as sign-up
+  /// metadata, as with [sendEmailOtp]. Returns true when the account is signed
+  /// in straight away, false when the server wants the email confirmed first.
+  Future<bool> signUpWithPassword({required String email, required String password, UserRole? role});
 
   Future<void> signOut();
 }
@@ -84,8 +96,43 @@ class SupabaseAuthRepository implements AuthRepository {
   );
 
   @override
+  Future<bool> isGoogleEnabled() async {
+    // The auth server's public settings list which providers are switched on.
+    final base = _client.rest.url.replaceFirst(RegExp(r'/rest/v1$'), '');
+    try {
+      final res = await http
+          // auth.headers carries the apikey (rest.headers doesn't; the SDK adds it later).
+          .get(Uri.parse('$base/auth/v1/settings'), headers: _client.auth.headers)
+          .timeout(const Duration(seconds: 10));
+      if (res.statusCode != 200) {
+        debugPrint('Auth settings returned ${res.statusCode}');
+        return false;
+      }
+      final external = (jsonDecode(res.body) as Map<String, dynamic>)['external'];
+      return external is Map && external['google'] == true;
+    } on Object catch (e) {
+      debugPrint('Could not read auth settings: $e');
+      return false;
+    }
+  }
+
+  @override
   Future<void> signInWithPassword({required String email, required String password}) =>
       _guard(() => _auth.signInWithPassword(email: email.trim(), password: password));
+
+  @override
+  Future<bool> signUpWithPassword({required String email, required String password, UserRole? role}) async {
+    AuthResponse? res;
+    await _guard(
+      () async => res = await _auth.signUp(
+        email: email.trim(),
+        password: password,
+        emailRedirectTo: kIsWeb ? null : SupabaseConfig.mobileAuthRedirect,
+        data: {if (role != null) 'role': role.name},
+      ),
+    );
+    return res?.session != null;
+  }
 
   @override
   Future<void> signOut() => _guard(_auth.signOut);

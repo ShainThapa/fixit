@@ -87,7 +87,7 @@ class ProContactCard extends ConsumerWidget {
         children: [
           InkWell(
             onTap: pro.isFixitTeam ? null : () => context.push(Routes.proProfile(pro.id)),
-            child: PersonAvatar(name: pro.fullName, size: 48, fixitTeam: pro.isFixitTeam),
+            child: PersonAvatar(name: pro.fullName, size: 48, fixitTeam: pro.isFixitTeam, photoUrl: pro.avatarUrl),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -231,7 +231,12 @@ class BookingCard extends StatelessWidget {
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      PersonAvatar(name: b.pro!.fullName, size: 32, fixitTeam: b.pro!.isFixitTeam),
+                      PersonAvatar(
+                        name: b.pro!.fullName,
+                        size: 32,
+                        fixitTeam: b.pro!.isFixitTeam,
+                        photoUrl: b.pro!.avatarUrl,
+                      ),
                       const SizedBox(width: 8),
                       Expanded(child: Text(l10n.assignedTo(b.pro!.fullName), style: theme.textTheme.bodySmall)),
                     ],

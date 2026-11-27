@@ -15,19 +15,36 @@ _ServiceArea _$ServiceAreaFromJson(Map<String, dynamic> json) => _ServiceArea(
   lng: (json['lng'] as num?)?.toDouble(),
 );
 
-Map<String, dynamic> _$ServiceAreaToJson(_ServiceArea instance) => <String, dynamic>{
-  'id': instance.id,
-  'district': _$DistrictEnumMap[instance.district]!,
-  'name': instance.name,
-  'name_ne': instance.nameNe,
-  'lat': instance.lat,
-  'lng': instance.lng,
-};
+Map<String, dynamic> _$ServiceAreaToJson(_ServiceArea instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'district': _$DistrictEnumMap[instance.district]!,
+      'name': instance.name,
+      'name_ne': instance.nameNe,
+      'lat': instance.lat,
+      'lng': instance.lng,
+    };
 
 const _$DistrictEnumMap = {
   District.kathmandu: 'kathmandu',
   District.lalitpur: 'lalitpur',
   District.bhaktapur: 'bhaktapur',
+};
+
+_Locality _$LocalityFromJson(Map<String, dynamic> json) => _Locality(
+  id: (json['id'] as num).toInt(),
+  district: $enumDecode(_$DistrictEnumMap, json['district']),
+  name: json['name'] as String,
+  nameNe: json['name_ne'] as String?,
+  areaId: (json['area_id'] as num).toInt(),
+);
+
+Map<String, dynamic> _$LocalityToJson(_Locality instance) => <String, dynamic>{
+  'id': instance.id,
+  'district': _$DistrictEnumMap[instance.district]!,
+  'name': instance.name,
+  'name_ne': instance.nameNe,
+  'area_id': instance.areaId,
 };
 
 _Category _$CategoryFromJson(Map<String, dynamic> json) => _Category(
@@ -57,7 +74,11 @@ _Service _$ServiceFromJson(Map<String, dynamic> json) => _Service(
   priceMax: (json['price_max'] as num).toInt(),
   defaultWarrantyDays: (json['default_warranty_days'] as num?)?.toInt() ?? 30,
   fixitTeamPrice: (json['fixit_team_price'] as num?)?.toInt(),
-  quickChips: (json['quick_chips'] as List<dynamic>?)?.map((e) => e as String).toList() ?? const <String>[],
+  quickChips:
+      (json['quick_chips'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
 );
 
 Map<String, dynamic> _$ServiceToJson(_Service instance) => <String, dynamic>{

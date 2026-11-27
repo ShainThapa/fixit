@@ -8,6 +8,7 @@ import '../../../common/fixit_ui.dart';
 import '../../../common/format.dart';
 import '../../../common/widgets.dart';
 import '../../../common/maps.dart';
+import '../../../common/place_field.dart';
 import '../../../router/app_stage.dart';
 import '../../bookings/presentation/booking_detail_screen.dart';
 import '../../settings/presentation/language_toggle.dart';
@@ -166,7 +167,7 @@ class AddressesScreen extends ConsumerWidget {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                '${a.wardTole}, ${areas.where((x) => x.id == a.areaId).firstOrNull?.localizedName(context.lang) ?? ''}, ${a.district.label(l10n)}',
+                                '${a.wardTole}, ${a.locality ?? areas.where((x) => x.id == a.areaId).firstOrNull?.localizedName(context.lang) ?? ''}, ${a.district.label(l10n)}',
                               ),
                               Text(a.landmark, style: theme.textTheme.bodySmall),
                               const SizedBox(height: 6),
@@ -256,6 +257,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
   late final _landmark = TextEditingController(text: widget.address?.landmark ?? '');
   late District _district = widget.address?.district ?? District.kathmandu;
   late int? _area = widget.address?.areaId;
+  late String _place = widget.address?.locality ?? '';
   late bool _default = widget.address?.isDefault ?? false;
   late GeoPoint? _pin = widget.address?.lat == null ? null : GeoPoint(widget.address!.lat!, widget.address!.lng!);
   bool _busy = false;
@@ -287,6 +289,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
               label: _label.text.trim().isEmpty ? context.l10n.home : _label.text.trim(),
               district: _district,
               areaId: _area,
+              locality: _place,
               wardTole: _ward.text,
               landmark: _landmark.text,
               lat: _pin?.lat,
@@ -341,22 +344,22 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
                         onSelectionChanged: (s) => setState(() {
                           _district = s.first;
                           _area = null;
+                          _place = '';
                         }),
                       ),
                     ),
                     const SizedBox(height: 14),
                     LabeledField(
-                      label: l10n.areaLabel,
-                      child: DropdownButtonFormField<int>(
-                        key: ValueKey('area-$_district'),
-                        initialValue: areas.any((a) => a.id == _area) ? _area : null,
-                        isExpanded: true,
-                        items: [
-                          for (final a in areas)
-                            DropdownMenuItem(value: a.id, child: Text(a.localizedName(context.lang))),
-                        ],
-                        onChanged: (v) => setState(() => _area = v),
-                        validator: (v) => v == null ? l10n.fieldRequired : null,
+                      label: l10n.placeLabel,
+                      child: PlaceField(
+                        key: ValueKey('place-$_district'),
+                        district: _district,
+                        initialPlace: _district == widget.address?.district ? widget.address?.locality : null,
+                        initialAreaId: _district == widget.address?.district ? widget.address?.areaId : null,
+                        onChanged: (place, areaId) => setState(() {
+                          _place = place;
+                          _area = areaId;
+                        }),
                       ),
                     ),
                     const SizedBox(height: 14),

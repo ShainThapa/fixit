@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:fixit_core/fixit_core.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-/// In-memory auth: `verifyEmailOtp` with code 123456 signs the user in.
+/// In-memory auth: the demo password or a new sign-up signs the user in;
+/// `verifyEmailOtp` with code 123456 does too.
 class FakeAuthRepository implements AuthRepository {
   final _controller = StreamController<AppUser?>.broadcast();
   AppUser? _user;
   final sentCodes = <({String email, UserRole? role})>[];
+  final signUps = <({String email, UserRole? role})>[];
 
   @override
   Stream<AppUser?> authStateChanges() async* {
@@ -35,12 +37,25 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<void> signInWithGoogle() async => throw const AuthFailure('Not in tests');
 
+  /// The local backend has Google off; tests can switch it on.
+  bool googleEnabled = false;
+
+  @override
+  Future<bool> isGoogleEnabled() async => googleEnabled;
+
   @override
   Future<void> signInWithPassword({required String email, required String password}) async {
     // Simulates the backend being down (e.g. Docker stopped).
     if (password == 'offline') throw const AuthFailure('raw socket error', isNetwork: true);
     if (password != 'FixitDemo2026!') throw const AuthFailure('Invalid login');
     _set(AppUser(id: 'user-1', email: email));
+  }
+
+  @override
+  Future<bool> signUpWithPassword({required String email, required String password, UserRole? role}) async {
+    signUps.add((email: email, role: role));
+    _set(AppUser(id: 'user-1', email: email));
+    return true;
   }
 
   @override
@@ -113,6 +128,12 @@ class FakeCatalogueRepository implements CatalogueRepository {
     ServiceArea(id: 1, district: District.kathmandu, name: 'Baneshwor', nameNe: 'बानेश्वर', lat: 27.6915, lng: 85.3420),
     ServiceArea(id: 2, district: District.kathmandu, name: 'Thamel'),
     ServiceArea(id: 9, district: District.lalitpur, name: 'Patan'),
+  ];
+
+  @override
+  Future<List<Locality>> fetchLocalities() async => const [
+    Locality(id: 1, district: District.kathmandu, name: 'Shantinagar', nameNe: 'शान्तिनगर', areaId: 1),
+    Locality(id: 2, district: District.lalitpur, name: 'Dhapakhel', areaId: 9),
   ];
 }
 
@@ -491,7 +512,10 @@ class FakeProRepository implements ProRepository {
   int? savedBuffer;
   final docs = <String, String>{};
   Set<int> cats = {};
+  Set<int> services = {};
   Set<int> areas = {};
+  ({Set<int> areaIds, int baseAreaId, String? note})? areaRequest;
+  String? avatar;
   bool submitted = false;
 
   ProJob _replace(ProJob j, BookingStatus s, {OfferStatus? offer}) =>
@@ -625,7 +649,14 @@ class FakeProRepository implements ProRepository {
   Future<void> removeDayOff(String id) async {}
 
   @override
-  Future<ProSetup> setup() async => ProSetup(categoryIds: cats, areaIds: areas, documents: Map.of(docs));
+  Future<ProSetup> setup() async => ProSetup(
+    categoryIds: cats,
+    serviceIds: services,
+    areaIds: areas,
+    approved: verification == VerificationStatus.approved,
+    avatarUrl: avatar,
+    documents: Map.of(docs),
+  );
 
   @override
   Future<void> saveSetup({
@@ -633,11 +664,20 @@ class FakeProRepository implements ProRepository {
     required int experienceYears,
     required String warrantyPolicy,
     required Set<int> categoryIds,
-    required Set<int> areaIds,
+    required Set<int> serviceIds,
+    required Set<int>? areaIds,
   }) async {
     cats = categoryIds;
-    areas = areaIds;
+    services = serviceIds;
+    if (areaIds != null) areas = areaIds;
   }
+
+  @override
+  Future<void> requestAreaChange({required Set<int> areaIds, required int baseAreaId, String? note}) async =>
+      areaRequest = (areaIds: areaIds, baseAreaId: baseAreaId, note: note);
+
+  @override
+  Future<String> uploadAvatar(PickedPhoto photo) async => avatar = 'https://example.test/avatar.jpg';
 
   @override
   Future<void> uploadDocument(DocumentType type, PickedPhoto photo) async => docs[type.code] = 'p';

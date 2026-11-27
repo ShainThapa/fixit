@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'http_client.dart';
+
 /// Connection settings for Supabase, read at build time.
 ///
 /// Pass them with `flutter run --dart-define-from-file=.env` (see
@@ -28,7 +30,11 @@ class SupabaseConfig {
 /// when the app was built without config, so the UI can explain what to do.
 Future<bool> initSupabase(SupabaseConfig config) async {
   if (!config.isConfigured) return false;
-  await Supabase.initialize(url: deviceReachableUrl(config.url), publishableKey: config.publishableKey);
+  await Supabase.initialize(
+    url: deviceReachableUrl(config.url),
+    publishableKey: config.publishableKey,
+    httpClient: createHttpClient(),
+  );
   return true;
 }
 

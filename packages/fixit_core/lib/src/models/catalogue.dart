@@ -24,6 +24,25 @@ abstract class ServiceArea with _$ServiceArea {
   String localizedName(String languageCode) => languageCode == 'ne' && nameNe != null ? nameNe! : name;
 }
 
+/// A named place inside a service area (Dhapakhel is in the Satdobato area).
+/// Suggested as the customer types their place; matching uses [areaId].
+@freezed
+abstract class Locality with _$Locality {
+  const Locality._();
+
+  const factory Locality({
+    required int id,
+    required District district,
+    required String name,
+    String? nameNe,
+    required int areaId,
+  }) = _Locality;
+
+  factory Locality.fromJson(Map<String, Object?> json) => _$LocalityFromJson(json);
+
+  String localizedName(String languageCode) => languageCode == 'ne' && nameNe != null ? nameNe! : name;
+}
+
 /// A top-level service category (Plumbing, Electrical, ...).
 @freezed
 abstract class Category with _$Category {

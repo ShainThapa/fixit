@@ -11,6 +11,12 @@ IconData categoryIcon(String name) => switch (name) {
   'carpenter' => Icons.carpenter,
   'kitchen' => Icons.kitchen,
   'local_shipping' => Icons.local_shipping,
+  'format_paint' => Icons.format_paint,
+  'pest_control' => Icons.pest_control,
+  'construction' => Icons.construction,
+  'videocam' => Icons.videocam,
+  'computer' => Icons.computer,
+  'yard' => Icons.yard,
   _ => Icons.home_repair_service,
 };
 
@@ -401,13 +407,14 @@ class SkeletonList extends StatelessWidget {
   }
 }
 
-/// Round avatar with initials (photos are optional in the profile), and a
-/// green shield for Fixit Team members.
+/// Round avatar: the person's photo when they have one, otherwise initials,
+/// with a green shield for Fixit Team members.
 class PersonAvatar extends StatelessWidget {
-  const PersonAvatar({super.key, required this.name, this.size = 48, this.fixitTeam = false});
+  const PersonAvatar({super.key, required this.name, this.size = 48, this.fixitTeam = false, this.photoUrl});
   final String name;
   final double size;
   final bool fixitTeam;
+  final String? photoUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -434,10 +441,24 @@ class PersonAvatar extends StatelessWidget {
                 color: FixitColors.mint.withValues(alpha: 0.45),
                 border: Border.all(color: primary.withValues(alpha: 0.25), width: 2),
               ),
-              child: Text(
-                initials,
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: size * 0.34, color: FixitColors.onMint),
-              ),
+              child: photoUrl == null
+                  ? Text(
+                      initials,
+                      style: TextStyle(fontWeight: FontWeight.w700, fontSize: size * 0.34, color: FixitColors.onMint),
+                    )
+                  : ClipOval(
+                      child: Image.network(
+                        photoUrl!,
+                        width: size,
+                        height: size,
+                        fit: BoxFit.cover,
+                        // Offline or a removed photo: fall back to initials.
+                        errorBuilder: (_, _, _) => Text(
+                          initials,
+                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: size * 0.34, color: FixitColors.onMint),
+                        ),
+                      ),
+                    ),
             ),
             if (fixitTeam)
               Positioned(

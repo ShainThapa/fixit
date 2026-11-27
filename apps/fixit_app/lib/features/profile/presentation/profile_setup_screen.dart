@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../common/fixit_ui.dart';
 import '../../../common/maps.dart';
-import '../../../common/status_screens.dart';
+import '../../../common/place_field.dart';
 import '../../settings/presentation/language_toggle.dart';
 
 /// Name, Nepal mobile number, language and one address (area, ward/tole,
@@ -24,6 +24,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   final _landmark = TextEditingController();
   District _district = District.kathmandu;
   int? _areaId;
+  String _place = '';
   GeoPoint? _pin;
   bool _locating = false;
   bool _busy = false;
@@ -91,6 +92,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
               address: Address(
                 district: _district,
                 areaId: _areaId,
+                locality: _place,
                 wardTole: _wardTole.text,
                 landmark: _landmark.text,
                 lat: _pin?.lat,
@@ -115,8 +117,6 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final lang = ref.watch(settingsProvider.select((s) => s.language)).name;
-    final areas = ref.watch(serviceAreasProvider);
     String? required(String? v) => (v ?? '').trim().isEmpty ? l10n.fieldRequired : null;
     const gap = SizedBox(height: FixitSpacing.md);
 
@@ -202,30 +202,21 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
                             onChanged: (d) => setState(() {
                               _district = d!;
                               _areaId = null; // areas belong to a district
+                              _place = '';
                             }),
                           ),
                         ),
                         gap,
                         LabeledField(
                           caps: true,
-                          label: l10n.areaLabel,
-                          child: AsyncSection<List<ServiceArea>>(
-                            value: areas,
-                            skeletonHeight: 48,
-                            onRetry: () => ref.invalidate(serviceAreasProvider),
-                            data: (all) {
-                              final inDistrict = all.where((a) => a.district == _district).toList();
-                              return DropdownButtonFormField<int>(
-                                key: ValueKey('area-$_district'),
-                                initialValue: _areaId,
-                                items: [
-                                  for (final a in inDistrict)
-                                    DropdownMenuItem(value: a.id, child: Text(a.localizedName(lang))),
-                                ],
-                                validator: (v) => v == null ? l10n.fieldRequired : null,
-                                onChanged: (v) => setState(() => _areaId = v),
-                              );
-                            },
+                          label: l10n.placeLabel,
+                          child: PlaceField(
+                            key: ValueKey('place-$_district'),
+                            district: _district,
+                            onChanged: (place, areaId) => setState(() {
+                              _place = place;
+                              _areaId = areaId;
+                            }),
                           ),
                         ),
                         gap,

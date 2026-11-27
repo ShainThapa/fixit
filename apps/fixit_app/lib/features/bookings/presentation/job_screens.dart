@@ -485,7 +485,12 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                 children: [
                   if (b?.pro != null)
                     Center(
-                      child: PersonAvatar(name: b!.pro!.fullName, size: 72, fixitTeam: b.pro!.isFixitTeam),
+                      child: PersonAvatar(
+                        name: b!.pro!.fullName,
+                        size: 72,
+                        fixitTeam: b.pro!.isFixitTeam,
+                        photoUrl: b.pro!.avatarUrl,
+                      ),
                     ),
                   const SizedBox(height: 10),
                   Text(

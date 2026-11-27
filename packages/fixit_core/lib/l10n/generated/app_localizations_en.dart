@@ -31,7 +31,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboarding3Title => 'Your warranty, always on record';
 
   @override
-  String get onboarding3Body => 'Every job becomes a record with an invoice and warranty you can claim in one tap.';
+  String get onboarding3Body =>
+      'Every job becomes a record with an invoice and warranty you can claim in one tap.';
 
   @override
   String get skip => 'Skip';
@@ -61,7 +62,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInTitle => 'Sign in';
 
   @override
-  String get signInSubtitle => 'We\'ll email you a 6-digit code. No password needed.';
+  String get signInSubtitle => 'Sign in with your email and password.';
 
   @override
   String get emailLabel => 'Email';
@@ -85,7 +86,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordLabel => 'Password';
 
   @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
   String get signIn => 'Sign in';
+
+  @override
+  String get createAccountTitle => 'Create your account';
+
+  @override
+  String get createAccountSubtitle => 'Sign up with your email and a password.';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get noAccountPrompt => 'New to Fixit?';
+
+  @override
+  String get haveAccountPrompt => 'Already have an account?';
+
+  @override
+  String get passwordTooShort => 'Use at least 6 characters';
+
+  @override
+  String get confirmEmailSent => 'Check your email to confirm your account, then sign in.';
 
   @override
   String get verifyTitle => 'Enter your code';
@@ -162,7 +190,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveAndContinue => 'Save and continue';
 
   @override
-  String get privacyNotice => 'Your data is handled under Nepal\'s Privacy Act 2018 (Individual Privacy Act, 2075).';
+  String get privacyNotice =>
+      'Your data is handled under Nepal\'s Privacy Act 2018 (Individual Privacy Act, 2075).';
 
   @override
   String get districtKathmandu => 'Kathmandu';
@@ -264,7 +293,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verificationTitle => 'Verification';
 
   @override
-  String get verificationDraft => 'Not submitted yet. Upload your documents to start receiving jobs.';
+  String get verificationDraft =>
+      'Not submitted yet. Upload your documents to start receiving jobs.';
 
   @override
   String get verificationPending => 'Pending review. We\'ll notify you when it\'s done.';
@@ -288,7 +318,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffOnlyTitle => 'Use the admin console';
 
   @override
-  String get staffOnlyBody => 'Admin accounts sign in to the Fixit admin console on the web, not this app.';
+  String get staffOnlyBody =>
+      'Admin accounts sign in to the Fixit admin console on the web, not this app.';
 
   @override
   String get configMissingTitle => 'Fixit isn\'t configured';
@@ -343,7 +374,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stepDone => 'Done';
 
   @override
-  String get profileSetupSubtitle => 'This helps us personalise your Fixit home service experience.';
+  String get profileSetupSubtitle =>
+      'This helps us personalise your Fixit home service experience.';
 
   @override
   String get seeAll => 'See all';
@@ -517,7 +549,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chooseServiceBody => 'Prices are estimates set by Fixit. You pay the final amount after the job.';
+  String get chooseServiceBody =>
+      'Prices are estimates set by Fixit. You pay the final amount after the job.';
 
   @override
   String get noServices => 'No services in this category yet';
@@ -586,7 +619,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String prosFree(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count pros free', one: '1 pro free');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pros free',
+      one: '1 pro free',
+    );
     return '$_temp0';
   }
 
@@ -616,7 +654,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String jobsDone(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count jobs', one: '1 job');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jobs',
+      one: '1 job',
+    );
     return '$_temp0';
   }
 
@@ -723,7 +766,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youPayAfterJob => 'You pay after the job';
 
   @override
-  String get finalPriceNote => 'The final price is on your invoice, based on the work and parts used.';
+  String get finalPriceNote =>
+      'The final price is on your invoice, based on the work and parts used.';
 
   @override
   String cancellationPolicy(String fee) {
@@ -742,10 +786,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatHappensNext => 'What happens next';
 
   @override
-  String get nextMarket1 => 'We send your request to the professional, who accepts within 15 minutes.';
+  String get nextMarket1 =>
+      'We send your request to the professional, who accepts within 15 minutes.';
 
   @override
-  String get nextMarket2 => 'If they can\'t, we offer it to the next best pro, or Fixit Team comes instead.';
+  String get nextMarket2 =>
+      'If they can\'t, we offer it to the next best pro, or Fixit Team comes instead.';
 
   @override
   String get nextTeam1 => 'Fixit dispatch assigns a trained Fixit Team member to your booking.';
@@ -754,7 +800,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextTeam2 => 'You\'ll see their name, photo and verification badges here.';
 
   @override
-  String get nextCommon3 => 'Track them live on the day. After the job, your record and warranty appear in Records.';
+  String get nextCommon3 =>
+      'Track them live on the day. After the job, your record and warranty appear in Records.';
 
   @override
   String get viewBooking => 'View booking';
@@ -846,7 +893,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get demoPaymentNote => 'Demo payment: no real money moves. eSewa and Khalti will be connected later.';
+  String get demoPaymentNote =>
+      'Demo payment: no real money moves. eSewa and Khalti will be connected later.';
 
   @override
   String get demoPaySuccess => 'Simulate successful payment';
@@ -981,7 +1029,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String cartSummary(int count, String total) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count items', one: '1 item');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
     return '$_temp0 · $total';
   }
 
@@ -1048,7 +1101,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String itemsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count items', one: '1 item');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
     return '$_temp0';
   }
 
@@ -1131,7 +1189,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trackOrder => 'Order tracking';
 
   @override
-  String get orderCancelledBody => 'This order was cancelled. Any points or vouchers were returned.';
+  String get orderCancelledBody =>
+      'This order was cancelled. Any points or vouchers were returned.';
 
   @override
   String get orderedOn => 'Ordered';
@@ -1143,7 +1202,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelOrderQ => 'Cancel this order?';
 
   @override
-  String get cancelOrderBody => 'You can cancel until the order is packed. Points and vouchers are returned.';
+  String get cancelOrderBody =>
+      'You can cancel until the order is packed. Points and vouchers are returned.';
 
   @override
   String get cancelOrder => 'Cancel order';
@@ -1192,7 +1252,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'We have sent your request to a verified professional and are waiting for them to accept.';
 
   @override
-  String get helpAwaitingDispatch => 'Fixit Team is taking care of your booking. A member will be assigned shortly.';
+  String get helpAwaitingDispatch =>
+      'Fixit Team is taking care of your booking. A member will be assigned shortly.';
 
   @override
   String helpAccepted(String name) {
@@ -1233,7 +1294,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String yearsExp(int years) {
-    String _temp0 = intl.Intl.pluralLogic(years, locale: localeName, other: '$years yrs exp', one: '1 yr exp');
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years yrs exp',
+      one: '1 yr exp',
+    );
     return '$_temp0';
   }
 
@@ -1308,7 +1374,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String activeTasks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count active', one: '1 active');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active',
+      one: '1 active',
+    );
     return '$_temp0';
   }
 
@@ -1518,7 +1589,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String starsLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count stars', one: '1 star');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
     return '$_temp0';
   }
 
@@ -1695,7 +1771,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String jobsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count jobs', one: '1 job');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jobs',
+      one: '1 job',
+    );
     return '$_temp0';
   }
 
@@ -2197,7 +2278,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salaried => 'Salaried';
 
   @override
-  String get salariedBody => 'You are a Fixit Team member: this job is part of your salary, not paid per job.';
+  String get salariedBody =>
+      'You are a Fixit Team member: this job is part of your salary, not paid per job.';
 
   @override
   String get reasonTooFar => 'Too far';
@@ -2273,7 +2355,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateAndResubmit => 'Update and resubmit';
 
   @override
-  String get pendingMeanwhile => 'Meanwhile, set your weekly availability so you are ready on day one.';
+  String get pendingMeanwhile =>
+      'Meanwhile, set your weekly availability so you are ready on day one.';
 
   @override
   String get verifyDraftShort => 'Not submitted';
@@ -2386,7 +2469,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noNewRequests => 'No new requests right now';
 
   @override
-  String get noNewRequestsBody => 'New requests appear here instantly. Keep your availability up to date.';
+  String get noNewRequestsBody =>
+      'New requests appear here instantly. Keep your availability up to date.';
 
   @override
   String get noAcceptedJobs => 'No accepted jobs';
@@ -2483,7 +2567,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noneRequired => 'None (रु 0)';
 
   @override
-  String get commitArrive => 'I will arrive within the time window, or tell the customer at least 30 minutes before.';
+  String get commitArrive =>
+      'I will arrive within the time window, or tell the customer at least 30 minutes before.';
 
   @override
   String get confirmAccept => 'Confirm booking';
@@ -2510,7 +2595,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stepRecord => 'Complete the record';
 
   @override
-  String get stepRecordBody => 'Scope, parts, charges and an after photo create the invoice and warranty.';
+  String get stepRecordBody =>
+      'Scope, parts, charges and an after photo create the invoice and warranty.';
 
   @override
   String get appointmentConfirmed => 'Appointment confirmed!';
@@ -2548,7 +2634,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flagProblem => 'Flag a problem';
 
   @override
-  String get flagProblemBody => 'Can\'t make it? The job goes back to Fixit dispatch for someone else.';
+  String get flagProblemBody =>
+      'Can\'t make it? The job goes back to Fixit dispatch for someone else.';
 
   @override
   String get cancelJob => 'Cancel this job';
@@ -2670,7 +2757,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String warrantyDaysValue(int days) {
-    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
     return '$_temp0';
   }
 
@@ -2767,7 +2859,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rejectClaim => 'Reject claim';
 
   @override
-  String get rejectClaimBody => 'Fixit staff will review your reason and may still order a revisit.';
+  String get rejectClaimBody =>
+      'Fixit staff will review your reason and may still order a revisit.';
 
   @override
   String get rejectClaimHint => 'e.g. New leak is in a different pipe, not my work';
@@ -2929,6 +3022,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serviceAreasBody => 'Where you are happy to travel. The first is your base.';
 
   @override
+  String get placeLabel => 'Your place (tole / locality)';
+
+  @override
+  String get placeHint => 'e.g. Dhapakhel, Kupondole, Gongabu';
+
+  @override
+  String placeInArea(String area) {
+    return '$area area';
+  }
+
+  @override
+  String get serviceAreaTag => 'Service area';
+
+  @override
+  String get nearestAreaLabel => 'Nearest service area';
+
+  @override
+  String get nearestAreaHelp =>
+      'We don\'t know this place yet. Pick the closest area so nearby pros get your request.';
+
+  @override
+  String get requestAreaChange => 'Request area change';
+
+  @override
+  String get areaChangeTitle => 'Change service areas';
+
+  @override
+  String get areaChangeBody =>
+      'Pick the areas you want to work in. A Fixit admin reviews the change before it goes live.';
+
+  @override
+  String get baseAreaLabel => 'Base area (where you start from)';
+
+  @override
+  String get areaChangeNoteHint => 'Why are you changing areas? (optional)';
+
+  @override
+  String get sendRequest => 'Send request';
+
+  @override
+  String get areaChangePending => 'Area change waiting for admin approval';
+
+  @override
+  String get areaChangeRejected => 'Your last area change was not approved';
+
+  @override
+  String get areaChangeSent => 'Request sent. A Fixit admin will review it.';
+
+  @override
+  String get areasLockedBody => 'You\'re verified, so area changes need admin approval.';
+
+  @override
+  String get profilePhoto => 'Profile photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get photoUpdated => 'Photo updated';
+
+  @override
+  String get servicesYouDo => 'Services you do';
+
+  @override
+  String get servicesYouDoBody =>
+      'Tick only the jobs you take. Leave all unticked to get every job in this trade.';
+
+  @override
   String get yearsExperience => 'Years of experience';
 
   @override
@@ -2944,7 +3105,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get submittedTitle => 'Sent for review';
 
   @override
-  String get submittedBody => 'Fixit usually reviews documents within 2 working days. We will notify you.';
+  String get submittedBody =>
+      'Fixit usually reviews documents within 2 working days. We will notify you.';
 
   @override
   String get getVerified => 'Get verified';
@@ -2978,7 +3140,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get needPolice => 'Police clearance (optional)';
 
   @override
-  String get needPoliceBody => 'The Nepal Police clearance report earns the \"Police cleared\" badge.';
+  String get needPoliceBody =>
+      'The Nepal Police clearance report earns the \"Police cleared\" badge.';
 
   @override
   String get needSelfie => 'A selfie';
@@ -3015,10 +3178,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exactLocation => 'Exact location';
 
   @override
-  String get pinExactLocationBody => 'Pin your house on the map so the professional can drive straight to your door.';
+  String get pinExactLocationBody =>
+      'Pin your house on the map so the professional can drive straight to your door.';
 
   @override
-  String get pinBaseLocationBody => 'Pin where you usually start work from. Customers never see this exact spot.';
+  String get pinBaseLocationBody =>
+      'Pin where you usually start work from. Customers never see this exact spot.';
 
   @override
   String get pinOnMap => 'Pin on map';
@@ -3045,7 +3210,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationNotFound => 'Couldn\'t get your location. Move the map to your house instead.';
 
   @override
-  String get locationOutsideValley => 'That spot is outside the Kathmandu Valley. Fixit works only inside the valley.';
+  String get locationOutsideValley =>
+      'That spot is outside the Kathmandu Valley. Fixit works only inside the valley.';
 
   @override
   String get listView => 'List';

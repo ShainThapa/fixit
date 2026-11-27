@@ -14,6 +14,10 @@ abstract class Address with _$Address {
     @Default('Home') String label,
     required District district,
     int? areaId,
+
+    /// The place name the customer typed (e.g. Dhapakhel); [areaId] is the
+    /// service area it belongs to.
+    String? locality,
     required String wardTole,
     required String landmark,
     double? lat,

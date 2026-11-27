@@ -82,12 +82,13 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ne')];
@@ -197,7 +198,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'We\'ll email you a 6-digit code. No password needed.'**
+  /// **'Sign in with your email and password.'**
   String get signInSubtitle;
 
   /// No description provided for @emailLabel.
@@ -242,11 +243,65 @@ abstract class AppLocalizations {
   /// **'Password'**
   String get passwordLabel;
 
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
   /// No description provided for @signIn.
   ///
   /// In en, this message translates to:
   /// **'Sign in'**
   String get signIn;
+
+  /// No description provided for @createAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get createAccountTitle;
+
+  /// No description provided for @createAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with your email and a password.'**
+  String get createAccountSubtitle;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @noAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Fixit?'**
+  String get noAccountPrompt;
+
+  /// No description provided for @haveAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get haveAccountPrompt;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 6 characters'**
+  String get passwordTooShort;
+
+  /// No description provided for @confirmEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to confirm your account, then sign in.'**
+  String get confirmEmailSent;
 
   /// No description provided for @verifyTitle.
   ///
@@ -5293,6 +5348,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where you are happy to travel. The first is your base.'**
   String get serviceAreasBody;
+
+  /// No description provided for @placeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your place (tole / locality)'**
+  String get placeLabel;
+
+  /// No description provided for @placeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Dhapakhel, Kupondole, Gongabu'**
+  String get placeHint;
+
+  /// No description provided for @placeInArea.
+  ///
+  /// In en, this message translates to:
+  /// **'{area} area'**
+  String placeInArea(String area);
+
+  /// No description provided for @serviceAreaTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Service area'**
+  String get serviceAreaTag;
+
+  /// No description provided for @nearestAreaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest service area'**
+  String get nearestAreaLabel;
+
+  /// No description provided for @nearestAreaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'We don\'t know this place yet. Pick the closest area so nearby pros get your request.'**
+  String get nearestAreaHelp;
+
+  /// No description provided for @requestAreaChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Request area change'**
+  String get requestAreaChange;
+
+  /// No description provided for @areaChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change service areas'**
+  String get areaChangeTitle;
+
+  /// No description provided for @areaChangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the areas you want to work in. A Fixit admin reviews the change before it goes live.'**
+  String get areaChangeBody;
+
+  /// No description provided for @baseAreaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Base area (where you start from)'**
+  String get baseAreaLabel;
+
+  /// No description provided for @areaChangeNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you changing areas? (optional)'**
+  String get areaChangeNoteHint;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequest;
+
+  /// No description provided for @areaChangePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Area change waiting for admin approval'**
+  String get areaChangePending;
+
+  /// No description provided for @areaChangeRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last area change was not approved'**
+  String get areaChangeRejected;
+
+  /// No description provided for @areaChangeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. A Fixit admin will review it.'**
+  String get areaChangeSent;
+
+  /// No description provided for @areasLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re verified, so area changes need admin approval.'**
+  String get areasLockedBody;
+
+  /// No description provided for @profilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo'**
+  String get profilePhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @photoUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo updated'**
+  String get photoUpdated;
+
+  /// No description provided for @servicesYouDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Services you do'**
+  String get servicesYouDo;
+
+  /// No description provided for @servicesYouDoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick only the jobs you take. Leave all unticked to get every job in this trade.'**
+  String get servicesYouDoBody;
 
   /// No description provided for @yearsExperience.
   ///

@@ -753,3 +753,7 @@ begin
     end loop;
   end loop;
 end $$;
+
+-- More trades and services, and the named places inside each service area
+-- (defined in migration 20261126000015; the seed runs after migrations).
+select public.seed_catalogue_and_places();

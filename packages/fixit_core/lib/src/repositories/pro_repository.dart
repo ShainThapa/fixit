@@ -48,13 +48,22 @@ abstract interface class ProRepository {
   Future<void> removeDayOff(String id);
 
   Future<ProSetup> setup();
+  /// [areaIds] null leaves the areas as they are (verified pros change them
+  /// with [requestAreaChange]).
   Future<void> saveSetup({
     required String bio,
     required int experienceYears,
     required String warrantyPolicy,
     required Set<int> categoryIds,
-    required Set<int> areaIds,
+    required Set<int> serviceIds,
+    required Set<int>? areaIds,
   });
+
+  /// Asks an admin to approve new service areas (verified pros only).
+  Future<void> requestAreaChange({required Set<int> areaIds, required int baseAreaId, String? note});
+
+  /// Uploads a profile photo and returns its public URL.
+  Future<String> uploadAvatar(PickedPhoto photo);
   Future<void> uploadDocument(DocumentType type, PickedPhoto photo);
   Future<void> submitVerification();
   Future<String?> signedUrl(String bucket, String path);
@@ -351,10 +360,19 @@ class SupabaseProRepository implements ProRepository {
     final uid = _uid;
     final pro = await _client
         .from('professionals')
-        .select('bio, experience_years, warranty_policy')
+        .select('bio, experience_years, warranty_policy, verification_status, base_area_id')
         .eq('id', uid)
         .single();
+    final profile = await _client.from('profiles').select('avatar_url').eq('id', uid).single();
     final skills = await _client.from('professional_skills').select('category_id').eq('professional_id', uid);
+    final services = await _client.from('professional_services').select('service_id').eq('professional_id', uid);
+    final request = await _client
+        .from('area_change_requests')
+        .select('id, area_ids, base_area_id, status, note, admin_note, created_at')
+        .eq('professional_id', uid)
+        .order('created_at', ascending: false)
+        .limit(1)
+        .maybeSingle();
     final areas = await _client.from('professional_areas').select('area_id').eq('professional_id', uid);
     final docs = await _client
         .from('verification_documents')
@@ -369,7 +387,12 @@ class SupabaseProRepository implements ProRepository {
       experienceYears: (pro['experience_years'] as num?)?.toInt() ?? 0,
       warrantyPolicy: pro['warranty_policy'] as String?,
       categoryIds: {for (final s in skills) (s['category_id'] as num).toInt()},
+      serviceIds: {for (final s in services) (s['service_id'] as num).toInt()},
       areaIds: {for (final a in areas) (a['area_id'] as num).toInt()},
+      baseAreaId: (pro['base_area_id'] as num?)?.toInt(),
+      approved: pro['verification_status'] == 'approved',
+      avatarUrl: profile['avatar_url'] as String?,
+      latestAreaRequest: request == null ? null : AreaChangeRequest.fromJson(request),
       documents: {for (final d in docs) d['doc_type'] as String: d['storage_path'] as String},
       badges: ProCard.fromJson({'id': uid, 'full_name': '', 'badges': badges}).badges,
     );
@@ -381,7 +404,8 @@ class SupabaseProRepository implements ProRepository {
     required int experienceYears,
     required String warrantyPolicy,
     required Set<int> categoryIds,
-    required Set<int> areaIds,
+    required Set<int> serviceIds,
+    required Set<int>? areaIds,
   }) => _guard(() async {
     final uid = _uid;
     await _client
@@ -390,7 +414,7 @@ class SupabaseProRepository implements ProRepository {
           'bio': bio.trim().isEmpty ? null : bio.trim(),
           'experience_years': experienceYears,
           'warranty_policy': warrantyPolicy.trim().isEmpty ? null : warrantyPolicy.trim(),
-          if (areaIds.isNotEmpty) 'base_area_id': areaIds.first,
+          if (areaIds != null && areaIds.isNotEmpty) 'base_area_id': areaIds.first,
         })
         .eq('id', uid);
     await _client.from('professional_skills').delete().eq('professional_id', uid);
@@ -399,12 +423,40 @@ class SupabaseProRepository implements ProRepository {
         for (final c in categoryIds) {'professional_id': uid, 'category_id': c},
       ]);
     }
+    await _client.from('professional_services').delete().eq('professional_id', uid);
+    if (serviceIds.isNotEmpty) {
+      await _client.from('professional_services').insert([
+        for (final s in serviceIds) {'professional_id': uid, 'service_id': s},
+      ]);
+    }
+    if (areaIds == null) return;
     await _client.from('professional_areas').delete().eq('professional_id', uid);
     if (areaIds.isNotEmpty) {
       await _client.from('professional_areas').insert([
         for (final a in areaIds) {'professional_id': uid, 'area_id': a},
       ]);
     }
+  });
+
+  @override
+  Future<void> requestAreaChange({required Set<int> areaIds, required int baseAreaId, String? note}) => _guard(
+    () => _client.rpc<void>(
+      'pro_request_area_change',
+      params: {'p_area_ids': areaIds.toList(), 'p_base_area': baseAreaId, 'p_note': note},
+    ),
+  );
+
+  @override
+  Future<String> uploadAvatar(PickedPhoto photo) => _guard(() async {
+    final uid = _uid;
+    final path = '$uid/avatar.jpg';
+    await _client.storage
+        .from('avatars')
+        .uploadBinary(path, photo.bytes, fileOptions: const FileOptions(contentType: 'image/jpeg', upsert: true));
+    // The version query makes apps fetch the new photo instead of a cached one.
+    final url = '${_client.storage.from('avatars').getPublicUrl(path)}?v=${DateTime.now().millisecondsSinceEpoch}';
+    await _client.from('profiles').update({'avatar_url': url}).eq('id', uid);
+    return url;
   });
 
   @override
