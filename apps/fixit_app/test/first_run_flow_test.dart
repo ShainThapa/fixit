@@ -240,6 +240,12 @@ void main() {
     expect(find.textContaining('raw socket error'), findsNothing);
   });
 
+  testWidgets('a wrong password gets a friendly message', (tester) async {
+    await pumpApp(tester, prefs: {'settings.onboardingSeen': true});
+    await demoSignIn(tester, password: 'not-my-password');
+    expect(find.text('Wrong email or password. New here? Tap Create account.'), findsOneWidget);
+  });
+
   testWidgets('demo login asks for the password when it is empty', (tester) async {
     await pumpApp(tester, prefs: {'settings.onboardingSeen': true});
     await demoSignIn(tester, password: '');

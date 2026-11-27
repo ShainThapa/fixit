@@ -5475,6 +5475,54 @@ abstract class AppLocalizations {
   /// **'Tick only the jobs you take. Leave all unticked to get every job in this trade.'**
   String get servicesYouDoBody;
 
+  /// No description provided for @placesYouCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Places you work in'**
+  String get placesYouCover;
+
+  /// No description provided for @placesYouCoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type each tole or place you go to, like Dhapakhel or Kupondole, and add as many as you like. Pick a suggestion, or the nearest service area for a place we don\'t know.'**
+  String get placesYouCoverBody;
+
+  /// No description provided for @addPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add place'**
+  String get addPlace;
+
+  /// No description provided for @noPlacesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No places added yet'**
+  String get noPlacesYet;
+
+  /// No description provided for @addAtLeastOnePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one place you work in'**
+  String get addAtLeastOnePlace;
+
+  /// No description provided for @emailNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'This account\'s email isn\'t confirmed yet, so it can\'t sign in. Ask Fixit support to confirm it.'**
+  String get emailNotConfirmed;
+
+  /// No description provided for @invalidLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password. New here? Tap Create account.'**
+  String get invalidLogin;
+
+  /// No description provided for @alreadyRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists. Sign in instead.'**
+  String get alreadyRegistered;
+
   /// No description provided for @yearsExperience.
   ///
   /// In en, this message translates to:

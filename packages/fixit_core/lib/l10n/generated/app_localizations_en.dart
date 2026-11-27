@@ -3090,6 +3090,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tick only the jobs you take. Leave all unticked to get every job in this trade.';
 
   @override
+  String get placesYouCover => 'Places you work in';
+
+  @override
+  String get placesYouCoverBody =>
+      'Type each tole or place you go to, like Dhapakhel or Kupondole, and add as many as you like. Pick a suggestion, or the nearest service area for a place we don\'t know.';
+
+  @override
+  String get addPlace => 'Add place';
+
+  @override
+  String get noPlacesYet => 'No places added yet';
+
+  @override
+  String get addAtLeastOnePlace => 'Add at least one place you work in';
+
+  @override
+  String get emailNotConfirmed =>
+      'This account\'s email isn\'t confirmed yet, so it can\'t sign in. Ask Fixit support to confirm it.';
+
+  @override
+  String get invalidLogin => 'Wrong email or password. New here? Tap Create account.';
+
+  @override
+  String get alreadyRegistered => 'An account with this email already exists. Sign in instead.';
+
+  @override
   String get yearsExperience => 'Years of experience';
 
   @override

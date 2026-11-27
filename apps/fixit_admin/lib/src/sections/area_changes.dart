@@ -6,6 +6,12 @@ import '../ui/kit.dart';
 
 String _names(J r, String key) => (r[key] as List? ?? const []).join(', ');
 
+/// Places ("Dhapakhel (Satdobato)") when the pro named them, else area names.
+String _where(J r, String prefix) {
+  final places = _names(r, '${prefix}_places');
+  return places.isNotEmpty ? places : _names(r, '${prefix}_areas');
+}
+
 /// Verified pros' requests to change service areas. Approving one replaces the
 /// pro's areas; rejecting tells the pro why.
 class AreaChangesSection extends ConsumerWidget {
@@ -67,7 +73,8 @@ class AreaChangesSection extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Kv('Phone', r.s('phone', '–')),
-                        Kv('Current areas', _names(r, 'current_areas')),
+                        Kv('Current places', _where(r, 'current')),
+                        Kv('Requested places', _where(r, 'new')),
                         Kv('Requested areas', _names(r, 'new_areas')),
                         Kv('New base area', r.s('new_base')),
                         Kv('Reason', r.s('note', '–')),
@@ -97,8 +104,8 @@ class AreaChangesSection extends ConsumerWidget {
               columns: [
                 Col('Requested', (r) => r.t('created_at'), flex: 2, cell: (r) => Text(fmtDate(r.t('created_at')))),
                 Col('Professional', (r) => r.s('pro_name'), flex: 3),
-                Col('Current areas', (r) => _names(r, 'current_areas'), flex: 4),
-                Col('Requested areas', (r) => _names(r, 'new_areas'), flex: 4),
+                Col('Current', (r) => _where(r, 'current'), flex: 4),
+                Col('Requested', (r) => _where(r, 'new'), flex: 4),
                 Col('Base', (r) => r.s('new_base'), flex: 2),
                 Col('Status', (r) => r.s('status'), flex: 2, cell: (r) => Chipish(r.s('status'))),
               ],

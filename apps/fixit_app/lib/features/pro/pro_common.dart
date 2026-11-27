@@ -13,6 +13,10 @@ import '../../common/widgets.dart';
 import '../../router/app_stage.dart';
 import '../home/presentation/home_widgets.dart';
 
+/// Where a job is: the customer's place (if they typed one) and its area.
+String jobPlace(BuildContext context, ProJob j) =>
+    [if (j.locality?.isNotEmpty ?? false) j.locality!, localized(j.areaName, j.areaNameNe, context.lang)].join(', ');
+
 /// Re-reads everything the pro app shows (after an action or a Realtime ping).
 void refreshPro(WidgetRef ref, {String? jobId}) {
   ref
@@ -255,8 +259,8 @@ class ProJobCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         j.address == null
-                            ? '${localized(j.areaName, j.areaNameNe, context.lang)} (${j.landmark})'
-                            : '${j.address!.wardTole}, ${localized(j.areaName, j.areaNameNe, context.lang)} (${j.address!.landmark})',
+                            ? '${jobPlace(context, j)} (${j.landmark})'
+                            : '${j.address!.wardTole}, ${jobPlace(context, j)} (${j.address!.landmark})',
                         style: theme.textTheme.bodySmall,
                       ),
                     ),

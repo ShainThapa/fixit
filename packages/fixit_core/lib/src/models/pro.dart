@@ -77,6 +77,7 @@ class ProJob {
     this.quickChips = const [],
     this.areaName = '',
     this.areaNameNe,
+    this.locality,
     this.landmark = '',
     this.areaCenter,
     this.base,
@@ -130,6 +131,7 @@ class ProJob {
       quickChips: _strings(j['quick_chips']),
       areaName: (j['area_name'] as String?) ?? '',
       areaNameNe: j['area_name_ne'] as String?,
+      locality: j['locality'] as String?,
       landmark: (j['landmark'] as String?) ?? '',
       areaCenter: j['area_lat'] == null ? null : GeoPoint(_dbl(j['area_lat']), _dbl(j['area_lng'])),
       base: j['base_lat'] == null ? null : GeoPoint(_dbl(j['base_lat']), _dbl(j['base_lng'])),
@@ -184,6 +186,9 @@ class ProJob {
   final List<String> quickChips;
   final String areaName;
   final String? areaNameNe;
+
+  /// The place the customer typed (Dhapakhel); [areaName] is its service area.
+  final String? locality;
   final String landmark;
   final GeoPoint? areaCenter;
   final GeoPoint? base;
@@ -587,6 +592,26 @@ class ProAvailability {
   final List<AvailabilityRange> shifts;
 }
 
+/// A place a pro covers: typed or picked (Dhapakhel), and its service area.
+@immutable
+class ProPlace {
+  const ProPlace({required this.name, required this.areaId});
+
+  factory ProPlace.fromJson(Map<String, Object?> j) =>
+      ProPlace(name: j['name'] as String, areaId: (j['area_id'] as num).toInt());
+
+  final String name;
+  final int areaId;
+
+  Map<String, Object?> toJson() => {'name': name, 'area_id': areaId};
+
+  @override
+  bool operator ==(Object other) => other is ProPlace && other.name == name && other.areaId == areaId;
+
+  @override
+  int get hashCode => Object.hash(name, areaId);
+}
+
 /// A verified pro's request to change service areas, decided by an admin.
 @immutable
 class AreaChangeRequest {
@@ -594,6 +619,7 @@ class AreaChangeRequest {
     required this.id,
     required this.areaIds,
     required this.baseAreaId,
+    this.places = const [],
     required this.status,
     this.note,
     this.adminNote,
@@ -604,6 +630,7 @@ class AreaChangeRequest {
     id: j['id'] as String,
     areaIds: {for (final a in (j['area_ids'] as List? ?? const [])) (a as num).toInt()},
     baseAreaId: (j['base_area_id'] as num).toInt(),
+    places: [for (final p in (j['places'] as List? ?? const [])) ProPlace.fromJson(Map<String, Object?>.from(p as Map))],
     status: j['status'] as String,
     note: j['note'] as String?,
     adminNote: j['admin_note'] as String?,
@@ -613,6 +640,7 @@ class AreaChangeRequest {
   final String id;
   final Set<int> areaIds;
   final int baseAreaId;
+  final List<ProPlace> places;
 
   /// pending, approved or rejected.
   final String status;
@@ -633,6 +661,7 @@ class ProSetup {
     this.categoryIds = const {},
     this.serviceIds = const {},
     this.areaIds = const {},
+    this.places = const [],
     this.baseAreaId,
     this.approved = false,
     this.avatarUrl,
@@ -649,6 +678,10 @@ class ProSetup {
   /// does every service in it.
   final Set<int> serviceIds;
   final Set<int> areaIds;
+
+  /// Places the pro covers; [areaIds] are their service areas. Pros set up
+  /// before places existed have none (their areas stand in for them).
+  final List<ProPlace> places;
   final int? baseAreaId;
 
   /// Verified pros change their areas through [AreaChangeRequest]s.

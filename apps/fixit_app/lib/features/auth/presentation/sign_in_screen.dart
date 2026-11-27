@@ -33,6 +33,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 
   String? _validateEmail(String? v) => _emailPattern.hasMatch(v?.trim() ?? '') ? null : context.l10n.emailInvalid;
 
+  /// The server's common auth errors, in the user's language.
+  String _authMessage(AuthFailure e) {
+    final l10n = context.l10n;
+    if (e.isNetwork) return l10n.errorOffline;
+    final m = e.message.toLowerCase();
+    if (m.contains('email not confirmed')) return l10n.emailNotConfirmed;
+    if (m.contains('invalid login credentials')) return l10n.invalidLogin;
+    if (m.contains('already registered') || m.contains('already been registered')) return l10n.alreadyRegistered;
+    return e.message;
+  }
+
   Future<void> _run(Future<void> Function(AuthRepository repo) action) async {
     setState(() => _busy = true);
     try {
@@ -40,7 +51,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     } on AuthFailure catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.isNetwork ? context.l10n.errorOffline : e.message)),
+          SnackBar(content: Text(_authMessage(e))),
         );
       }
     } finally {

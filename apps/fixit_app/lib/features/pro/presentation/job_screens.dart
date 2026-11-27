@@ -130,7 +130,7 @@ class _ScheduleTile extends StatelessWidget {
                   style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 Text(
-                  '${j.customer.firstName} · ${localized(j.areaName, j.areaNameNe, context.lang)} · ${payoutText(context, j)}',
+                  '${j.customer.firstName} · ${jobPlace(context, j)} · ${payoutText(context, j)}',
                   style: theme.textTheme.bodySmall,
                 ),
               ],
@@ -528,8 +528,8 @@ class _AddressCard extends StatelessWidget {
                   children: [
                     Text(
                       a == null
-                          ? localized(job.areaName, job.areaNameNe, context.lang)
-                          : '${a.wardTole}, ${localized(job.areaName, job.areaNameNe, context.lang)}',
+                          ? jobPlace(context, job)
+                          : '${a.wardTole}, ${jobPlace(context, job)}',
                       style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                     ),
                     Text(l10n.landmarkIs(a?.landmark ?? job.landmark), style: theme.textTheme.bodySmall),
