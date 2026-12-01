@@ -304,33 +304,17 @@ class _Body extends ConsumerWidget {
 
   Future<void> _report(BuildContext context, WidgetRef ref, Booking b) async {
     final l10n = context.l10n;
-    final text = TextEditingController();
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.reportProblem),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l10n.reportProblemBody),
-            const SizedBox(height: 12),
-            TextField(
-              controller: text,
-              maxLines: 4,
-              maxLength: 1000,
-              decoration: InputDecoration(hintText: l10n.reportHint),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.send)),
-        ],
-      ),
+    final value = await showTextDialog(
+      context,
+      title: l10n.reportProblem,
+      body: l10n.reportProblemBody,
+      hint: l10n.reportHint,
+      confirm: l10n.send,
+      cancel: l10n.cancel,
+      maxLines: 4,
+      maxLength: 1000,
     );
-    final value = text.text;
-    text.dispose();
-    if (ok != true || !context.mounted) return;
+    if (value == null || !context.mounted) return;
     final done = await guarded(context, () async {
       await ref.read(bookingRepositoryProvider).reportProblem(b.id, value);
       return true;

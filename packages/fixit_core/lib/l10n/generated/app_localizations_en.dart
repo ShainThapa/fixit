@@ -589,6 +589,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get urgentTodayBody => 'We prioritise your request.';
 
   @override
+  String get urgentFee => 'Urgent fee';
+
+  @override
+  String urgentFeeExtra(String amount) {
+    return '+$amount urgent fee';
+  }
+
+  @override
+  String get fixitTeamOption => 'Fixit Team (our own staff)';
+
+  @override
+  String fixitTeamOptionBody(String when) {
+    return 'Employed and trained by Fixit, with a Fixit-backed warranty. Earliest visit: $when';
+  }
+
+  @override
   String get pickTimeTitle => 'Pick a time';
 
   @override
@@ -753,6 +769,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noVoucher => 'Don\'t use a voucher';
+
+  @override
+  String welcomeOfferTitle(String amount) {
+    return 'Welcome gift: $amount free service';
+  }
+
+  @override
+  String welcomeOfferBody(String amount, String date) {
+    return 'New to Fixit? Redeem it and your next job is free up to $amount. Redeem by $date.';
+  }
+
+  @override
+  String welcomeOfferReady(String amount) {
+    return 'Your $amount free-service voucher is ready';
+  }
+
+  @override
+  String welcomeOfferReadyBody(String date) {
+    return 'Pick it at checkout before $date. It covers one booking: the whole voucher is used even if the job costs less.';
+  }
+
+  @override
+  String get welcomeOfferRedeemed => 'Voucher added. Pick it at checkout when you book.';
+
+  @override
+  String freeServiceUpTo(String amount) {
+    return 'Free service up to $amount';
+  }
+
+  @override
+  String proBonusTitle(String amount, String goal) {
+    return '$amount bonus at $goal jobs';
+  }
+
+  @override
+  String proBonusProgress(String done, String goal) {
+    return '$done of $goal jobs done';
+  }
+
+  @override
+  String proBonusEarned(String amount) {
+    return 'Bonus earned: $amount';
+  }
+
+  @override
+  String get proBonusEarnedBody => 'Well done! It\'s added to your next payout.';
 
   @override
   String voucherOff(String amount) {

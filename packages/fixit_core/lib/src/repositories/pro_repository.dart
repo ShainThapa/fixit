@@ -40,6 +40,9 @@ abstract interface class ProRepository {
 
   Future<EarningsSummary> earnings();
   Future<List<ProClaim>> claims();
+
+  /// Bonuses awarded so far (amounts in NPR); empty until the first one.
+  Future<List<int>> bonuses();
   Future<String?> respondToClaim(String claimId, {required bool accept, DateTime? revisit, String? reason});
 
   Future<ProAvailability> availability();
@@ -273,6 +276,12 @@ class SupabaseProRepository implements ProRepository {
       jobs: [for (final x in j['jobs'] as List) EarningJob.fromJson(Map<String, dynamic>.from(x as Map))],
       payouts: [for (final x in j['payouts'] as List) Payout.fromJson(Map<String, dynamic>.from(x as Map))],
     );
+  });
+
+  @override
+  Future<List<int>> bonuses() => _guard(() async {
+    final rows = await _client.from('pro_bonuses').select('amount').eq('professional_id', _uid);
+    return [for (final r in rows) (r['amount'] as num).toInt()];
   });
 
   @override

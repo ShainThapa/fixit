@@ -375,36 +375,17 @@ class ProClaimsScreen extends ConsumerWidget {
 
   Future<void> _reject(BuildContext context, WidgetRef ref, ProClaim c) async {
     final l10n = context.l10n;
-    final text = TextEditingController();
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.rejectClaim),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l10n.rejectClaimBody),
-            const SizedBox(height: 10),
-            TextField(
-              controller: text,
-              maxLines: 3,
-              decoration: InputDecoration(hintText: l10n.rejectClaimHint),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: FixitColors.error),
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l10n.rejectClaim),
-          ),
-        ],
-      ),
+    final reason = await showTextDialog(
+      context,
+      title: l10n.rejectClaim,
+      body: l10n.rejectClaimBody,
+      hint: l10n.rejectClaimHint,
+      confirm: l10n.rejectClaim,
+      cancel: l10n.cancel,
+      danger: true,
+      maxLines: 3,
     );
-    final reason = text.text;
-    text.dispose();
-    if (ok != true || !context.mounted) return;
+    if (reason == null || !context.mounted) return;
     final done = await guarded(context, () async {
       await ref.read(proRepositoryProvider).respondToClaim(c.id, accept: false, reason: reason);
       return true;

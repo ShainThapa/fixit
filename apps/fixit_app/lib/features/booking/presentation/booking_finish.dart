@@ -37,6 +37,9 @@ final earliestTeamProvider = FutureProvider.autoDispose.family<DateTime?, ProQue
 );
 
 /// Admin-set values shown to the customer (e.g. cancellation fee).
+/// Extra charge for urgent / ASAP bookings (admin setting `urgent_fee`).
+int urgentFeeOf(Map<String, Object?>? settings) => (settings?['urgent_fee'] as num?)?.toInt() ?? 300;
+
 final appSettingsProvider = FutureProvider<Map<String, Object?>>(
   (ref) => ref.watch(accountRepositoryProvider).appSettings(),
 );
@@ -118,7 +121,8 @@ class _ChooseProScreenState extends ConsumerState<ChooseProScreen> {
                   home: address.lat != null ? GeoPoint(address.lat!, address.lng!) : _areaCentre(ref, address.areaId),
                   pros: value,
                   selectedId: draft.proId,
-                  onSelect: (p) => update((d) => d.copyWith(proId: () => p.id, proName: () => p.fullName)),
+                  onSelect: (p) =>
+                      update((d) => d.copyWith(proId: () => p.id, proName: () => p.fullName, useFixitTeam: false)),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -138,16 +142,19 @@ class _ChooseProScreenState extends ConsumerState<ChooseProScreen> {
                   ),
               ] else ...[
                 _ProOption(
-                  selected: draft.proId == null,
-                  onTap: () => update((d) => d.copyWith(proId: () => null, proName: () => null)),
+                  selected: draft.proId == null && !draft.useFixitTeam,
+                  onTap: () => update((d) => d.copyWith(proId: () => null, proName: () => null, useFixitTeam: false)),
                   leading: const IconTile(icon: Icons.auto_awesome),
                   title: l10n.letFixitChoose,
                   body: l10n.letFixitChooseBody,
                 ),
+                // Book Fixit's own employees on purpose, even when others are free.
+                _TeamOption(query: q),
                 for (final p in value)
                   _ProOption(
                     selected: draft.proId == p.id,
-                    onTap: () => update((d) => d.copyWith(proId: () => p.id, proName: () => p.fullName)),
+                    onTap: () =>
+                        update((d) => d.copyWith(proId: () => p.id, proName: () => p.fullName, useFixitTeam: false)),
                     leading: PersonAvatar(name: p.fullName, photoUrl: p.avatarUrl),
                     title: p.fullName,
                     pro: p,
@@ -389,6 +396,45 @@ String badgeLabel(BuildContext context, BadgeType t) => switch (t) {
 };
 
 /// "Fixit Team will handle it" card (no independent pro is free).
+/// Picks the Fixit Team for this booking. The team's earliest free slot
+/// replaces the chosen time when it differs (as on the team offer card).
+void _chooseTeam(WidgetRef ref, ProQuery query, DateTime start) {
+  ref
+      .read(bookingDraftProvider.notifier)
+      .update(
+        (d) => d.copyWith(
+          useFixitTeam: true,
+          proId: () => null,
+          proName: () => null,
+          asap: d.asap || start == query.start ? d.asap : false,
+          slot: d.asap || start == query.start
+              ? null
+              : () => TimeSlot(start: start, end: start.add(const Duration(hours: 2)), teamAvailable: true),
+        ),
+      );
+}
+
+/// "Fixit Team (our own staff)" in the list of pros.
+class _TeamOption extends ConsumerWidget {
+  const _TeamOption({required this.query});
+  final ProQuery query;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final draft = ref.watch(bookingDraftProvider);
+    final earliest = ref.watch(earliestTeamProvider(query)).value;
+    if (earliest == null) return const SizedBox.shrink(); // no team member free soon
+    return _ProOption(
+      selected: draft.useFixitTeam,
+      onTap: () => _chooseTeam(ref, query, earliest),
+      leading: const IconTile(icon: Icons.shield),
+      title: l10n.fixitTeamOption,
+      body: l10n.fixitTeamOptionBody('${context.dayLabel(earliest)}, ${context.time(earliest)}'),
+    );
+  }
+}
+
 class _FixitTeamOffer extends ConsumerWidget {
   const _FixitTeamOffer({required this.query, required this.service});
   final ProQuery query;
@@ -439,22 +485,7 @@ class _FixitTeamOffer extends ConsumerWidget {
             ActionButton(
               label: draft.useFixitTeam ? l10n.fixitTeamAccepted : l10n.acceptFixitTeam,
               onPressed: () {
-                final start = earliest.value!;
-                final sameTime = draft.asap || start == query.start;
-                ref
-                    .read(bookingDraftProvider.notifier)
-                    .update(
-                      (d) => d.copyWith(
-                        useFixitTeam: true,
-                        proId: () => null,
-                        proName: () => null,
-                        asap: sameTime ? d.asap : false,
-                        slot: sameTime
-                            ? null
-                            : () =>
-                                  TimeSlot(start: start, end: start.add(const Duration(hours: 2)), teamAvailable: true),
-                      ),
-                    );
+                _chooseTeam(ref, query, earliest.value!);
                 context.push(Routes.bookConfirm);
               },
             ),
@@ -543,7 +574,8 @@ class _ConfirmBookingScreenState extends ConsumerState<ConfirmBookingScreen> {
     final fee = (ref.watch(appSettingsProvider).value?['cancellation_fee'] as num?)?.toInt() ?? 200;
     final min = draft.useFixitTeam && service.fixitTeamPrice != null ? service.fixitTeamPrice! : service.priceMin;
     final max = draft.useFixitTeam && service.fixitTeamPrice != null ? service.fixitTeamPrice! : service.priceMax;
-    final discount = voucher == null ? 0 : (voucher.value > min ? min : voucher.value);
+    final discount = voucher?.discountFor(min) ?? 0;
+    final urgentFee = draft.urgent || draft.asap ? urgentFeeOf(ref.watch(appSettingsProvider).value) : 0;
 
     return FlowScaffold(
       step: 5,
@@ -585,7 +617,11 @@ class _ConfirmBookingScreenState extends ConsumerState<ConfirmBookingScreen> {
                 ),
               if (draft.photos.isNotEmpty)
                 _Line(icon: Icons.photo_outlined, text: l10n.photosAttached(draft.photos.length)),
-              if (draft.urgent) _Line(icon: Icons.bolt, text: l10n.urgentToday),
+              if (draft.urgent || draft.asap)
+                _Line(
+                  icon: Icons.bolt,
+                  text: '${l10n.urgentToday} · ${l10n.urgentFeeExtra(context.npr(urgentFee))}',
+                ),
             ],
           ),
         ),
@@ -622,7 +658,13 @@ class _ConfirmBookingScreenState extends ConsumerState<ConfirmBookingScreen> {
                     // ignore: deprecated_member_use
                     onChanged: (id) =>
                         ref.read(bookingDraftProvider.notifier).update((d) => d.copyWith(voucherId: () => id)),
-                    title: Text(v == null ? l10n.noVoucher : l10n.voucherOff(context.npr(v.value))),
+                    title: Text(
+                      v == null
+                          ? l10n.noVoucher
+                          : v.fullValue
+                          ? l10n.freeServiceUpTo(context.npr(v.value))
+                          : l10n.voucherOff(context.npr(v.value)),
+                    ),
                     subtitle: v == null ? null : Text(v.code),
                   ),
               ],
@@ -635,12 +677,16 @@ class _ConfirmBookingScreenState extends ConsumerState<ConfirmBookingScreen> {
           child: Column(
             children: [
               SummaryRow(label: l10n.estimatedCost, value: context.nprRange(min, max)),
+              if (urgentFee > 0) SummaryRow(label: l10n.urgentFee, value: '+ ${context.npr(urgentFee)}'),
               if (discount > 0)
                 SummaryRow(label: l10n.voucher, value: '− ${context.npr(discount)}', valueColor: FixitColors.primary),
               const Divider(height: 16),
               SummaryRow(
                 label: l10n.youPayAfterJob,
-                value: context.nprRange(min - discount, max - discount),
+                value: context.nprRange(
+                  (min + urgentFee - discount).clamp(0, 1 << 31),
+                  (max + urgentFee - discount).clamp(0, 1 << 31),
+                ),
                 bold: true,
               ),
               const SizedBox(height: 4),

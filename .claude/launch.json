@@ -4,8 +4,26 @@
     {
       "name": "fixit-web",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8090", "--directory", "apps/fixit_app/build/web"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8090",
+        "--directory",
+        "apps/fixit_app/build/web"
+      ],
       "port": 8090
+    },
+    {
+      "name": "fixit-admin",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3001",
+        "--directory",
+        "apps/fixit_admin/build/web"
+      ],
+      "port": 3001
     }
   ]
 }

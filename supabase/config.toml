@@ -71,3 +71,8 @@ skip_nonce_check = false
 # (x-push-secret), not by signed-in apps, so it doesn't check for a user JWT.
 [functions.send-push]
 verify_jwt = false
+
+# Creates confirmed email + password accounts (no verification email), so
+# it's public: callers aren't signed in yet.
+[functions.sign-up]
+verify_jwt = false

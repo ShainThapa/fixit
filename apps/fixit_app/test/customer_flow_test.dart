@@ -16,6 +16,7 @@ void main() {
     FakeBookingRepository? bookings,
     FakeRecordRepository? records,
     FakeStoreRepository? store,
+    FakeRewardsRepository? rewards,
   }) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.5;
@@ -32,7 +33,7 @@ void main() {
           authRepositoryProvider.overrideWithValue(auth),
           profileRepositoryProvider.overrideWithValue(FakeProfileRepository(onboarded: true)),
           catalogueRepositoryProvider.overrideWithValue(FakeCatalogueRepository()),
-          ...customerOverrides(bookings: bookings, records: records, store: store),
+          ...customerOverrides(bookings: bookings, records: records, store: store, rewards: rewards),
         ],
         child: const FixitApp(),
       ),
@@ -59,6 +60,45 @@ void main() {
     await tapText(tester, 'Continue');
   }
 
+  testWidgets('new customer redeems the welcome gift and books a free service', (tester) async {
+    final bookings = FakeBookingRepository();
+    final rewards = FakeRewardsRepository(welcomeEligible: true);
+    await pumpCustomer(tester, bookings: bookings, rewards: rewards);
+
+    expect(find.text('Welcome gift: रु 1,000 free service'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Redeem').first);
+    await tester.pumpAndSettle();
+    expect(rewards.welcomeClaimed, isTrue);
+    expect(find.text('Your रु 1,000 free-service voucher is ready'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5)); // let the "voucher added" message go
+    await tester.pumpAndSettle();
+
+    // At checkout the voucher covers the job; the customer pays nothing.
+    await startLeakingTap(tester);
+    await tapText(tester, 'Continue');
+    await tapText(tester, 'Free service up to रु 1,000');
+    expect(find.text('− रु 1,000'), findsOneWidget);
+    expect(find.text('रु 0 – 500'), findsOneWidget, reason: '500–1,200 estimate + 300 urgent fee − 1,000');
+    await tapText(tester, 'Confirm booking');
+    expect(bookings.requests.single.voucherId, 'welcome-1');
+  });
+
+  testWidgets('customer can pick the Fixit Team even when independent pros are free', (tester) async {
+    final bookings = FakeBookingRepository();
+    await pumpCustomer(tester, bookings: bookings);
+
+    await startLeakingTap(tester);
+    expect(find.text('Ram Bahadur Thapa'), findsOneWidget, reason: 'independent pros are available');
+    await tapText(tester, 'Fixit Team (our own staff)');
+    await tapText(tester, 'Continue');
+    expect(find.text('Employed and trained by Fixit'), findsWidgets);
+    await tapText(tester, 'Confirm booking');
+
+    final request = bookings.requests.single;
+    expect(request.useFixitTeam, isTrue);
+    expect(request.proId, isNull);
+  });
+
   testWidgets('book a plumber: service → problem → ASAP → chosen pro → confirm', (tester) async {
     final bookings = FakeBookingRepository();
     await pumpCustomer(tester, bookings: bookings);
@@ -70,7 +110,12 @@ void main() {
     await tapText(tester, 'Continue');
 
     expect(find.text('Review and confirm'), findsOneWidget);
-    expect(find.textContaining('Free cancellation until a professional accepts'), findsOneWidget);
+    // ASAP costs extra, and the total includes it.
+    expect(find.text('Urgent fee'), findsOneWidget);
+    expect(find.text('+ रु 300'), findsOneWidget);
+    final policy = find.textContaining('Free cancellation until a professional accepts');
+    await tester.scrollUntilVisible(policy, 200, scrollable: find.byType(Scrollable).first);
+    expect(policy, findsOneWidget);
     await tapText(tester, 'Confirm booking');
 
     final request = bookings.requests.single;

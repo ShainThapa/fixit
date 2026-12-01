@@ -9,6 +9,7 @@ import '../../../common/photo_picker.dart';
 import '../../../common/widgets.dart';
 import '../../../router/app_stage.dart';
 import '../booking_draft.dart';
+import 'booking_finish.dart' show appSettingsProvider, urgentFeeOf;
 
 /// Shared layout of the five booking steps: back button, progress, title,
 /// scrolling body and a primary action in the thumb zone.
@@ -248,7 +249,9 @@ class _DescribeProblemScreenState extends ConsumerState<DescribeProblemScreen> {
             onChanged: (v) => _update((d) => d.copyWith(urgent: v)),
             secondary: const Icon(Icons.bolt_outlined),
             title: Text(l10n.urgentToday, style: const TextStyle(fontWeight: FontWeight.w600)),
-            subtitle: Text(l10n.urgentTodayBody),
+            subtitle: Text(
+              '${l10n.urgentTodayBody} ${l10n.urgentFeeExtra(context.npr(urgentFeeOf(ref.watch(appSettingsProvider).value)))}',
+            ),
           ),
         ),
         if (!canContinue) ...[
@@ -313,7 +316,7 @@ class _PickTimeScreenState extends ConsumerState<PickTimeScreen> {
           selected: draft.asap,
           icon: Icons.bolt,
           title: l10n.asap,
-          body: l10n.asapBody,
+          body: '${l10n.asapBody} · ${l10n.urgentFeeExtra(context.npr(urgentFeeOf(ref.watch(appSettingsProvider).value)))}',
           onTap: () => _update((d) => d.copyWith(asap: true, slot: () => null, proId: () => null, useFixitTeam: false)),
         ),
         const SizedBox(height: 10),

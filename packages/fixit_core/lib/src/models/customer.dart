@@ -1011,6 +1011,41 @@ class RewardItem {
   bool unlockedFor(RewardTier tier) => minTier == null || tier.index >= minTier!.index;
 }
 
+/// The one-time welcome offer for new customers.
+@immutable
+class WelcomeOffer {
+  const WelcomeOffer({
+    this.value = 0,
+    this.endsAt,
+    this.eligible = false,
+    this.voucherId,
+    this.voucherExpiresAt,
+    this.used = false,
+  });
+  factory WelcomeOffer.fromJson(Json j) => WelcomeOffer(
+    value: _int(j['value']),
+    endsAt: _dt(j['ends_at']),
+    eligible: j['eligible'] == true,
+    voucherId: j['voucher_id'] as String?,
+    voucherExpiresAt: _dt(j['voucher_expires_at']),
+    used: j['used'] == true,
+  );
+
+  final int value;
+
+  /// Last moment to redeem it (a week after joining).
+  final DateTime? endsAt;
+
+  /// Can redeem now: a customer, within the week, not redeemed yet.
+  final bool eligible;
+  final String? voucherId;
+  final DateTime? voucherExpiresAt;
+  final bool used;
+
+  /// Redeemed, still unused and not expired.
+  bool readyToUse(DateTime now) => voucherId != null && !used && (voucherExpiresAt?.isAfter(now) ?? false);
+}
+
 @immutable
 class Voucher {
   const Voucher({
@@ -1021,6 +1056,7 @@ class Voucher {
     this.categoryId,
     required this.expiresAt,
     this.usedAt,
+    this.fullValue = false,
   });
   factory Voucher.fromJson(Json j) => Voucher(
     id: j['id'] as String,
@@ -1030,6 +1066,7 @@ class Voucher {
     categoryId: j['category_id'] == null ? null : _int(j['category_id']),
     expiresAt: _dt(j['expires_at'])!,
     usedAt: _dt(j['used_at']),
+    fullValue: j['full_value'] == true,
   );
   final String id;
   final String code;
@@ -1038,6 +1075,13 @@ class Voucher {
   final int? categoryId;
   final DateTime expiresAt;
   final DateTime? usedAt;
+
+  /// The welcome offer: covers the final bill up to [value], and the whole
+  /// voucher is used even when the job costs less.
+  final bool fullValue;
+
+  /// How much comes off a booking whose estimate starts at [priceMin].
+  int discountFor(int priceMin) => fullValue ? value : (value > priceMin ? priceMin : value);
 
   bool usable(DateTime now) => usedAt == null && expiresAt.isAfter(now);
   bool fitsBooking(int categoryId) => kind == 'booking' && (this.categoryId == null || this.categoryId == categoryId);

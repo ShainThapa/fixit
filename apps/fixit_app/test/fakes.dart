@@ -339,6 +339,12 @@ class FakeStoreRepository implements StoreRepository {
 }
 
 class FakeRewardsRepository implements RewardsRepository {
+  FakeRewardsRepository({this.welcomeEligible = false});
+
+  /// A new customer who can still redeem the welcome offer.
+  bool welcomeEligible;
+  bool welcomeClaimed = false;
+
   @override
   Future<RewardsSummary> summary() async => RewardsSummary(
     ledger: [LedgerEntry(points: 250, reason: 'welcome_bonus', at: DateTime(2026, 11, 1))],
@@ -352,10 +358,32 @@ class FakeRewardsRepository implements RewardsRepository {
   Future<List<RewardItem>> catalog() async => const [];
 
   @override
-  Future<List<Voucher>> myVouchers() async => const [];
+  Future<List<Voucher>> myVouchers() async => [
+    if (welcomeClaimed)
+      Voucher(
+        id: 'welcome-1',
+        code: 'WELCOME-TEST',
+        kind: 'booking',
+        value: 1000,
+        expiresAt: DateTime.now().add(const Duration(days: 6)),
+        fullValue: true,
+      ),
+  ];
 
   @override
   Future<Voucher> redeem(int rewardId) async => throw const AppFailure('Not in tests');
+
+  @override
+  Future<WelcomeOffer> welcomeOffer() async => WelcomeOffer(
+    value: 1000,
+    endsAt: DateTime.now().add(const Duration(days: 6)),
+    eligible: welcomeEligible && !welcomeClaimed,
+    voucherId: welcomeClaimed ? 'welcome-1' : null,
+    voucherExpiresAt: welcomeClaimed ? DateTime.now().add(const Duration(days: 6)) : null,
+  );
+
+  @override
+  Future<void> claimWelcomeOffer() async => welcomeClaimed = true;
 }
 
 class FakeChatRepository implements ChatRepository {
@@ -432,12 +460,13 @@ List<Override> customerOverrides({
   FakeRecordRepository? records,
   FakeStoreRepository? store,
   FakeProRepository? pro,
+  FakeRewardsRepository? rewards,
 }) => [
   proRepositoryProvider.overrideWithValue(pro ?? FakeProRepository()),
   bookingRepositoryProvider.overrideWithValue(bookings ?? FakeBookingRepository()),
   recordRepositoryProvider.overrideWithValue(records ?? FakeRecordRepository()),
   storeRepositoryProvider.overrideWithValue(store ?? FakeStoreRepository()),
-  rewardsRepositoryProvider.overrideWithValue(FakeRewardsRepository()),
+  rewardsRepositoryProvider.overrideWithValue(rewards ?? FakeRewardsRepository()),
   chatRepositoryProvider.overrideWithValue(FakeChatRepository()),
   notificationRepositoryProvider.overrideWithValue(FakeNotificationRepository()),
   accountRepositoryProvider.overrideWithValue(FakeAccountRepository()),
@@ -607,7 +636,9 @@ class FakeProRepository implements ProRepository {
     required String customerId,
     required int rating,
     String body = '',
-  }) async {}
+  }) async => ratings.add((rating: rating, body: body));
+
+  final ratings = <({int rating, String body})>[];
 
   @override
   Future<EarningsSummary> earnings() async => EarningsSummary(
@@ -626,6 +657,12 @@ class FakeProRepository implements ProRepository {
 
   @override
   Future<List<ProClaim>> claims() async => const [];
+
+  /// Bonuses already awarded (NPR).
+  List<int> awardedBonuses = [];
+
+  @override
+  Future<List<int>> bonuses() async => awardedBonuses;
 
   @override
   Future<String?> respondToClaim(String claimId, {required bool accept, DateTime? revisit, String? reason}) async =>

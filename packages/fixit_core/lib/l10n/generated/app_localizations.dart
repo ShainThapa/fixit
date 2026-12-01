@@ -1179,6 +1179,30 @@ abstract class AppLocalizations {
   /// **'We prioritise your request.'**
   String get urgentTodayBody;
 
+  /// No description provided for @urgentFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent fee'**
+  String get urgentFee;
+
+  /// No description provided for @urgentFeeExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} urgent fee'**
+  String urgentFeeExtra(String amount);
+
+  /// No description provided for @fixitTeamOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixit Team (our own staff)'**
+  String get fixitTeamOption;
+
+  /// No description provided for @fixitTeamOptionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Employed and trained by Fixit, with a Fixit-backed warranty. Earliest visit: {when}'**
+  String fixitTeamOptionBody(String when);
+
   /// No description provided for @pickTimeTitle.
   ///
   /// In en, this message translates to:
@@ -1448,6 +1472,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Don\'t use a voucher'**
   String get noVoucher;
+
+  /// No description provided for @welcomeOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome gift: {amount} free service'**
+  String welcomeOfferTitle(String amount);
+
+  /// No description provided for @welcomeOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Fixit? Redeem it and your next job is free up to {amount}. Redeem by {date}.'**
+  String welcomeOfferBody(String amount, String date);
+
+  /// No description provided for @welcomeOfferReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {amount} free-service voucher is ready'**
+  String welcomeOfferReady(String amount);
+
+  /// No description provided for @welcomeOfferReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick it at checkout before {date}. It covers one booking: the whole voucher is used even if the job costs less.'**
+  String welcomeOfferReadyBody(String date);
+
+  /// No description provided for @welcomeOfferRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Voucher added. Pick it at checkout when you book.'**
+  String get welcomeOfferRedeemed;
+
+  /// No description provided for @freeServiceUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Free service up to {amount}'**
+  String freeServiceUpTo(String amount);
+
+  /// No description provided for @proBonusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} bonus at {goal} jobs'**
+  String proBonusTitle(String amount, String goal);
+
+  /// No description provided for @proBonusProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {goal} jobs done'**
+  String proBonusProgress(String done, String goal);
+
+  /// No description provided for @proBonusEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus earned: {amount}'**
+  String proBonusEarned(String amount);
+
+  /// No description provided for @proBonusEarnedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! It\'s added to your next payout.'**
+  String get proBonusEarnedBody;
 
   /// No description provided for @voucherOff.
   ///

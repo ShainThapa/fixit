@@ -167,6 +167,9 @@ final rewardCatalogProvider = FutureProvider<List<RewardItem>>(
 final myVouchersProvider = FutureProvider<List<Voucher>>(
   (ref) => _forUser(ref, const [], () => ref.watch(rewardsRepositoryProvider).myVouchers()),
 );
+final welcomeOfferProvider = FutureProvider<WelcomeOffer>(
+  (ref) => _forUser(ref, const WelcomeOffer(), () => ref.watch(rewardsRepositoryProvider).welcomeOffer()),
+);
 
 final notificationsProvider = StreamProvider<List<AppNotification>>((ref) async* {
   final user = await ref.watch(authStateProvider.future);
@@ -196,6 +199,9 @@ final proRepositoryProvider = Provider<ProRepository>(
 
 final proDashboardProvider = FutureProvider<ProDashboard>(
   (ref) => _forUser(ref, const ProDashboard(), () => ref.watch(proRepositoryProvider).dashboard()),
+);
+final proBonusesProvider = FutureProvider<List<int>>(
+  (ref) => _forUser(ref, const [], () => ref.watch(proRepositoryProvider).bonuses()),
 );
 final proRequestsProvider = FutureProvider<List<ProJob>>(
   (ref) => _forUser(ref, const [], () => ref.watch(proRepositoryProvider).requests()),
