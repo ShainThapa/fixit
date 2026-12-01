@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../common/offers.dart';
 import '../../../common/fixit_ui.dart';
 import '../../../common/format.dart';
 import '../../../common/widgets.dart';
@@ -47,6 +48,10 @@ class ProHomeScreen extends ConsumerWidget {
                       const SizedBox(height: 12),
                     ],
                     _StatsGrid(dash: value),
+                    if (value.approved && !value.isFixitTeam) ...[
+                      const SizedBox(height: 12),
+                      ProBonusCard(jobsCompleted: value.jobsCompleted),
+                    ],
                   ],
                 ),
                 AsyncError(:final error) => ErrorRetry(

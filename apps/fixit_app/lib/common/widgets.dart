@@ -736,3 +736,86 @@ Future<bool> confirmDialog(
   );
   return result ?? false;
 }
+
+/// A dialog with a message and a text box; returns the text on [confirm], or
+/// null when cancelled. The dialog owns its controller so it stays alive
+/// until the dialog has finished closing.
+Future<String?> showTextDialog(
+  BuildContext context, {
+  required String title,
+  required String body,
+  required String hint,
+  required String confirm,
+  required String cancel,
+  bool danger = false,
+  int maxLines = 1,
+  int? maxLength,
+}) => showDialog<String>(
+  context: context,
+  builder: (_) => _TextDialog(
+    title: title,
+    body: body,
+    hint: hint,
+    confirm: confirm,
+    cancel: cancel,
+    danger: danger,
+    maxLines: maxLines,
+    maxLength: maxLength,
+  ),
+);
+
+class _TextDialog extends StatefulWidget {
+  const _TextDialog({
+    required this.title,
+    required this.body,
+    required this.hint,
+    required this.confirm,
+    required this.cancel,
+    required this.danger,
+    required this.maxLines,
+    required this.maxLength,
+  });
+  final String title, body, hint, confirm, cancel;
+  final bool danger;
+  final int maxLines;
+  final int? maxLength;
+
+  @override
+  State<_TextDialog> createState() => _TextDialogState();
+}
+
+class _TextDialogState extends State<_TextDialog> {
+  final _text = TextEditingController();
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(widget.title),
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(widget.body),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _text,
+          maxLines: widget.maxLines,
+          maxLength: widget.maxLength,
+          decoration: InputDecoration(hintText: widget.hint),
+        ),
+      ],
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(widget.cancel)),
+      FilledButton(
+        style: widget.danger ? FilledButton.styleFrom(backgroundColor: FixitColors.error) : null,
+        onPressed: () => Navigator.pop(context, _text.text),
+        child: Text(widget.confirm),
+      ),
+    ],
+  );
+}

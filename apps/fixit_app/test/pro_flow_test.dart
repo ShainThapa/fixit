@@ -222,4 +222,19 @@ void main() {
     expect(pro.services, {11});
     expect(pro.areas, {1});
   });
+
+  testWidgets('independent pro sees progress to the 30-job bonus, then that it is earned', (tester) async {
+    final pro = FakeProRepository();
+    await pumpPro(tester, pro);
+    await tester.scrollUntilVisible(find.textContaining('bonus at 30 jobs'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('रु 3,000 bonus at 30 jobs'), findsOneWidget);
+    expect(find.text('30 of 30 jobs done'), findsOneWidget, reason: 'the fake pro has 214 jobs');
+  });
+
+  testWidgets('pro with the bonus awarded sees it earned', (tester) async {
+    final pro = FakeProRepository()..awardedBonuses = [3000];
+    await pumpPro(tester, pro);
+    await tester.scrollUntilVisible(find.text('Bonus earned: रु 3,000'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text("Well done! It's added to your next payout."), findsOneWidget);
+  });
 }

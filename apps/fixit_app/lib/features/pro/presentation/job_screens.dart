@@ -172,35 +172,16 @@ class ProJobScreen extends ConsumerWidget {
 
   Future<void> _handBack(BuildContext context, WidgetRef ref, ProJob job, bool team) async {
     final l10n = context.l10n;
-    final text = TextEditingController();
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(team ? l10n.flagProblem : l10n.cancelJob),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(team ? l10n.flagProblemBody : l10n.cancelJobBody),
-            const SizedBox(height: 12),
-            TextField(
-              controller: text,
-              decoration: InputDecoration(hintText: l10n.handBackHint),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.keepJob)),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: FixitColors.error),
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(team ? l10n.sendToDispatch : l10n.cancelJob),
-          ),
-        ],
-      ),
+    final reason = await showTextDialog(
+      context,
+      title: team ? l10n.flagProblem : l10n.cancelJob,
+      body: team ? l10n.flagProblemBody : l10n.cancelJobBody,
+      hint: l10n.handBackHint,
+      confirm: team ? l10n.sendToDispatch : l10n.cancelJob,
+      cancel: l10n.keepJob,
+      danger: true,
     );
-    final reason = text.text;
-    text.dispose();
-    if (ok != true || !context.mounted) return;
+    if (reason == null || !context.mounted) return;
     final done = await guarded(context, () async {
       await ref.read(proRepositoryProvider).handBack(job.id, reason);
       return true;
@@ -676,56 +657,81 @@ class _Photos extends ConsumerWidget {
 
 Future<void> showRateCustomer(BuildContext context, WidgetRef ref, ProJob job) async {
   final l10n = context.l10n;
-  var rating = 5;
-  final body = TextEditingController();
-  final ok = await showDialog<bool>(
+  final result = await showDialog<({int rating, String text})>(
     context: context,
-    builder: (context) => StatefulBuilder(
-      builder: (context, setState) => AlertDialog(
-        title: Text(l10n.rateCustomer(job.customer.firstName)),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l10n.rateCustomerBody, style: Theme.of(context).textTheme.bodySmall),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var i = 1; i <= 5; i++)
-                  IconButton(
-                    tooltip: l10n.starsLabel(i),
-                    onPressed: () => setState(() => rating = i),
-                    icon: Icon(
-                      i <= rating ? Icons.star_rounded : Icons.star_outline_rounded,
-                      color: const Color(0xFFB7791F),
-                    ),
-                  ),
-              ],
-            ),
-            TextField(
-              controller: body,
-              decoration: InputDecoration(hintText: l10n.optionalNote),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.send)),
-        ],
-      ),
-    ),
+    builder: (_) => _RateCustomerDialog(name: job.customer.firstName),
   );
-  final text = body.text;
-  body.dispose();
-  if (ok != true || !context.mounted) return;
+  if (result == null || !context.mounted) return;
   final done = await guarded(context, () async {
     await ref
         .read(proRepositoryProvider)
-        .rateCustomer(bookingId: job.id, customerId: job.customer.id, rating: rating, body: text);
+        .rateCustomer(bookingId: job.id, customerId: job.customer.id, rating: result.rating, body: result.text);
     return true;
   });
   if (done == true && context.mounted) {
     ref.invalidate(proJobProvider(job.id));
     showSnack(context, l10n.thanksForRating);
+  }
+}
+
+/// Stars and an optional note. Owns its text controller, so the controller
+/// lives until the dialog has finished closing (disposing it right after
+/// `showDialog` returned broke the closing animation).
+class _RateCustomerDialog extends StatefulWidget {
+  const _RateCustomerDialog({required this.name});
+  final String name;
+
+  @override
+  State<_RateCustomerDialog> createState() => _RateCustomerDialogState();
+}
+
+class _RateCustomerDialogState extends State<_RateCustomerDialog> {
+  int _rating = 5;
+  final _body = TextEditingController();
+
+  @override
+  void dispose() {
+    _body.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.rateCustomer(widget.name)),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(l10n.rateCustomerBody, style: Theme.of(context).textTheme.bodySmall),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 1; i <= 5; i++)
+                IconButton(
+                  tooltip: l10n.starsLabel(i),
+                  onPressed: () => setState(() => _rating = i),
+                  icon: Icon(
+                    i <= _rating ? Icons.star_rounded : Icons.star_outline_rounded,
+                    color: const Color(0xFFB7791F),
+                  ),
+                ),
+            ],
+          ),
+          TextField(
+            controller: _body,
+            decoration: InputDecoration(hintText: l10n.optionalNote),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, (rating: _rating, text: _body.text)),
+          child: Text(l10n.send),
+        ),
+      ],
+    );
   }
 }
 

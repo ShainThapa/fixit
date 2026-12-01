@@ -23,7 +23,8 @@ insert into public.app_settings (key, value, description) values
   ('dispatch_sla_scheduled_min', '120',   'Target minutes to assign Fixit Team (scheduled)'),
   ('no_show_minutes',            '30',    'Minutes after start with no "on the way" before fallback'),
   ('claim_response_hours',       '24',    'Hours a pro has to answer a warranty claim'),
-  ('travel_buffer_minutes',      '30',    'Default gap between a pro''s jobs')
+  ('travel_buffer_minutes',      '30',    'Default gap between a pro''s jobs'),
+  ('urgent_fee',                 '300',   'Extra charge (NPR) for urgent / ASAP bookings')
 on conflict (key) do update set value = excluded.value;
 
 insert into public.reward_rules (key, points, per_amount, description) values
@@ -757,3 +758,7 @@ end $$;
 -- More trades and services, and the named places inside each service area
 -- (defined in migration 20261126000015; the seed runs after migrations).
 select public.seed_catalogue_and_places();
+
+-- Product illustrations (migration 20261127000018; files uploaded by
+-- supabase/product-images/upload.sh).
+select public.seed_product_images();

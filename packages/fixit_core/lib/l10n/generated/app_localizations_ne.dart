@@ -581,6 +581,22 @@ class AppLocalizationsNe extends AppLocalizations {
   String get urgentTodayBody => 'तपाईंको अनुरोधलाई प्राथमिकता दिन्छौं।';
 
   @override
+  String get urgentFee => 'अत्यावश्यक शुल्क';
+
+  @override
+  String urgentFeeExtra(String amount) {
+    return '+$amount अत्यावश्यक शुल्क';
+  }
+
+  @override
+  String get fixitTeamOption => 'Fixit टिम (हाम्रै कर्मचारी)';
+
+  @override
+  String fixitTeamOptionBody(String when) {
+    return 'Fixit ले नियुक्त र तालिम दिएका, Fixit को वारेन्टीसहित। सबैभन्दा छिटो: $when';
+  }
+
+  @override
   String get pickTimeTitle => 'समय छान्नुहोस्';
 
   @override
@@ -727,6 +743,52 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get noVoucher => 'भाउचर प्रयोग नगर्ने';
+
+  @override
+  String welcomeOfferTitle(String amount) {
+    return 'स्वागत उपहार: $amount को निःशुल्क सेवा';
+  }
+
+  @override
+  String welcomeOfferBody(String amount, String date) {
+    return 'Fixit मा नयाँ हुनुहुन्छ? रिडिम गर्नुहोस्, अर्को काम $amount सम्म निःशुल्क। $date भित्र रिडिम गर्नुहोस्।';
+  }
+
+  @override
+  String welcomeOfferReady(String amount) {
+    return 'तपाईंको $amount को निःशुल्क सेवा भाउचर तयार छ';
+  }
+
+  @override
+  String welcomeOfferReadyBody(String date) {
+    return '$date अघि चेकआउटमा छान्नुहोस्। एउटा बुकिङमा मात्र: काम सस्तो भए पनि पूरै भाउचर प्रयोग हुन्छ।';
+  }
+
+  @override
+  String get welcomeOfferRedeemed => 'भाउचर थपियो। बुक गर्दा चेकआउटमा छान्नुहोस्।';
+
+  @override
+  String freeServiceUpTo(String amount) {
+    return '$amount सम्म निःशुल्क सेवा';
+  }
+
+  @override
+  String proBonusTitle(String amount, String goal) {
+    return '$goal काममा $amount बोनस';
+  }
+
+  @override
+  String proBonusProgress(String done, String goal) {
+    return '$goal मध्ये $done काम पूरा';
+  }
+
+  @override
+  String proBonusEarned(String amount) {
+    return 'बोनस प्राप्त: $amount';
+  }
+
+  @override
+  String get proBonusEarnedBody => 'स्याबास! यो तपाईंको अर्को भुक्तानीमा थपिन्छ।';
 
   @override
   String voucherOff(String amount) {

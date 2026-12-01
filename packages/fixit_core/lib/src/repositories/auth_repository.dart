@@ -122,6 +122,28 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<bool> signUpWithPassword({required String email, required String password, UserRole? role}) async {
+    // The sign-up function creates the account already confirmed, so no
+    // email is sent (Fixit doesn't verify email sign-ups), then we sign in.
+    try {
+      await _client.functions.invoke(
+        'sign-up',
+        body: {'email': email.trim(), 'password': password, 'role': role?.name},
+      );
+    } on FunctionException catch (e) {
+      // Not deployed (e.g. a local stack without it): normal sign-up.
+      if (e.status == 404) return _signUpWithAuth(email: email, password: password, role: role);
+      final details = e.details;
+      final message = details is Map && details['error'] != null ? '${details['error']}' : 'Could not create the account';
+      throw AuthFailure(message);
+    } on Exception catch (e) {
+      debugPrint('Sign-up failed: $e');
+      throw const AuthFailure(_offline, isNetwork: true);
+    }
+    await _guard(() => _auth.signInWithPassword(email: email.trim(), password: password));
+    return true;
+  }
+
+  Future<bool> _signUpWithAuth({required String email, required String password, UserRole? role}) async {
     AuthResponse? res;
     await _guard(
       () async => res = await _auth.signUp(

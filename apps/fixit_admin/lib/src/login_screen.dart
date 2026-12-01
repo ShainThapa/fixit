@@ -15,6 +15,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _busy = false;
+  bool _showPassword = false;
   String? _error;
 
   @override
@@ -71,9 +72,16 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                         const SizedBox(height: FixitSpacing.md),
                         TextFormField(
                           controller: _password,
-                          obscureText: true,
+                          obscureText: !_showPassword,
                           autofillHints: const [AutofillHints.password],
-                          decoration: const InputDecoration(labelText: 'Password'),
+                          decoration: InputDecoration(
+                            labelText: 'Password',
+                            suffixIcon: IconButton(
+                              icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                              tooltip: _showPassword ? 'Hide password' : 'Show password',
+                              onPressed: () => setState(() => _showPassword = !_showPassword),
+                            ),
+                          ),
                           validator: (v) => (v ?? '').isEmpty ? 'Enter your password' : null,
                           onFieldSubmitted: (_) => _signIn(),
                         ),

@@ -461,6 +461,10 @@ abstract interface class RewardsRepository {
   Future<List<RewardItem>> catalog();
   Future<List<Voucher>> myVouchers();
   Future<Voucher> redeem(int rewardId);
+  Future<WelcomeOffer> welcomeOffer();
+
+  /// Redeems the one-time welcome offer into a full-value voucher.
+  Future<void> claimWelcomeOffer();
 }
 
 class SupabaseRewardsRepository implements RewardsRepository {
@@ -492,7 +496,7 @@ class SupabaseRewardsRepository implements RewardsRepository {
   Future<List<Voucher>> myVouchers() => _guard(() async {
     final rows = await _client
         .from('user_vouchers')
-        .select('id, code, kind, value, category_id, expires_at, used_at')
+        .select('id, code, kind, value, category_id, expires_at, used_at, full_value')
         .eq('user_id', _uid(_client))
         .order('redeemed_at', ascending: false);
     return rows.map(Voucher.fromJson).toList();
@@ -503,6 +507,15 @@ class SupabaseRewardsRepository implements RewardsRepository {
     final j = await _client.rpc<dynamic>('redeem_voucher', params: {'p_catalog': rewardId});
     return Voucher.fromJson(Map<String, dynamic>.from(j as Map));
   });
+
+  @override
+  Future<WelcomeOffer> welcomeOffer() => _guard(() async {
+    final j = await _client.rpc<dynamic>('welcome_offer_status');
+    return WelcomeOffer.fromJson(Map<String, dynamic>.from(j as Map));
+  });
+
+  @override
+  Future<void> claimWelcomeOffer() => _guard(() => _client.rpc<dynamic>('claim_welcome_offer'));
 }
 
 // ================================================================== chat ====

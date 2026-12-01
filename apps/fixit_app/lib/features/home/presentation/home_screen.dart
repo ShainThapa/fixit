@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../common/offers.dart';
 import '../../../common/format.dart';
 import '../../../common/status_screens.dart';
 import '../../../common/widgets.dart';
@@ -50,6 +51,7 @@ class HomeScreen extends ConsumerWidget {
               ..invalidate(myAddressesProvider)
               ..invalidate(myRecordsProvider)
               ..invalidate(rewardsSummaryProvider)
+              ..invalidate(welcomeOfferProvider)
               ..invalidate(popularServicesProvider)
               ..invalidate(productsProvider)
               ..invalidate(myBookingsProvider);
@@ -69,6 +71,7 @@ class HomeScreen extends ConsumerWidget {
                   const NotificationBell(),
                 ],
               ),
+              const WelcomeOfferCard(),
               const SizedBox(height: 16),
               TextField(
                 readOnly: true,
