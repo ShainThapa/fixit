@@ -4,7 +4,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'http_client.dart';
 
 /// Connection settings for Supabase, read at build time.
-///
 /// Pass them with `flutter run --dart-define-from-file=.env` (see
 /// `.env.example` at the repo root). Nothing secret lives in the repo: the
 /// publishable key is public by design, and RLS protects the data.
