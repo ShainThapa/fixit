@@ -20,6 +20,30 @@ University project: CIS099-2, Option 1 (mobile app development).
 - **Everywhere:** English and Nepali, light and dark theme, text size setting, Row Level
   Security on every table, and push notifications through Firebase Cloud Messaging.
 
+## Quick start (for markers)
+
+The app connects to the hosted Supabase server through the committed `.env.hosted`
+file, so you don't need Docker or a local database. You only need
+[Flutter](https://docs.flutter.dev/get-started/install) (stable, 3.47 or newer).
+
+```sh
+git clone https://github.com/ShainThapa/fixit.git
+cd fixit
+flutter pub get
+
+# Mobile app: on a connected Android phone or emulator, or add `-d chrome` for a browser
+cd apps/fixit_app
+flutter run --dart-define-from-file=../../.env.hosted
+
+# Admin console, in a browser (run from the repo root)
+cd apps/fixit_admin
+flutter run -d chrome --dart-define-from-file=../../.env.hosted
+```
+
+On the sign-in screen, open **Demo account (testing only)** and use one of the
+[demo accounts](#demo-accounts-test-data-only). To run everything locally instead, see
+[Setup](#setup) below.
+
 ## Layout
 
 | Path | What |
@@ -29,7 +53,6 @@ University project: CIS099-2, Option 1 (mobile app development).
 | `packages/fixit_core` | Shared models, repositories, Supabase client, theme, l10n, utils |
 | `supabase/` | SQL migrations, RLS, storage, seed data, SQL checks, Edge Functions |
 | `docs/` | Project documents |
-| `archive/` | Earlier experiments, kept for reference and not compiled |
 
 The repo is a [Dart pub workspace](https://dart.dev/tools/pub/workspaces). Run
 `flutter pub get` once at the root.
@@ -172,6 +195,27 @@ To turn it on locally:
 Web push also needs a Web Push certificate key (Firebase console → Project settings → Cloud
 Messaging), passed as `--dart-define=FIREBASE_VAPID_KEY=...`. iPhone push needs an APNs key,
 which requires a paid Apple Developer account.
+
+## Store photo credits
+
+Eleven store products use real photos from [Wikimedia Commons](https://commons.wikimedia.org/),
+cropped and resized to 512×512. Each cropped photo keeps its original licence. The other nine still use the drawings made by
+`supabase/product-images/draw.py`. Re-running `draw.py` and `qlmanage` would overwrite
+these photos, so convert only the drawn products.
+
+| Product image | Photo | Author | Licence |
+|---|---|---|---|
+| `adjustable-wrench-10.png` | [Adjustable spanner 20101109.jpg](https://commons.wikimedia.org/wiki/File:Adjustable_spanner_20101109.jpg) | Batholith | Public domain |
+| `bathroom-cleaner-1-l.png` | [Window cleaner and an empty spray bottle.jpg](https://commons.wikimedia.org/wiki/File:Window_cleaner_and_an_empty_spray_bottle.jpg) | Corn cheese | CC BY 4.0 |
+| `drain-cleaner-granules-500-g.png` | [Sulfuric Acid Drain Cleaner.jpg](https://commons.wikimedia.org/wiki/File:Sulfuric_Acid_Drain_Cleaner.jpg) | TimBomBom1 | CC BY-SA 4.0 |
+| `mcb-32a-double-pole.png` | [Circuit Breaker 2.png](https://commons.wikimedia.org/wiki/File:Circuit_Breaker_2.png) | MebaMCB China | CC0 |
+| `microfibre-cloths-pack-of-6.png` | [Microfibre cloth.jpg](https://commons.wikimedia.org/wiki/File:Microfibre_cloth.jpg) | Polyesterchen | Public domain |
+| `modular-switch-6a.png` | [Light switch turned on.jpg](https://commons.wikimedia.org/wiki/File:Light_switch_turned_on.jpg) | WikiGrower1 | CC BY 4.0 |
+| `plunger-with-long-handle.png` | [Plunger.png](https://commons.wikimedia.org/wiki/File:Plunger.png) | Karam.Anthony.K | Public domain |
+| `screwdriver-set-12-in-1.png` | [Screwdriver set with great variety of bits and ratchet screwdriver.jpg](https://commons.wikimedia.org/wiki/File:Screwdriver_set_with_great_variety_of_bits_and_ratchet_screwdriver.jpg) | Pittigrilli | CC BY 4.0 |
+| `teflon-thread-seal-tape.png` | [Thread seal tape.jpg](https://commons.wikimedia.org/wiki/File:Thread_seal_tape.jpg) | Carlos6913 | CC BY-SA 3.0 |
+| `voltage-tester-pen.png` | [Kopp GVD-505A wireless tester.JPG](https://commons.wikimedia.org/wiki/File:Kopp_GVD-505A_wireless_tester.JPG) | Dmitry G | CC BY-SA 3.0 |
+| `waterproof-silicone-sealant-280-ml.png` | [Siliconchik.JPG](https://commons.wikimedia.org/wiki/File:Siliconchik.JPG) | Дар Ветер | CC BY-SA 3.0 |
 
 ## Known limitations
 

@@ -21,9 +21,7 @@
       "toolArgs": ["--dart-define-from-file=../../.env"]
     },
     {
-      // A real phone can't reach 127.0.0.1 or 10.0.2.2 (that's the emulator's
-      // alias for this computer). .env.lan points at this computer's Wi-Fi IP;
-      // see README "Live demo on a phone".
+
       "name": "Fixit app (real phone over Wi-Fi)",
       "type": "dart",
       "request": "launch",

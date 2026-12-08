@@ -52,16 +52,10 @@ build/
 **/build/
 .env
 .env.lan
-.env.hosted
 supabase/.env
 supabase/.branches
 supabase/.temp
 
-# Flutter template from the original single-app project (safe to delete)
-archive/old_root_app/
-
-# Stray IDE folder at the repo root (the real app lives in apps/fixit_app)
-/android/
 local.properties
 
 # Office lock files

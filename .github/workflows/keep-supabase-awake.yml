@@ -1,0 +1,24 @@
+# Free Supabase projects pause after about a week without activity. This reads
+# a little public data from the hosted project every 3 days so the app keeps
+# working for anyone who runs it, even when nobody has opened it for a while.
+# Uses the public URL and publishable key from the committed .env.hosted.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *" # 06:17 UTC every 3 days
+  workflow_dispatch: # also lets you run it by hand from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read from the hosted database
+        run: |
+          url=$(grep '^SUPABASE_URL=' .env.hosted | cut -d= -f2-)
+          key=$(grep '^SUPABASE_PUBLISHABLE_KEY=' .env.hosted | cut -d= -f2-)
+          code=$(curl -s -o response.json -w '%{http_code}' \
+            "$url/rest/v1/categories?select=id&limit=1" -H "apikey: $key")
+          echo "HTTP $code: $(head -c 200 response.json)"
+          test "$code" = 200
