@@ -30,19 +30,33 @@ file, so you don't need Docker or a local database. You only need
 git clone https://github.com/ShainThapa/fixit.git
 cd fixit
 flutter pub get
+```
 
-# Mobile app: on a connected Android phone or emulator, or add `-d chrome` for a browser
+Mobile app, on a connected Android phone or emulator (add `-d chrome` to run it in Chrome):
+
+```sh
 cd apps/fixit_app
 flutter run --dart-define-from-file=../../.env.hosted
+```
 
-# Admin console, in a browser (run from the repo root)
+Admin console, in Chrome (from the repo root):
+
+```sh
 cd apps/fixit_admin
 flutter run -d chrome --dart-define-from-file=../../.env.hosted
 ```
 
-On the sign-in screen, open **Demo account (testing only)** and use one of the
-[demo accounts](#demo-accounts-test-data-only). To run everything locally instead, see
-[Setup](#setup) below.
+Without Chrome, use `-d web-server --web-port=3001` instead of `-d chrome` and open
+http://localhost:3001 in any browser.
+
+Sign in with one of the [demo accounts](#demo-accounts-test-data-only): on the sign-in
+screen, open **Demo account (testing only)**. Please use a demo account rather than signing
+up: new accounts must confirm their email, and the hosted server can only send a few emails
+an hour.
+
+The hosted server runs on Supabase's free tier, and a scheduled GitHub Actions workflow
+(`.github/workflows/keep-supabase-awake.yml`) reads from it every 3 days so it doesn't
+pause. To run everything locally instead, see [Setup](#setup) below.
 
 ## Layout
 
@@ -53,6 +67,7 @@ On the sign-in screen, open **Demo account (testing only)** and use one of the
 | `packages/fixit_core` | Shared models, repositories, Supabase client, theme, l10n, utils |
 | `supabase/` | SQL migrations, RLS, storage, seed data, SQL checks, Edge Functions |
 | `docs/` | Project documents |
+| `.github/workflows/` | Keeps the hosted Supabase project awake |
 
 The repo is a [Dart pub workspace](https://dart.dev/tools/pub/workspaces). Run
 `flutter pub get` once at the root.
@@ -224,4 +239,5 @@ these photos, so convert only the drawn products.
   system font offline.
 - The iOS build hasn't been verified yet, because this machine needs a full Xcode install.
 - Push notifications have been checked end to end up to Firebase, but not yet received on a
-  real phone.
+  real phone. The `send-push` function isn't deployed on the hosted server, so pushes only
+  work locally; in-app notifications work everywhere.
