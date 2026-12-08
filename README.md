@@ -66,7 +66,6 @@ pause. To run everything locally instead, see [Setup](#setup) below.
 | `apps/fixit_admin` | Flutter web admin console |
 | `packages/fixit_core` | Shared models, repositories, Supabase client, theme, l10n, utils |
 | `supabase/` | SQL migrations, RLS, storage, seed data, SQL checks, Edge Functions |
-| `docs/` | Project documents |
 | `.github/workflows/` | Keeps the hosted Supabase project awake |
 
 The repo is a [Dart pub workspace](https://dart.dev/tools/pub/workspaces). Run
