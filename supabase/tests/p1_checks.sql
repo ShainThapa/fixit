@@ -94,7 +94,7 @@ select pg_temp.check((select count(*) from public.booking_status_events
 -- --------------------------------------------------------------- anon --------
 begin;
 set local role anon;
-select pg_temp.check((select count(*) from public.categories) = 6, 'anon can browse categories');
+select pg_temp.check((select count(*) from public.categories) = 12, 'anon can browse categories');
 select pg_temp.check((select count(*) from public.profiles) = 0, 'anon sees no profiles');
 select pg_temp.check((select count(*) from public.bookings) = 0, 'anon sees no bookings');
 rollback;
